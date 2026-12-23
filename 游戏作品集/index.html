@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playable Portfolio · 游戏作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152038;font:15px "Microsoft YaHei",sans-serif}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}button:hover,a:hover{color:#245bea}button:active{transform:scale(.97)}
+header{background:white;border-bottom:1px solid #e6ebf3}nav,main{width:min(1240px,92%);margin:auto}nav,.row,.info,.tools{display:flex;align-items:center;gap:16px}nav{height:76px}strong{font:1000 italic 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:39px;height:39px}nav b{font-size:17px;border-left:1px solid #d6dce7;padding-left:16px}label{margin-left:auto;background:#f3f5fa;border-radius:12px;color:#76829a;display:flex;align-items:center;padding:0 14px;gap:8px}input{width:clamp(148px,18vw,260px);height:42px;outline:none;background:none;border:none}label:focus-within{outline:2px solid #386dfa}#fav{font-weight:bold;font-size:14px;margin-left:8px}.saved{color:#ff476c!important}.saved svg{fill:currentColor}
+#banner{position:relative;isolation:isolate;margin:26px 0 34px;border-radius:23px;overflow:hidden;background:#0c2144;color:white;height:clamp(270px,23vw,324px);display:flex;flex-direction:column;align-items:start;justify-content:center;padding:0 4%;box-shadow:0 8px 24px #14356d14}
+#banner:before,#banner:after{content:'';position:absolute;inset:0;z-index:-1;background:var(--pic) var(--left) var(--focus) / 160% auto no-repeat}
+#banner:after{background:linear-gradient(98deg,#091c40 1%,#113767f5 24%,#103a6970 46%,transparent 65%),linear-gradient(0deg,#041b422e,transparent 42%)}
+#tag{font:bold 14px Arial;color:#c7e7ff;display:flex;align-items:center;gap:9px;letter-spacing:1px}#tag svg{color:#ffdc53;fill:currentColor}
+h1{font-size:clamp(34px,3.5vw,52px);margin:12px 0 8px;letter-spacing:1px}#desc{color:#edf6ff;margin:0 0 25px;line-height:1.6}#go{background:#ffda48;color:#162543;font-weight:bold;border-radius:30px;font-size:17px;padding:13px 27px}#go:hover{background:#ffeb89}.arrows{position:absolute;bottom:22px;right:24px;display:flex;gap:9px}.arrows button,.heart{border-radius:50%;background:#101f39a6;color:white;width:38px;height:38px;backdrop-filter:blur(8px)}.arrows button:hover,.heart:hover,.heart.saved{background:white;color:#152038}#dots{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);display:flex;gap:6px}#dots button{width:8px;height:8px;background:#ffffff99;border-radius:9px;box-shadow:0 1px 5px #1233}#dots .on{width:24px;background:white}
+.row{justify-content:space-between;margin-bottom:20px;flex-wrap:wrap}h2{font-size:25px;margin:0;display:flex;align-items:center;gap:10px}small{font:bold 14px Arial;color:#3165ed;background:#e2ebff;border-radius:9px;padding:4px 9px}#filters{display:flex;gap:6px;margin-right:auto}#filters button,select{font-size:14px;color:#506079;padding:9px 16px;border-radius:22px}#filters button:hover{background:#e7edfc}#filters .on{background:#2864ef!important;color:white}select{background:white;border:1px solid #e1e6ef;padding:8px 10px;border-radius:10px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:60px}article{background:white;box-shadow:0 3px 14px #12264e0a,0 0 0 1px #13284c09;overflow:hidden;border-radius:17px;position:relative;transition:.2s}article:hover{transform:translateY(-4px);box-shadow:0 8px 25px #1433601c}.game{display:block;text-align:left;width:100%}img{display:block;width:100%;aspect-ratio:1.68;object-fit:cover;object-position:50% 51%;background:#d5e4f4}.info{padding:15px 16px;justify-content:space-between;gap:4px}.info b{font-size:17px}.info em{display:block;color:#75839b;font:13px/1.5 Arial;margin-top:5px}.info i{background:#edf3ff;color:#2864ef;border-radius:50%;display:grid;place-items:center;width:37px;height:37px;flex:none}.game:hover i{background:#2864ef;color:white}.heart{position:absolute;right:11px;top:11px;width:32px;height:32px;background:#0d244c70}.heart svg{width:18px}.empty{grid-column:1/-1;text-align:center;padding:60px;color:#65748c}
+dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px);height:96dvh;max-width:100%;max-height:100dvh;border-radius:14px}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#071226db;backdrop-filter:blur(7px)}.tools{padding:0 14px;min-height:52px;gap:14px}.tools b{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tools button:hover,.tools a:hover{color:#ffda48}iframe{width:100%;flex:1;border:none;min-height:0}body:has(dialog[open]){overflow:hidden}:fullscreen dialog{width:100%;height:100%;border-radius:0}
+@media(max-width:1080px){#grid{grid-template-columns:repeat(3,1fr);gap:16px}#filters{order:3;width:100%;overflow:auto;white-space:nowrap}#banner:before{background-size:175%;background-position:var(--left) var(--focus)}}
+@media(max-width:740px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}nav b,#fav span,.info i,#dots{display:none}nav{height:64px;gap:8px}strong{font-size:19px;gap:5px}strong svg{width:30px}input{width:32vw;font-size:13px;height:36px}label{padding:0 7px;gap:3px}#banner{margin:16px 0 22px;height:225px;border-radius:16px;padding-left:5%}#banner:before{background-size:max(225%,720px);background-position:33% var(--focus)}#banner:after{background:linear-gradient(90deg,#0b2247f5,#113969ab 45%,transparent 78%)}h1{font-size:27px}#desc{font-size:12px;width:54%;margin-bottom:14px}#tag{font-size:11px}#go{font-size:14px;padding:9px 16px}.arrows{right:12px;bottom:14px}.arrows button{width:32px;height:32px}h2{font-size:21px}.row{gap:12px;margin-bottom:14px}#filters button{padding:7px 11px;font-size:13px}.info{padding:10px}.info b{font-size:14px}.info em{font-size:11px}.heart{right:6px;top:6px;width:27px;height:27px}img{aspect-ratio:1.28}dialog{height:100dvh;border-radius:0}.tools{gap:10px;font-size:13px}}
+
+#projects{display:flex;gap:26px;max-width:min(1240px,92%);margin:auto;overflow:auto;scrollbar-width:thin}
+#projects button{color:#53627a;white-space:nowrap;font-weight:600;font-size:14px;border-bottom:3px solid transparent;padding:10px 0 13px}
+#projects .on,#projects button:hover{color:#245bea;border-color:#2864ef}
+#grid{display:block}.cards{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(0,1fr));gap:22px}
+.projectTitle{display:flex;align-items:center;gap:10px;margin:27px 0 15px;font-size:20px}
+.projectTitle span{font:bold 12px Arial;background:#e4ecff;color:#275bd8;border-radius:6px;padding:5px 8px}
+.projectTitle button{margin-left:auto;color:#245bea;font-size:14px;white-space:nowrap}
+.projectTitle i{font:14px Arial;color:#76829a}
+#banner.other:before{background:var(--pic) center/cover;filter:blur(24px);opacity:.55}
+#banner.other:after{background:linear-gradient(100deg,#091c40 0%,#092148be 43%,transparent 100%)}
+#banner .shot{position:absolute;right:19%;height:135%;width:auto;aspect-ratio:9/16;transform:rotate(8deg);border:5px solid #ffffffcc;border-radius:22px;box-shadow:0 12px 42px #00112a99;z-index:-1}
+#banner:not(.other) .shot{display:none}
+@media(max-width:1080px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#projects{gap:18px}}
+@media(max-width:740px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}strong{font-size:16px;white-space:nowrap}#q{min-width:0;width:100%}label{min-width:0;max-width:165px}#projects button{font-size:13px}#projects{gap:18px}.projectTitle{font-size:16px;gap:6px;flex-wrap:wrap}.projectTitle button{font-size:12px}.projectTitle i{display:none}#banner .shot{right:1%;height:108%;opacity:.85}#banner.other:after{z-index:-1;background:linear-gradient(90deg,#0c2347 5%,#0c234799 47%,transparent 76%)}#tag{max-width:70%;line-height:1.5}#heading{font-size:18px}.row{gap:8px}}
+#projects{gap:12px;justify-content:space-between}
+#projects button{font-size:13px}
+@media(max-width:1180px){#projects{justify-content:flex-start;gap:18px}}
+@media(max-width:740px){#projects{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 6px;padding-bottom:6px}#projects button{font-size:0;border:none;padding:7px 0;border-radius:8px;background:#f4f7fc}#projects button:after{content:attr(data-code);font-size:13px}#projects button:first-child:after{content:'全部'}#projects button.on{color:white;background:#2864ef}#tag{font-size:10px}#heading{font-size:17px}#banner h1{max-width:60%}}
+</style>
+<header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索项目或编号" aria-label="搜索项目或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
+<main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><button id="go">立即试玩</button><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
+<div class="row"><h2><span id="heading">全部项目</span> <small></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div><div id="grid"></div></main>
+<dialog><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';
+for(const [s,k] of Object.entries({label:'search','#fav':'heart','#go':'play','#prev':'prev','#next':'next','#close':'close','#reload':'reload','#full':'full',a:'open'}))$(s).insertAdjacentHTML('afterbegin',icon(k));
+const games=[
+ {"project":"GOF","id":1404,"file":"games/GOF/GOFPL1404_BJ垂钓危鱼.html","title":"垂钓危鱼","group":"休闲模拟","focus":50,"desc":"冰湖垂钓，挑战水下潜伏的大鱼。"},
+ {"project":"GOF","id":1357,"file":"games/GOF/GOFPL1357_BJ箭塔圈地-模拟前置版-首屏优化版.html","title":"箭塔圈地","group":"建造扩张","focus":55,"desc":"在雪林中建起箭塔，守住营地，拓展领地。"},
+ {"project":"GOF","id":1302,"file":"games/GOF/GOFPL1302_BJ肉鸽英雄boss战-移动版.html","title":"肉鸽英雄 BOSS 战","group":"战斗养成","focus":45,"desc":"带领英雄迎战巨熊，挑战雪原首领。"},
+ {"project":"GOF","id":1411,"file":"games/GOF/GOFPL1411_BJ猎熊售卖-树林版.html","title":"猎熊售卖","group":"生产经营","focus":51,"desc":"深入雪林狩猎，把猎物带回营地售卖。"},
+ {"project":"GOF","id":"GOFPLxxx","file":"games/GOF/GOFPLxxx_BJ河流救人.html","title":"河流救援","group":"休闲模拟","focus":60,"desc":"沿着河岸收集物资，救起水中的幸存者。"},
+ {"project":"GOF","id":1104,"file":"games/GOF/GOFPL1104_BJ自动生产长流程玉米优先.html","title":"玉米自动生产线","group":"生产经营","focus":43,"desc":"从收割玉米开始，为营地搭建自动生产线。"},
+ {"project":"GOF","id":1258,"file":"games/GOF/GOFPL1258_BJ维修移动火炉造城.html","title":"移动火炉造城","group":"建造扩张","focus":42,"desc":"维修移动火炉，带着热源在雪原上建设营地。"},
+ {"project":"GOF","id":1280,"file":"games/GOF/GOFPL1280_BJ打造士兵-吸铁锻造.html","title":"锻造士兵","group":"战斗养成","focus":48,"desc":"收集铁料，锻造装备，组建战斗队伍。"},
+ {"project":"FFA","id":"FFAPL139","file":"games/FFA/FFAPL139_BJ收割开农场循环_Applovin.html","title":"从麦田到农场","group":"农场经营","focus":52,"desc":"收割作物，从一片麦田开始经营农场。"},
+ {"project":"FFA","id":"FFAPL129","file":"games/FFA/FFAPL129_层层传送带拓展A版_Applovin.html","title":"传送带扩建","group":"生产运输","focus":40,"desc":"连接农场和货车，逐层拓展传送带。"},
+ {"project":"FFA","id":"FFAPL068","file":"games/FFA/FFAPL068_圆木清图_EN_Applovin.html","title":"林间救援","group":"清障救援","focus":47,"desc":"清理林间障碍，为被困的女孩开路。"},
+ {"project":"VM3","id":"TSPL003","file":"games/VM3/TSPL003_卡车点火.html","title":"卡车点火","group":"车辆模拟","focus":43,"desc":"长按点火，观察卡车转速变化。"},
+ {"project":"VM3","id":"TSPL050","file":"games/VM3/TSPL050_传送带修车.html","title":"传送带修车","group":"车辆模拟","focus":51,"desc":"从传送带中找出零件，修好卡车。"},
+ {"project":"VM3","id":"TSPL232","file":"games/VM3/TSPL232_消除救援.html","title":"消除救援","group":"消除解谜","focus":34,"desc":"消除同色方块，帮助被困的人脱险。"},
+ {"project":"FCT","id":"FCTPL121","file":"games/FCT/FCTPL121_难民需求选择_Applovin.html","title":"寒冬物资救援","group":"物资选择","focus":50,"desc":"根据幸存者的需求选择物资，帮他们抵御严寒。"},
+ {"project":"FCT","id":"FCTPL124","file":"games/FCT/FCTPL124_收割机伐木_Applovin.html","title":"收割机伐木","group":"资源采集","focus":50,"desc":"驾驶收割机穿过密林，收集木材。"},
+ {"project":"FCT","id":"FCTPL119","file":"games/FCT/FCTPL119_解锁动物完成订单_Applovin.html","title":"雪地牧场订单","group":"订单经营","focus":54,"desc":"解锁动物，满足雪地营地里的订单需求。"},
+ {"project":"IM","id":"IMPL160","file":"games/IM/IMPL160_派发武器对抗警察1013_Applovin.html","title":"街区攻防","group":"策略对抗","focus":49,"desc":"分配武器，抵挡街区里的进攻。"},
+ {"project":"IM","id":"IMPL100","file":"games/IM/IMPL100_经营超市1014_EN_Applovin.html","title":"超市大亨","group":"店铺经营","focus":45,"desc":"从几排货架开始，逐步扩建超市。"},
+ {"project":"IM","id":"IMPL176","file":"games/IM/IMPL176_跑酷过门战斗1113_Applovin.html","title":"跑酷突围","group":"跑酷战斗","focus":25,"desc":"选择路线，穿过倍率门，壮大队伍。"},
+ {"project":"FAT","id":"FATPL030","file":"games/FAT/FATPL030_BJ解锁大宝箱夏威夷度假_Applovin.html","title":"海岛宝箱","group":"宝箱解锁","focus":16,"desc":"在海岛棋盘上合成物品，解锁大宝箱。"},
+ {"project":"FAT","id":"FATPL022","file":"games/FAT/FATPL022_BJ纸箱合成开图咖啡主题_Applovin.html","title":"纸箱里的咖啡馆","group":"合成开图","focus":48,"desc":"从纸箱之间找出咖啡，合成并打开更多格子。"},
+ {"project":"FAT","id":"FATPL009","file":"games/FAT/FATPL009_BJ棋子下落浓郁咖啡主题_Applovin.html","title":"咖啡时光","group":"下落合成","focus":43,"desc":"合成相同的点心与饮品，给新棋子腾出空间。"},
+ {"project":"DA","id":"Playable106","file":"games/DA/Playable106_解圆环掉碳帮助mia取暖_Applovin.html","title":"解环取暖","group":"解谜救援","focus":44,"desc":"转动彩环，让煤块落下，帮助 Mia 取暖。"},
+ {"project":"DA","id":"DSPLSM2D438","file":"games/DA/DSPLSM2D438_玉米农场.html","title":"玉米农场","group":"休闲模拟","focus":34,"desc":"沿着田埂拖动，带领工人收割玉米。"},
+ {"project":"BA","id":"BAPL014","file":"games/BA/BAPL014_Plinko_EN_Applovin.html","title":"弹珠宾果","group":"弹珠落点","focus":30,"desc":"让弹珠穿过钉板，落入下方的字母槽。"},
+ {"project":"BA","id":"BAPL122","file":"games/BA/BAPL122_甜品宾果.html","title":"甜品宾果","group":"数字宾果","focus":66,"desc":"跟随叫号点亮数字，连成一线。"},
+ {"project":"WWV","id":"WWVPL007","file":"games/WWV/WWVPL007_舰艇武装战.html","title":"舰艇武装战","group":"战斗养成","focus":48,"desc":"给舰艇装备武器，迎战空中来袭的敌人。"}
+];
+const order=games.map(g=>g.id);
+const numberOf=g=>Number(String(g.id).match(/\d+$/)?.[0]??0);
+const projects={
+ GOF:'Whiteout Survival（无尽冬日）', VM3:'Truck Star', DA:'Dragonscapes Adventure',
+ WWV:'High Seas Hero', BA:'Bingo Aloha', FFA:'Family Farm Adventure',
+ IM:'Idle Mafia', FAT:'Tasty Travels', FCT:'Frozen City'
+};
+const codes=[...new Set(games.map(g=>g.project))];
+let project='',features=[];
+function choose(code){
+ project=code;category='全部';only=false;$('#q').value='';
+ features=code?games.filter(g=>g.project===code):codes.map(k=>games.find(g=>g.project===k));
+ const groupsHere=[...new Set(games.filter(g=>g.project===code).map(g=>g.group))];
+ $('#filters').replaceChildren();
+ if(groupsHere.length>1)for(const c of ['全部',...groupsHere]){
+  let b=document.createElement('button');b.textContent=c;b.onclick=()=>{category=c;render()};$('#filters').append(b)
+ }
+ for(const b of $('#projects').children){
+  b.classList.toggle('on',b.dataset.code===code);
+  b.setAttribute('aria-pressed',b.dataset.code===code);
+  if(b.dataset.code===code)$('#projects').scrollLeft=b.offsetLeft-$('#projects').offsetLeft-12;
+ }
+ feature(0);render();window.scrollTo(0,0)
+}
+for(const code of ['',...codes]){
+ const b=document.createElement('button');b.dataset.code=code;b.title=projects[code]||'全部项目';b.textContent=code==='GOF'?'无尽冬日':b.title;
+ b.setAttribute('aria-label',b.title);b.onclick=()=>choose(code);$('#projects').append(b)
+}
+let slide=0,category='全部',only=false,saved=new Set(),active;
+try{saved=new Set(JSON.parse(localStorage.gofplCollection||'[]'))}catch{}
+function feature(i){
+slide=(i+features.length)%features.length;
+const g=features[slide],{id,desc}=g;
+if(g.project==='GOF'){
+ $('#banner').style.setProperty('--left',(({1357:11,1104:13,1258:14,1280:14,GOFPLxxx:10})[id]??22)+'%');
+ $('#banner').style.setProperty('--focus',({1404:41,1357:95,1302:69,1411:48,1104:58,1258:18,1280:56,GOFPLxxx:82})[id]+'%');
+ $('#banner').style.setProperty('--pic','url("covers/hd'+id+'.png")');
+}
+$('#banner').classList.toggle('other',g.project!=='GOF');
+if(g.project!=='GOF'){
+ $('.shot').src='covers/'+id+'.jpg';
+ $('#banner').style.setProperty('--pic','url("covers/'+id+'.jpg")')
+}
+$('.arrows').style.display=features.length===1?'none':'';
+$('#dots').style.visibility=features.length===1?'hidden':'visible';
+$('#tag').innerHTML=icon('star')+' 精选作品　/　'+(project?g.group:projects[g.project]);
+$('h1').textContent=g.title;$('#desc').textContent=desc;$('#go').onclick=()=>play(g);
+$('#dots').innerHTML=features.map((a,j)=>'<button aria-label="精选 '+(j+1)+'" class="'+(slide===j?'on':'')+'"></button>').join('');
+$('#dots').childNodes.forEach((b,j)=>b.onclick=()=>feature(j))
+}
+$('#prev').onclick=()=>feature(slide-1);$('#next').onclick=()=>feature(slide+1);
+function render(){
+let term=$('#q').value.trim().toLowerCase(),sort=$('select').selectedIndex;
+let list=games.filter(g=>(!project||g.project===project)&&(!only||saved.has(g.id))&&(category==='全部'||g.group===category)&&([g.id,g.file,g.group,g.title,g.project,projects[g.project]].join(' ')).toLowerCase().includes(term));
+list.sort((a,b)=>sort===1?numberOf(b)-numberOf(a):sort===2?numberOf(a)-numberOf(b):order.indexOf(a.id)-order.indexOf(b.id));
+$('#heading').textContent=only?'我的收藏':projects[project]||'全部项目';
+$('small').textContent=list.length;$('#fav').classList.toggle('saved',only);$('#fav').setAttribute('aria-pressed',only);$('#fav').title=only?'显示全部游戏':'我的收藏';
+$('#banner').style.display=term||only||category!=='全部'?'none':'';$('.row').style.marginTop=$('#banner').style.display?'30px':'';
+$('#filters').childNodes.forEach(b=>b.classList.toggle('on',category===b.textContent));
+$('#grid').innerHTML=list.length?'':'<p class="empty">'+(only&&!term&&!list.length?'点击封面上的爱心收藏游戏':'没有符合条件的游戏')+'</p>';
+for(const code of codes){
+ let items=list.filter(g=>g.project===code);
+ if(!items.length)continue;
+ if(!project){
+  const h=document.createElement('h3');h.className='projectTitle';
+  h.innerHTML='<span>'+code+'</span>'+projects[code]+'<i>'+(code==='GOF'?'主项目 · ':'')+items.length+' 款</i>';
+  if(!term&&!only){
+   const more=document.createElement('button');more.textContent='进入项目 ›';
+   more.onclick=()=>choose(code);h.append(more)
+  }
+  $('#grid').append(h)
+ }
+ const cards=document.createElement('div');cards.className='cards';cards.style.setProperty('--columns',items.length===3?3:4);$('#grid').append(cards);
+ for(const g of items){
+let el=document.createElement('article'),liked=saved.has(g.id);
+el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><img loading="${project && list.length>12 ? 'lazy' : 'eager'}" alt="" style="object-position:50% ${g.focus}%" src="covers/${g.id}.jpg"><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
+el.firstChild.onclick=()=>play(g);el.lastChild.onclick=()=>{liked?saved.delete(g.id):saved.add(g.id);try{localStorage.gofplCollection=JSON.stringify([...saved])}catch{}render()};cards.append(el)
+}
+}}
+$('#q').oninput=$('select').onchange=render;$('#fav').onclick=()=>{const next=!only;choose('');only=next;category='全部';$('#q').value='';render()};
+const modal=$('dialog');
+function play(g){
+active=g;$('.tools b').textContent=g.id+' · '+g.title+(g.version?' · '+g.version:'');$('a').href=g.file;
+$('iframe')?.remove();let frame=document.createElement('iframe');frame.title=g.title;frame.allow='autoplay; fullscreen';frame.src=g.file;
+if(!modal.open)modal.showModal();modal.append(frame);frame.focus()
+}
+$('#close').onclick=()=>modal.close();modal.onclose=()=>{$('iframe')?.remove();if(document.fullscreenElement===document.documentElement)document.exitFullscreen()};
+$('#reload').onclick=()=>play(active);$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(!document.fullscreenEnabled)$('#full').hidden=true;
+choose('')
+</script></html>
+
+
+
+
+
+
