@@ -1,5 +1,4 @@
-"""Publish daily Cloudflare Web Analytics counts, never raw visitor events."""
-import base64
+"""Sync private Cloudflare Web Analytics counts, never raw visitor events."""
 import json
 import os
 import re
@@ -10,8 +9,7 @@ from urllib.request import Request, urlopen
 LOCAL = timezone(timedelta(hours=8))
 START = date(2026, 12, 24)
 DAY = timedelta(days=1)
-DATA = "https://api.github.com/repos/L-S-KING/L-S-KING.github.io/contents/daily.json"
-
+DATA = "https://portfolio-counter.portfolio-cloudflare-cli.workers.dev"
 
 def api(url, token, payload=None, method=None):
     if not token:
@@ -20,7 +18,7 @@ def api(url, token, payload=None, method=None):
                   method=method, headers={"User-Agent": "Portfolio-Stats",
                   "Content-Type": "application/json", "Authorization": "Bearer " + token})
     with urlopen(req, timeout=25) as res:
-        return json.load(res)
+        return None if res.status == 204 else json.load(res)
 
 
 def utc(time):
@@ -69,7 +67,7 @@ def totals(day, now):
         return row
     # Aggregate dimensions separately. Never publish combinations or raw referrers.
     dims = ["datetimeHour","countryName","deviceType","userAgentBrowser","userAgentOs","refererHost"]
-    for fields in (dims[:3],dims[3:]):
+    for fields in ((dims[:3],dims[3:]) if row["visits"] >= 5 else ()):
         result = query(" ".join(f'{key}:{page}(limit:500,filter:{where}){{count dimensions{{{key}}}}}'
                                 for key in fields))
         for key in fields:
@@ -81,7 +79,7 @@ def totals(day, now):
                 elif key == "refererHost":
                     label = source(group["dimensions"][key])
                 counts[label[:48]] += group["count"]
-            row[key] = dict(counts)
+            row[key] = {k: v for k, v in counts.items() if v >= 5}
     perf = query(f'p:rumPerformanceEventsAdaptiveGroups(limit:1,filter:{where}){{count avg{{pageLoadTime}}}}')["p"]
     if perf and perf[0]["avg"]["pageLoadTime"] is not None:
         # RUM returns microseconds. The dashboard uses milliseconds.
@@ -111,28 +109,13 @@ def build(days, now):
 
 
 if __name__ == "__main__":
-    token = os.environ["GH_TOKEN"]
-    prev = api(DATA + "?ref=stats-data", token)
-    prior = json.loads(base64.b64decode(prev["content"]))
+    token = os.environ["PORTFOLIO_SYNC_KEY"]
+    prior = api(DATA + "/report", token)
     doc = build(prior["days"], datetime.now(LOCAL))
     doc["cumulative"] += prior.get("beforeWindow", 0) + sum(
         r["visits"] for r in prior["days"] if r["date"] < doc["days"][0]["date"])
     doc["beforeWindow"] = doc["cumulative"] - sum(r["visits"] for r in doc["days"])
-    try:
-        req = Request('https://portfolio-counter.portfolio-cloudflare-cli.workers.dev/summary',
-                      headers={"User-Agent":"Portfolio-Stats"})
-        with urlopen(req, timeout=12) as res:
-            summary = json.load(res)
-        if not isinstance(summary, dict):
-            raise ValueError("Invalid play data")
-        doc["play"] = summary
-        doc["playUpdated"] = doc["updated"]
-    except (OSError, ValueError) as exc:
-        print("::warning::Could not refresh game totals", type(exc).__name__, getattr(exc, "code", ""))
-        for key in ("play","playUpdated"):
-            if key in prior:
-                doc[key] = prior[key]
-    content = base64.b64encode((json.dumps(doc, indent=2) + "\n").encode()).decode()
-    api(DATA, token, dict(branch="stats-data", message="Refresh daily totals",
-                           content=content, sha=prev["sha"]), "PUT")
-    print("Published", len(doc["days"]), "daily totals.")
+    doc["play"] = api(DATA + "/summary", token)
+    doc["playUpdated"] = doc["updated"]
+    api(DATA + "/report", token, doc, "PUT")
+    print("Refreshed private report.")

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 concurrency: portfolio-daily-stats
 permissions:
-  contents: write
+  contents: read
 jobs:
   sync:
     if: github.ref == 'refs/heads/main'
@@ -21,5 +21,5 @@ jobs:
           CF_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
           CF_ACCOUNT: ${{ vars.PORTFOLIO_CF_ACCOUNT }}
           CF_SITE: ${{ vars.PORTFOLIO_CF_SITE }}
-          GH_TOKEN: ${{ github.token }}
+          PORTFOLIO_SYNC_KEY: ${{ secrets.PORTFOLIO_SYNC_KEY }}
         run: python3 .github/sync_stats.py
