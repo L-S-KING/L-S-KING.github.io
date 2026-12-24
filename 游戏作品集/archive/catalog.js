@@ -3122,19 +3122,6 @@ const works = [
   "capture": true
  },
  {
-  "key": "36cc228310a24330",
-  "group": "A*",
-  "title": "A* 寻路",
-  "source": "源码构建",
-  "refs": [
-   [
-    "早期",
-    "AStar"
-   ]
-  ],
-  "capture": true
- },
- {
   "key": "69ac0ba9dc957f08",
   "group": "ACE",
   "title": "ACEPL004-暴打石头怪",
