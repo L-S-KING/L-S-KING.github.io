@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const repo = 'L-S-KING/L-S-KING.github.io';
+let key='';
 const cacheKey = 'portfolio-daily-totals-v1';
 const dayMs = 86400000;
 const beijing = ms => new Date(ms + 8 * 3600000).toISOString();
@@ -31,7 +31,7 @@ function bars(id,series) {
   const box=el(id);
   box.replaceChildren();
   const total=series.reduce((n,[,v])=>n+v,0);
-  if(!series.length)box.append(node('p','所选时段暂无记录'));
+  if(!series.length)box.append(node('p','暂无可显示的记录'));
   for(const [name,value] of series) {
     const row=node('div'),track=node('div'),bar=node('div');
     row.className='barrow';
@@ -51,7 +51,7 @@ function audience() {
   el('hours').replaceChildren();
   for(let i=0;i<24;i++){
     const h=String(i).padStart(2,'0'),n=hour.get(h)||0;
-    const box=node('div'),label=node('b',hour.size?number(n):'—');
+    const box=node('div'),label=node('b',n?number(n):'—');
     label.style.backgroundColor='rgba(55,120,250,'+(.055+.82*n/peak)+')';
     if(n/peak>.55)label.style.color='white';
     box.append(label,node('span',h+'时'));
@@ -128,7 +128,7 @@ function render() {
   const time = beijing(stamp).slice(0,16).replace('T',' ');
   const stale = now - stamp > 3 * 3600000;
   el('status').className = failed || stale ? 'warn' : '';
-  el('status').textContent = (failed ? '暂时无法更新，显示缓存' : stale ? '同步延迟' : '最近同步') + ' · ' + time + ' 北京时间';
+  el('status').textContent = (failed ? '暂时无法更新，显示上次结果' : stale ? '同步延迟' : '最近同步') + ' · ' + time + ' 北京时间';
   const days = new Map(report.days.map(d => [d.date,d]));
   const dates = Array.from({length:span}, (_,i) => beijing(now - dayMs*(span-1-i)).slice(0,10));
   rows = dates.map(date => days.get(date)).filter(Boolean);
@@ -188,38 +188,62 @@ function render() {
   el('csv').disabled = !rows.length;
 }
 
-async function download(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(),8000);
-  try {
-    const res = await fetch(url,{signal:controller.signal,cache:'no-store',credentials:'omit'});
-    if (!res.ok) throw Error('Unavailable');
-    const data = await res.json();
-    return validate(data.encoding==='base64' ? JSON.parse(atob(data.content)) : data);
-  } finally {
-    clearTimeout(timer);
-  }
+function lock(){
+  key='';
+  report=null;
+  el('dashboard').hidden=true;
+  el('key').value='';
+  location.reload();
 }
-
-async function refresh() {
-  if (el('refresh').disabled) return;
-  el('refresh').disabled = true;
-  el('status').textContent = '正在读取最新汇总…';
-  try {
-    const next = await download('https://raw.githubusercontent.com/'+repo+'/stats-data/daily.json')
-      .catch(()=>download('https://api.github.com/repos/'+repo+'/contents/daily.json?ref=stats-data'));
-    if (!report || next.updated >= report.updated) report = next;
-    failed = false;
-    try { localStorage.setItem(cacheKey, JSON.stringify(report)); } catch {}
-  } catch {
-    failed = true;
-    el('status').textContent = '暂时无法读取汇总，请稍后刷新。';
-    el('status').className = 'warn';
-  } finally {
-    el('refresh').disabled = false;
+async function refresh(){
+  if(!key || el('refresh').disabled)return;
+  el('submit').disabled=el('refresh').disabled=true;
+  el('feedback').textContent='正在验证…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const res=await fetch('https://portfolio-counter.portfolio-cloudflare-cli.workers.dev/report',{
+      headers:{Authorization:'Bearer '+key},signal:controller.signal,
+      cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    if(res.status===401){
+      if(report)return lock();
+      key='';
+      el('feedback').textContent='密钥无效，请重新复制。';
+      return;
+    }
+    if(!res.ok)throw Error();
+    const doc=validate(await res.json());
+    if(!key)return;
+    report=doc;
+    failed=false;
     render();
+    el('unlock').hidden=true;
+    el('dashboard').hidden=false;
+  }catch{
+    failed=true;
+    if(report)render();
+    else{
+      key='';
+      el('feedback').textContent='读取失败，请检查网络或稍后重试。';
+    }
+  }finally{
+    clearTimeout(timer);
+    el('submit').disabled=el('refresh').disabled=false;
   }
 }
+el('lock').onclick=lock;
+el('login').onsubmit=e=>{
+  e.preventDefault();
+  key=el('key').value.trim();
+  el('key').value='';
+  refresh();
+};
+window.addEventListener('pagehide',()=>{
+  key='';
+  el('key').value='';
+  el('dashboard').hidden=true;
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)lock()});
 const ranges = document.querySelectorAll('[data-days]');
 el('expand').onclick=()=>{expanded=!expanded;render()};
 for (const btn of ranges) btn.onclick = () => {
@@ -237,7 +261,5 @@ el('csv').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(link.href),3000);
 };
 el('refresh').onclick = refresh;
-try { report = validate(JSON.parse(localStorage.getItem(cacheKey))); render(); } catch {}
-refresh();
-setInterval(()=>{ if (!document.hidden) refresh(); }, 15*60000);
-document.addEventListener('visibilitychange',()=>{if (!document.hidden) render();});
+try{localStorage.removeItem(cacheKey)}catch{}
+setInterval(()=>{if(key && !document.hidden)refresh()},15*60000);
