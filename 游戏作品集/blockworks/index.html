@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="shell.css">
 </head><body class="hub home-mode"><header class="hub-header"><a href="#home" class="hub-logo" aria-label="方块工坊首页"><svg viewBox="0 0 32 32"><path d="M16 1 30 9 16 17 2 9Z"/><path opacity=".7" d="M2 11 15 18.5V31L2 23.5Z"/><path opacity=".42" d="M30 11 17 18.5V31L30 23.5Z"/></svg><b>方块工坊</b></a><div class="hub-tabs" role="navigation" aria-label="切换内容库">
   <button data-library="home">首页</button>
-  <button data-library="modules"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>模块库<small>6</small></button>
-  <button data-library="assets"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-5 4 4"/></svg>资源库<small id="total">6</small></button>
+  <button data-library="modules"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>模块库<small>12</small></button>
+  <button data-library="assets"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-5 4 4"/></svg>资源库<small id="total">8</small></button>
   <button data-library="tools"><svg viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 18h10m4 0h2M4 12h12m4 0h1"/><circle cx="10" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>工具库</button></div><button class="square hub-menu" aria-label="模块分类"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><label class="search module-search"><span data-glyph="search"></span><input type="search" id="module-search" placeholder="搜索模块、分类或功能" aria-label="搜索模块"><kbd>/</kbd></label><label class="search"><span data-glyph="search"></span><input type="search" id="q" placeholder="搜索资源名称或分类" aria-label="搜索"><kbd>/</kbd></label><button id="theme" class="square" aria-label="切换主题" title="切换主题"></button><button class="admin-btn module-action accent" data-guide="import">＋ 导入模块</button>
 <button class="admin-btn module-action" data-guide="export">导出模块</button>
 <button class="admin-btn hub-help" data-guide="modules"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>使用指南</button>
@@ -54,4 +54,4 @@
 <div role="status" id="toast"></div>
 </template>
 <dialog id="guide"><div class="bar"><strong>方块工坊 · 在线体验</strong><button class="square" aria-label="关闭说明" data-glyph="close"></button></div><div id="instructions"></div></dialog>
-<script src="model.bundle.js"></script><script src="studio-demo.js"></script></body></html>
+<script src="model.bundle.js"></script><script src="studio-demo.js?v=2"></script></body></html>
