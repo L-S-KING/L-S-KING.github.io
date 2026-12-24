@@ -16,6 +16,7 @@ function createViewer(dialog,describe,icon){
  for(const b of tools.querySelectorAll('[title]'))if(!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.title);
  let queue=[],index=0,frame,slow;
  function release(){
+  window.portfolioMeter?.stop();
   clearTimeout(slow);
   if(frame){frame.onload=frame.onerror=null;frame.remove();frame=null}
  }
@@ -41,7 +42,10 @@ function createViewer(dialog,describe,icon){
    if(frame!==current)return;
    clearTimeout(slow);
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    if(frame===current&&dialog.open)cover.hidden=true;
+    if(frame===current&&dialog.open&&!cover.hidden){
+     cover.hidden=true;
+     window.portfolioMeter?.start(item.metricId);
+    }
    }));
   };
   function delay(message){

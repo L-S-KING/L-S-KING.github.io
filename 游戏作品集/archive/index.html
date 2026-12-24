@@ -3,8 +3,9 @@
 <title>历年试玩作品展 · 游戏作品集</title>
 <link rel="preload" as="image" href="../web/sm-hd1411.webp" media="(max-width:740px)" fetchpriority="high">
 <link rel="preload" as="image" href="../web/hd1411.webp" media="(width > 740px)" fetchpriority="high">
-<link rel="preload" as="script" href="../viewer.js?v=2">
+<link rel="preload" as="script" href="../viewer.js?v=3">
 <link rel="preload" as="script" href="catalog.js?v=449">
+<script defer src="../measure.js" data-page="archive"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152038;font:15px "Microsoft YaHei",sans-serif}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}button:hover,a:hover{color:#245bea}button:active{transform:scale(.97)}
 header{background:white;border-bottom:1px solid #e6ebf3}nav,main{width:min(1240px,92%);margin:auto}nav,.row,.info,.tools{display:flex;align-items:center;gap:16px}nav{height:76px}strong{font:1000 italic 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:39px;height:39px}nav b{font-size:17px;border-left:1px solid #d6dce7;padding-left:16px}label{margin-left:auto;background:#f3f5fa;border-radius:12px;color:#76829a;display:flex;align-items:center;padding:0 14px;gap:8px}input{width:clamp(148px,18vw,260px);height:42px;outline:none;background:none;border:none}label:focus-within{outline:2px solid #386dfa}#fav{font-weight:bold;font-size:14px;margin-left:8px}.saved{color:#ff476c!important}.saved svg{fill:currentColor}
@@ -96,7 +97,7 @@ iframe{background:black}
 <footer hidden><button id="back">上一页</button><span id="pages"></span><button id="more">下一页</button></footer></main>
 <dialog aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
 <script src="catalog.js?v=449"></script>
-<script src="../viewer.js?v=2"></script>
+<script src="../viewer.js?v=3"></script>
 <script>
 const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';
@@ -451,7 +452,7 @@ function render(){
 const openPlayer=createViewer(modal,w=>{
  const [,id]=ref(w);
  const name=cover(w)?.[2]||w.title;
- return {title:id+' · '+name,url:previewUrl(w),image:'covers/'+w.key+'.webp',
+ return {title:id+' · '+name,metricId:w.key,url:previewUrl(w),image:'covers/'+w.key+'.webp',
   sandbox:'allow-scripts allow-pointer-lock',allow:'fullscreen'};
 },icon);
 function play(w){openPlayer(w,results)}

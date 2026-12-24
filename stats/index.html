@@ -39,28 +39,67 @@ table{border-collapse:collapse;width:100%;text-align:right;margin-top:14px;font-
 th{color:#61728f;font-size:13px;background:#f6f8fc;font-weight:500}th:first-child,td:first-child{text-align:left}tbody tr:first-child{font-weight:650;color:#1854cf}tbody tr:last-child td{border:0}
 footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
 @media(max-width:830px){.cards{grid-template-columns:1fr 1fr;gap:10px}article,section{padding:16px}main{padding:22px 0}.domain{display:none}nav{height:58px}h1{font-size:24px}article{font-size:14px;gap:5px}article small{font-size:12px}.plot{height:160px}.range button{padding:5px 10px}.day i{width:30%}.day label{font-size:11px}.day time{font-size:11px}th,td{padding:10px 4px}.legend{margin-top:12px}#status{font-size:12px}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.pair section{margin:0;min-width:0}
+.subhead{margin:30px 0 14px;font-size:23px}.subhead small{font-weight:400;margin-left:10px}
+.summary{display:flex;gap:10px 28px;flex-wrap:wrap;margin:-6px 0 22px;color:#556883;font-size:14px}
+.summary b{color:#132442;margin-left:5px}
+.barrow{display:grid;grid-template-columns:minmax(80px,1.7fr) minmax(60px,2fr) auto;gap:12px;align-items:center;margin:14px 0 0;font-size:14px;overflow-wrap:anywhere}
+.track{height:9px;background:#edf2fa;border-radius:6px;overflow:hidden}.track div{height:100%;background:#3576f5;border-radius:6px}
+.pair section:nth-child(even) .track div{background:#1baa96}.barrow small{min-width:74px;text-align:right}
+#hours{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;margin-top:16px}
+#hours div{text-align:center;color:#5a6c86;font-size:12px;min-width:0}
+#hours b{display:block;color:#174897;border-radius:6px;padding:9px 0;font-size:14px}
+#games td:first-child{white-space:normal;overflow-wrap:anywhere;max-width:280px}
+#games td,#games th{white-space:nowrap}.wide{overflow:auto}
+#rankSummary{margin:12px 0 0}#expand{margin:12px auto 0}button[hidden]{display:none}
+.links{display:flex;gap:18px;margin:14px 0;flex-wrap:wrap}.links a{color:#265cd1;font-size:14px;text-decoration:none}
+@media(max-width:720px){.pair{grid-template-columns:1fr;gap:12px}#hours{grid-template-columns:repeat(12,1fr)}.subhead small{display:block;margin:4px 0}.barrow{font-size:13px;gap:6px}.summary{gap:8px 15px}.links{gap:12px}.range button{font-size:13px}}
 </style>
-<script src="stats.js" defer></script>
+<script src="stats.js?v=2" defer></script>
 </head>
 <body>
 <header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 9 35 20 11 31Z" fill="white"/><path d="M11 9 16 9 11 31H6Z" fill="#90daff"/></svg>Playable Portfolio</div>
 <span class="domain">l-s-king.github.io / 游戏作品集</span></nav></header>
 <main>
-<div class="row"><div><h1>作品集首页访问统计</h1><p id="status" role="status">正在读取最新汇总…</p></div>
+<div class="row"><div><h1>作品集访问统计</h1><p id="status" role="status">正在读取最新汇总…</p></div>
 <button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>刷新</button></div>
-<div class="cards">
+<div class="row"><div class="links"><a href="#overview">访问概览</a><a href="#audience">访客分析</a><a href="#performance">作品表现</a><a href="#details">每日明细</a></div>
+<div class="range" role="group" aria-label="统计范围"><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30" aria-pressed="false">近 30 天</button></div></div>
+<div class="cards" id="overview">
 <article>今日访问次数<strong id="visits">—</strong><small>从站外或直接打开</small></article>
 <article>今日浏览量<strong id="views">—</strong><small>包含再次加载首页</small></article>
 <article><span id="visitLabel">近 7 天访问次数</span><strong id="totalVisits">—</strong><small id="coverage">按自然日汇总</small></article>
 <article><span id="viewLabel">近 7 天浏览量</span><strong id="totalViews">—</strong><small id="period">含今天</small></article>
 </div>
+<div class="summary"><span>昨日访问 <b id="yesterday">—</b></span><span>累计访问（自 2026-12-24）<b id="allVisits">—</b></span><span>首页平均加载 <b id="speed">—</b></span></div>
 <section>
-<div class="row"><h2>每日趋势</h2><div class="range" role="group" aria-label="统计范围"><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30" aria-pressed="false">近 30 天</button></div></div>
+<h2>首页每日趋势</h2>
 <div class="legend"><span>访问次数</span><span>浏览量</span></div>
 <div id="scroll"><div id="chart" class="plot"></div></div>
 <p id="note" aria-live="polite">横线表示当天没有统计记录。</p>
 </section>
-<section><div class="row"><h2>每日明细</h2><button id="csv" disabled>导出 CSV ↓</button></div>
+<section><h2>访问时段</h2><p>按北京时间汇总各小时的首页浏览量，颜色越深表示浏览越多。</p><div id="hours"></div></section>
+<h2 class="subhead" id="audience">访客分析<small>按首页浏览量统计，同一人可能多次浏览</small></h2>
+<div class="pair">
+<section><h2>国家或地区</h2><p>按网络出口估算</p><div id="countryName"></div></section>
+<section><h2>设备类型</h2><div id="deviceType"></div></section>
+<section><h2>浏览器</h2><div id="userAgentBrowser"></div></section>
+<section><h2>操作系统</h2><div id="userAgentOs"></div></section>
+</div>
+<section><h2>访问来源</h2><p>浏览器未提供来源时，无法区分简历、聊天链接和直接访问。</p><div id="refererHost"></div></section>
+<h2 class="subhead" id="performance">作品表现<small id="playStatus">等待读取试玩汇总</small></h2>
+<div class="cards">
+<article>试玩次数<strong id="starts">—</strong><small>精选与历年展区合计</small></article>
+<article>试玩转化率<strong id="rate">—</strong><small id="ratio">有试玩的列表页占比</small></article>
+<article>平均试玩时长<strong id="avg">—</strong><small>仅计窗口前台时间</small></article>
+<article>总试玩时长<strong id="duration">—</strong><small>不包含加载等待时间</small></article>
+</div>
+<section><h2>展区浏览量</h2><div id="sections"></div><p id="rankSummary">转化率按精选和历年列表页的打开次数计算，每次打开最多计一次转化。此处与首页概览使用不同的统计方式，数值可能有差异。</p></section>
+<section><h2>试玩排行榜</h2><p>按试玩次数排序，同一作品的精选和历年数据合并。</p>
+<div class="wide"><table id="games"><thead><tr><th>作品</th><th>次数</th><th>平均时长</th><th>总时长</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p id="emptyGames"></p><button id="expand" hidden>展开全部</button></section>
+<section id="details"><div class="row"><h2>每日明细</h2><button id="csv" disabled>导出 CSV ↓</button></div>
 <table><thead><tr><th>日期</th><th>访问次数</th><th>浏览量</th></tr></thead><tbody id="rows"></tbody></table></section>
-<footer>数据来自 Cloudflare Web Analytics，按北京时间每小时同步。仅统计作品集首页，已排除识别出的机器人。访问次数不能用来确定面试官人数，自己打开首页也可能计入。</footer>
+<footer>首页概览和访客分析来自 Cloudflare Web Analytics，排除已识别的机器人。作品表现来自独立计数器，按北京时间每小时同步。仅统计内嵌试玩窗口，时长不代表持续操作时间。网络阻断或关闭页面可能漏报。访问次数不能用于确认面试官人数。</footer>
 </main></body></html>

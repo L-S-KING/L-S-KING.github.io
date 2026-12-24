@@ -6,7 +6,109 @@ const dayMs = 86400000;
 const beijing = ms => new Date(ms + 8 * 3600000).toISOString();
 const short = date => date.slice(5).replace('-', '/');
 const number = n => n == null ? '—' : n.toLocaleString('zh-CN');
-let span = 7, report, rows = [], failed = false;
+let span = 7, report, rows = [], failed = false, expanded = false;
+const node = (tag,text='') => {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  return n;
+};
+function duration(seconds) {
+  if (seconds == null) return '—';
+  if (seconds>0&&seconds<1) return '<1秒';
+  const t=Math.round(seconds);
+  if(t<60)return t+'秒';
+  if(t<3600)return Math.floor(t/60)+'分'+t%60+'秒';
+  return Math.floor(t/3600)+'时'+Math.floor(t%3600/60)+'分';
+}
+function counts(key) {
+  const out = new Map();
+  for(const day of rows)for(const [label,n] of Object.entries(day[key]||{})){
+    out.set(label,(out.get(label)||0)+n);
+  }
+  return out;
+}
+function bars(id,series) {
+  const box=el(id);
+  box.replaceChildren();
+  const total=series.reduce((n,[,v])=>n+v,0);
+  if(!series.length)box.append(node('p','所选时段暂无记录'));
+  for(const [name,value] of series) {
+    const row=node('div'),track=node('div'),bar=node('div');
+    row.className='barrow';
+    track.className='track';
+    const pct=total?100*value/total:0;
+    bar.style.width=pct+'%';
+    track.append(bar);
+    row.append(node('span',name),track,node('small',number(value)+' 次 · '+pct.toFixed(1)+'%'));
+    box.append(row);
+  }
+}
+function audience() {
+  const samples=rows.reduce((n,d)=>n+(d.samples||0),0);
+  const ms=rows.reduce((n,d)=>n+(d.samples||0)*(d.loadMs||0),0);
+  el('speed').textContent=samples?(ms/samples/1000).toFixed(2)+' 秒':'—';
+  const hour=counts('datetimeHour'), peak=Math.max(1,...hour.values());
+  el('hours').replaceChildren();
+  for(let i=0;i<24;i++){
+    const h=String(i).padStart(2,'0'),n=hour.get(h)||0;
+    const box=node('div'),label=node('b',hour.size?number(n):'—');
+    label.style.backgroundColor='rgba(55,120,250,'+(.055+.82*n/peak)+')';
+    if(n/peak>.55)label.style.color='white';
+    box.append(label,node('span',h+'时'));
+    el('hours').append(box);
+  }
+  const device={desktop:'电脑',mobile:'手机',tablet:'平板'};
+  const countries=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['zh-CN'],{type:'region'}):null;
+  for(const key of ['countryName','deviceType','userAgentBrowser','userAgentOs','refererHost']){
+    const entries=[...counts(key)].sort((a,b)=>b[1]-a[1]).map(([name,n])=>{
+      if(key==='countryName'&&countries&&/^[A-Z]{2}$/.test(name))name=countries.of(name);
+      if(key==='deviceType')name=device[name.toLowerCase()]||name;
+      return [name,n];
+    });
+    if(entries.length>8)entries.push(['其他',entries.splice(7).reduce((n,x)=>n+x[1],0)]);
+    bars(key,entries);
+  }
+}
+function performanceReport(dates) {
+  const available=!!report.playUpdated;
+  const section={home:0,archive:0,studio:0},games=new Map();
+  let starts=0,time=0,converted=0;
+  for(const date of dates){
+    const d=report.play?.[date];
+    if(!d)continue;
+    for(const key of Object.keys(section)){
+      section[key]+=d[key]?.[0]||0;
+      converted+=d[key]?.[1]||0;
+    }
+    for(const [name,count,seconds] of d.games){
+      const row=games.get(name)||{name,count:0,time:0};
+      row.count+=count;
+      row.time+=seconds;
+      games.set(name,row);
+      starts+=count;
+      time+=seconds;
+    }
+  }
+  const loads=section.home+section.archive;
+  el('playStatus').textContent=available?'自 2026-12-24 接入 · 更新于 '+beijing(Date.parse(report.playUpdated)).slice(5,16).replace('T',' '):'等待首次同步';
+  el('starts').textContent=available?number(starts):'—';
+  el('avg').textContent=duration(starts?time/starts:null);
+  el('duration').textContent=duration(available?time:null);
+  el('rate').textContent=loads&&converted<=loads?(100*converted/loads).toFixed(1)+'%':'—';
+  el('ratio').textContent=loads?converted+' / '+loads+' 次列表访问产生试玩':'尚无列表访问记录';
+  bars('sections',available?[['精选首页',section.home],['历年作品展',section.archive],['方块工坊',section.studio]]:[]);
+  const list=[...games.values()].filter(g=>g.count).sort((a,b)=>b.count-a.count||b.time-a.time);
+  el('ranking').replaceChildren();
+  for(const [i,g] of list.slice(0,expanded?list.length:10).entries()){
+    const tr=node('tr');
+    for(const text of [(i+1)+'. '+g.name,number(g.count),duration(g.time/g.count),duration(g.time)])
+      tr.append(node('td',text));
+    el('ranking').append(tr);
+  }
+  el('expand').hidden=list.length<=10;
+  el('expand').textContent=expanded?'收起':'展开全部 '+list.length+' 款';
+  el('emptyGames').textContent=list.length?'':available?'所选时段暂无试玩记录。':'尚未收到试玩汇总。';
+}
 
 function validate(data) {
   if (!Number.isFinite(Date.parse(data?.updated)) || !Array.isArray(data.days) ||
@@ -30,6 +132,10 @@ function render() {
   const days = new Map(report.days.map(d => [d.date,d]));
   const dates = Array.from({length:span}, (_,i) => beijing(now - dayMs*(span-1-i)).slice(0,10));
   rows = dates.map(date => days.get(date)).filter(Boolean);
+  el('yesterday').textContent=number(days.get(dates.at(-2))?.visits);
+  el('allVisits').textContent=number(report.cumulative);
+  audience();
+  performanceReport(dates);
   const sum = key => rows.length ? rows.reduce((n,d) => n+d[key],0) : null;
   el('visits').textContent = number(days.get(today)?.visits);
   el('views').textContent = number(days.get(today)?.views);
@@ -115,7 +221,9 @@ async function refresh() {
   }
 }
 const ranges = document.querySelectorAll('[data-days]');
+el('expand').onclick=()=>{expanded=!expanded;render()};
 for (const btn of ranges) btn.onclick = () => {
+  expanded=false;
   span = Number(btn.dataset.days);
   for (const other of ranges) other.setAttribute('aria-pressed', String(other===btn));
   render();
