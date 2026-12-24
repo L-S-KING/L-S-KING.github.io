@@ -99,8 +99,11 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 </style>
 <link rel="stylesheet" href="engineering/lab.css">
 <link rel="stylesheet" href="blockworks/entry.css">
-<header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索项目或编号" aria-label="搜索项目或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
+<link rel="stylesheet" href="engineering/spotlight.css">
+<script src="engineering/spotlight.js"></script>
+<header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索玩法、技术或编号" aria-label="搜索玩法、技术或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><div class="actions"><button id="go">立即试玩</button><button id="details">技术详情</button></div><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
+<div id="spotlight" role="group" aria-label="切换技术代表作"></div>
 <div class="quick">
  <span><b>28</b>精选试玩</span>
  <a href="archive/index.html"><b>450</b>历年试玩</a>
@@ -122,6 +125,12 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
  <span>C　2.3.4<i style="--bar:91.4%"></i>4.57 MB</span>
  <span>D　3.8.3<i style="--bar:72.5%"></i>3.62 MB</span>
  <em>4 个包体积达标，样本 B 启动时出现黑屏</em></a>
+ <div class="tryTools"><b>推荐体验</b>
+  <a href="blockworks/index.html#tools/model">旋转示例模型 ↗</a>
+  <a href="blockworks/index.html#tools/particles">调整粒子效果 ↗</a>
+  <a href="blockworks/index.html#modules">浏览玩法模块 ↗</a>
+  <a href="blockworks/index.html#tools/playable">调整包体预算 ↗</a>
+ </div>
 </section>
 <section id="workshop" class="workshop" aria-labelledby="workTitle">
  <div class="workTitle"><span>ENGINEERING</span><h2 id="workTitle">开发工具与工程实践</h2></div>
@@ -148,9 +157,10 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 <dialog id="case" aria-labelledby="caseTitle">
  <div class="casePhoto"><img alt=""><h2 id="caseTitle"></h2><button id="dismiss" aria-label="关闭技术详情">×</button></div>
  <div class="caseBody">
-  <div class="caseMeta"></div>
+  <div class="caseMeta"></div><div id="contribution" hidden></div>
   <h3 id="question"></h3><p id="logic"></p>
   <h3>实现细节</h3><p id="edge"></p>
+  <div id="experiment" hidden></div>
   <div class="caseFoot"><span></span><button>立即试玩</button></div>
  </div>
 </dialog>
@@ -196,7 +206,8 @@ const games=[
  {"project":"BA","id":"BAPL122","file":"games/BA/BAPL122_甜品宾果.html","title":"甜品宾果","group":"数字宾果","focus":66,"desc":"跟随叫号点亮数字，连成一线。"},
  {"project":"WWV","id":"WWVPL007","file":"games/WWV/WWVPL007_舰艇武装战.html","title":"舰艇武装战","group":"战斗养成","focus":48,"desc":"给舰艇装备武器，迎战空中来袭的敌人。"}
 ];
-const order=games.map(g=>g.id);
+const featured=spotlight.map(item=>games.find(g=>g.id===item.id));
+const order=[...new Set([...featured,...games])].map(g=>g.id);
 const numberOf=g=>Number(String(g.id).match(/\d+$/)?.[0]??0);
 const projects={
  GOF:'Whiteout Survival（无尽冬日）', VM3:'Truck Star', DA:'Dragonscapes Adventure',
@@ -207,7 +218,7 @@ const codes=[...new Set(games.map(g=>g.project))];
 let project='',features=[];
 function choose(code){
  project=code;category='全部';only=false;$('#q').value='';
- features=code?games.filter(g=>g.project===code):codes.map(k=>games.find(g=>g.project===k));
+ features=code?games.filter(g=>g.project===code):featured;
  const groupsHere=[...new Set(games.filter(g=>g.project===code).map(g=>g.group))];
  $('#filters').replaceChildren();
  if(groupsHere.length>1)for(const c of ['全部',...groupsHere]){
@@ -232,16 +243,25 @@ const cases={
  FATPL030:['2.3.4','拖拽与合成','怎样避免拖放失败后棋子错位？','按下时记录选中的棋子，拖动时让它跟随手指。松手后检查目标是否能合成，条件不满足就让棋子回到原位。','合成时先移除当前节点的触摸监听，再处理旧棋子的销毁、新棋子的生成和周边障碍的变化。','先拖到不同棋子上，再尝试合并相同棋子。'],
  FCTPL124:['2.3.4','碰撞与升级','碰到岩石时，怎样让收割机停下来？','将收割机移动、刀盘表现和碰撞检测分开处理。撞到岩石后暂停收割，切换受阻表现并显示升级提示。','升级时按等级更新车身和齿轮动画。岩石破碎后恢复前进，卡车单独处理木材装载和进出场。','对比碰撞、升级和继续伐木三个阶段。'],
  FFAPL139:['2.3.4','农场生产与扩建','收割、交付和新地块如何衔接？','角色进入不同交互区时，分别处理作物收割、饲料拾取和牛奶收取。交付完成后更新背包里的物品和数量显示。','支付时根据持有金额判断是否解锁地块。资金不足会给出提示，完成支付才显示新的可经营区域。','收集并交付作物，再到扩建位置试试。'],
- 1404:['3.8.6','钓鱼状态切换','鱼上钩后，什么时候算入库？','把抛竿、等待、咬钩和收竿分开处理。鱼在空中时持续跟随钓竿，等释放动作触发后，再交给鱼群控制器计算落点。','多个钓位共用容量限制。储量到上限时，自动钓鱼的工人会暂停，避免继续产出。','留意鱼离开水面到落地的过程。'],
- 1357:['3.8.6','建造与战斗联动','箭塔建了一半就能攻击吗？','箭塔预览根据交付进度更新外观。显示节点之前先关闭弩箭逻辑，避免预览状态提前锁定目标或发射。','建造完成后再启用攻击。各座塔分别维护解锁状态，控制器统一调整攻击范围。','向建造点交付，观察箭塔何时开始攻击。'],
- 1302:['3.8.6','首领索敌与转向','多名角色进入攻击范围时，巨熊该打谁？','触发器记录进出范围的角色，攻击前检查目标是否仍然有效。目标离开或失效后，重新选择可攻击的角色。','根据目标方向计算转角，先把巨熊转向目标，再衔接攻击动画。追击过程中单独处理近身距离。','绕到巨熊侧面，观察它的转向和追击。'],
- 1411:['3.8.3','加工与顾客交易','怎样把狩猎、加工和售卖串起来？','生肉入炉时分配位置，加工完成后再将烤肉转入成品堆。两种物料各自管理，烟雾表现跟随加工过程。','顾客到位后开始检查库存。取货时计算商品飞行终点，按购买进度更新头顶的需求气泡。','带猎物回营地，观察顾客取货和订单进度。'],
+ 1404:['3.8.6'],
+ 1357:['3.8.6'],
+ 1302:['3.8.6'],
+ 1411:['3.8.3'],
  'GOFPLxxx':['3.8.6','路径采样与拖拽','角色转弯时，怎样让获救者沿河道跟上？','记录玩家移动轨迹，按照拖拽顺序从历史路径取点。落水者沿走过的路线移动，转弯时也能保持前后间距。','接近岸边后，从水面跟随切换到攀爬，再把角色交给岸上的后续行为。','拖着幸存者转弯，观察绳索和上岸动作。'],
  1104:['3.8.3','物料交付时序','飞到一半的玉米能被再次取走吗？','桌面上的玉米用参考节点确定朝向、起点和缩放，再按位置间隔与容量分配落点。','交付开始时标记为移动中，飞行动画结束后才解除标记。后续工序取料时跳过在途物品。','跟着一批玉米看收割和交付的衔接。'],
  1258:['3.8.3','角色与载具切换','上下车时怎样交接控制权？','登车时记录角色状态并切换到火炉车控制。离车时计算落点，用贝塞尔曲线衔接跳下车辆的动作。','下车动画结束后恢复角色控制并清理载具引用。停车区和车辆损坏分别处理停放与重置。','试着上下火炉车，观察移动控制的变化。'],
  1280:['3.8.3','磁吸队列与容量','材料同时飞来时，怎样避免背包超收？','容量计算同时纳入已堆放、飞行中、排队等待的材料。物品进入队列时就占用名额，无需等它落到背包上。','磁铁记录范围内的候选物，分批处理吸附。释放材料后，重新检查仍在范围内的物品。','让磁铁靠近密集的材料堆，观察吸附顺序。']
 };
+for(const item of spotlight){
+ const id=item.id;
+ cases[id]=[cases[id][0],item.title,item.short,item.problem,item.solution,item.hint];
+}
 function showCase(g){
+ const item=spotlight.find(s=>s.id===g.id);
+ $('#case').classList.toggle('demonstration',!!item);
+ $('#contribution').hidden=!item;
+ $('#contribution').textContent=item?'我的开发工作 · '+item.role:'';
+ showExperiment(item);
  const [version,topic,question,first,second,hint]=cases[g.id],sheet=$('#case');
  $('#caseTitle').textContent=g.title;
  $('#case img').src='covers/'+g.id+'.jpg';
@@ -300,6 +320,14 @@ $('#dots').style.visibility=features.length===1?'hidden':'visible';
 $('#tag').innerHTML=icon('star')+' 精选作品　/　'+(project?g.group:projects[g.project]);
 $('h1').textContent=g.title;$('#desc').textContent=desc;$('#go').onclick=()=>play(g);
 $('#details').hidden=!cases[id];$('#details').onclick=()=>showCase(g);
+const item=spotlight.find(x=>x.id===id);
+$('#banner').classList.toggle('showcase',!project);
+$('#details').textContent=item?'交互拆解':'技术详情';
+if(!project){
+ $('#tag').innerHTML=icon('star')+' 代表作 0'+(slide+1)+'　/　'+item.title;
+ $('#desc').textContent=item.short;
+}
+[...$('#spotlight').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===slide)));
 $('#dots').innerHTML=features.map((a,j)=>'<button aria-label="精选 '+(j+1)+'" class="'+(slide===j?'on':'')+'"></button>').join('');
 $('#dots').childNodes.forEach((b,j)=>b.onclick=()=>feature(j))
 }
@@ -307,11 +335,11 @@ $('#prev').onclick=()=>feature(slide-1);$('#next').onclick=()=>feature(slide+1);
 function render(){
 stopPreview();
 let term=$('#q').value.trim().toLowerCase(),sort=$('select').selectedIndex;
-let list=games.filter(g=>(!project||g.project===project)&&(!only||saved.has(g.id))&&(category==='全部'||g.group===category)&&([g.id,g.file,g.group,g.title,g.project,projects[g.project]].join(' ')).toLowerCase().includes(term));
+let list=games.filter(g=>(!project||g.project===project)&&(!only||saved.has(g.id))&&(category==='全部'||g.group===category)&&([g.id,g.file,g.group,g.title,g.project,projects[g.project],cases[g.id]?.[1],spotlight.find(x=>x.id===g.id)?.role,spotlight.find(x=>x.id===g.id)?.area].join(' ')).toLowerCase().includes(term));
 list.sort((a,b)=>sort===1?numberOf(b)-numberOf(a):sort===2?numberOf(a)-numberOf(b):order.indexOf(a.id)-order.indexOf(b.id));
 $('#heading').textContent=only?'我的收藏':projects[project]||'全部项目';
 $('small').textContent=list.length;$('#fav').classList.toggle('saved',only);$('#fav').setAttribute('aria-pressed',only);$('#fav').title=only?'显示全部游戏':'我的收藏';
-$('#banner').style.display=term||only||category!=='全部'?'none':'';$('.row').style.marginTop=$('#banner').style.display?'30px':'';
+$('#banner').style.display=term||only||category!=='全部'?'none':'';$('#spotlight').hidden=!!project||!!$('#banner').style.display;$('.row').style.marginTop=$('#banner').style.display?'30px':'';
 $('#filters').childNodes.forEach(b=>b.classList.toggle('on',category===b.textContent));
 $('#grid').innerHTML=list.length?'':'<p class="empty">'+(only&&!term&&!list.length?'点击封面上的爱心收藏游戏':'没有符合条件的游戏')+'</p>';
 for(const code of codes){
@@ -354,6 +382,7 @@ $('#close').onclick=()=>modal.close();modal.onclose=()=>{$('iframe')?.remove();i
 $('#reload').onclick=()=>play(active);$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#dismiss').innerHTML=icon('close');
 $('.caseFoot button').insertAdjacentHTML('afterbegin',icon('play'));
+setupSpotlight(games,feature);
 choose('');
 if(['#workshop','#studio'].includes(location.hash))$(location.hash).scrollIntoView();
 </script></html>

@@ -80,8 +80,10 @@ iframe{background:black}
 @media(max-width:380px){strong{font-size:0;gap:0}#heading{font-size:15px}small{padding:3px 5px}}
 @media(prefers-reduced-motion:reduce){article,.art img{transition:none}}
 </style>
+<link rel="stylesheet" href="../engineering/spotlight.css">
 <header><nav><a href="../index.html" title="返回作品集"><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong></a><b>历年试玩作品展</b><label><input id="q" type="search" placeholder="搜索玩法、系列或编号" aria-label="搜索玩法、系列或编号"></label><button id="fav" aria-label="我的收藏"><span>我的收藏</span></button></nav><div id="projects" aria-label="系列筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><button id="go">立即试玩</button><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
+<div id="years" class="years" role="group" aria-label="按年份查看代表玩法"></div>
 <div class="row"><h2><span id="heading">全部项目</span> <small aria-live="polite"></small></h2><div id="filters"></div><button id="random">随机试玩</button>
 <select aria-label="排序与浏览方式"><option>系列推荐</option><option>全部作品</option><option>编号从高到低</option><option>编号从低到高</option></select></div>
 <button id="reset" hidden>清除筛选 ×</button>
@@ -315,7 +317,21 @@ function reset(){
  project=year=search.value='';
  only=false;sort.selectedIndex=0;update();
 }
+const periodTopics=[
+ ['早期','宾果与棋子下落'],['2024','拖拽与合成'],['2025','棋盘判定与双轨运输'],['2026','多角色追击与建造联动']
+];
+for(const [period,topic] of periodTopics){
+ const items=works.filter(w=>w.refs.some(([y])=>y===period));
+ const button=document.createElement('button');
+ button.dataset.period=period;
+ button.innerHTML='<em>'+period+'　↗</em><b>'+topic+'</b><span>'+items.length+' 款 · '+new Set(items.map(w=>w.group)).size+' 个系列</span>';
+ button.onclick=()=>{year=year===period?'':period;update()};
+ $('#years').append(button);
+}
+$('#years').insertAdjacentHTML('afterend','<p id="periodNote" style="font-size:12px;color:#586e8c;margin:-12px 0 24px">按年份浏览代表玩法。跨年收录的作品会出现在多个年份，全部作品已去重。</p>');
 function update(){
+ $('#periodNote').hidden=$('#years').hidden=!!(project||search.value.trim()||only||sort.selectedIndex);
+ for(const b of $('#years').children)b.setAttribute('aria-pressed',String(year===b.dataset.period));
  page=0;
  for(const [sel,value] of [['#projects',project],['#filters',year]]){
   for(const b of $(sel).children){
