@@ -84,32 +84,30 @@ def totals(day, now):
             row[key] = dict(counts)
     perf = query(f'p:rumPerformanceEventsAdaptiveGroups(limit:1,filter:{where}){{count avg{{pageLoadTime}}}}')["p"]
     if perf and perf[0]["avg"]["pageLoadTime"] is not None:
-        row["loadMs"] = round(perf[0]["avg"]["pageLoadTime"], 1)
+        # RUM returns microseconds. The dashboard uses milliseconds.
+        row["loadMs"] = round(perf[0]["avg"]["pageLoadTime"] / 1000, 1)
         row["samples"] = perf[0]["count"]
     return row
 
 
 def build(days, now):
     today = now.date()
-    first = START
+    first = max(START, today - 29 * DAY)
     records = {row["date"]: row for row in days}
     output = []
     day = first
     while day <= today:
         key = day.isoformat()
         row = records.get(key)
-        if day >= today - DAY or (not row and day >= today - 29*DAY):
+        if day >= today - DAY or not row:
             row = totals(day, now)
-        if not row:
-            day += DAY
-            continue
         if not all(type(n) is int and n >= 0 for n in (row["visits"], row["views"])):
             raise ValueError("Invalid daily counts")
         output.append(row)
         day += DAY
     if not output:
         raise ValueError("Clock predates analytics installation")
-    return dict(updated=utc(now), days=output, cumulative=sum(r["visits"] for r in output))
+    return dict(updated=utc(now), days=output[-30:], cumulative=sum(r["visits"] for r in output))
 
 
 if __name__ == "__main__":
@@ -117,6 +115,9 @@ if __name__ == "__main__":
     prev = api(DATA + "?ref=stats-data", token)
     prior = json.loads(base64.b64decode(prev["content"]))
     doc = build(prior["days"], datetime.now(LOCAL))
+    doc["cumulative"] += prior.get("beforeWindow", 0) + sum(
+        r["visits"] for r in prior["days"] if r["date"] < doc["days"][0]["date"])
+    doc["beforeWindow"] = doc["cumulative"] - sum(r["visits"] for r in doc["days"])
     try:
         req = Request('https://portfolio-counter.portfolio-cloudflare-cli.workers.dev/summary',
                       headers={"User-Agent":"Portfolio-Stats"})
@@ -126,8 +127,8 @@ if __name__ == "__main__":
             raise ValueError("Invalid play data")
         doc["play"] = summary
         doc["playUpdated"] = doc["updated"]
-    except (OSError, ValueError):
-        print("::warning::Could not refresh game totals")
+    except (OSError, ValueError) as exc:
+        print("::warning::Could not refresh game totals", type(exc).__name__, getattr(exc, "code", ""))
         for key in ("play","playUpdated"):
             if key in prior:
                 doc[key] = prior[key]
