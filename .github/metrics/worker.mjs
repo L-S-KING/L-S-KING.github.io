@@ -7,8 +7,19 @@ const reject = status => new Response(null,{status});
 
 export default {
   async scheduled(controller,{DB}){
-    await DB.prepare('DELETE FROM daily WHERE day<?').bind(date(29)).run();
-    await DB.prepare("DELETE FROM reports WHERE json_extract(payload,'$.days[#-1].date')<?").bind(date(29)).run();
+    const cutoff=date(29);
+    await DB.prepare('DELETE FROM daily WHERE day<?').bind(cutoff).run();
+    const payload=await DB.prepare('SELECT payload FROM reports WHERE id=1').first('payload');
+    if(!payload)return;
+    const doc=JSON.parse(payload);
+    for(const day of doc.days){
+      if(day.date<cutoff)doc.beforeWindow=(doc.beforeWindow||0)+day.visits;
+    }
+    doc.days=doc.days.filter(d=>d.date>=cutoff);
+    for(const day in doc.play)if(day<cutoff)delete doc.play[day];
+    // Avoid overwriting an hourly refresh that finished during cleanup.
+    await DB.prepare('UPDATE reports SET payload=? WHERE id=1 AND payload=?')
+      .bind(JSON.stringify(doc),payload).run();
   },
   async fetch(request, {DB,READER,SYNC}) {
     const path = new URL(request.url).pathname;
