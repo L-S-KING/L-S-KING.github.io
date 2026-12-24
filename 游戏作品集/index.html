@@ -99,8 +99,8 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 </style>
 <link rel="stylesheet" href="engineering/lab.css">
 <link rel="stylesheet" href="blockworks/entry.css">
-<link rel="stylesheet" href="engineering/spotlight.css">
-<script src="engineering/spotlight.js"></script>
+<link rel="stylesheet" href="engineering/spotlight.css?v=2">
+<script src="engineering/spotlight.js?v=2"></script>
 <header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索玩法、技术或编号" aria-label="搜索玩法、技术或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><div class="actions"><button id="go">立即试玩</button><button id="details">技术详情</button></div><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
 <div id="spotlight" role="group" aria-label="切换技术代表作"></div>
@@ -160,7 +160,6 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
   <div class="caseMeta"></div><div id="contribution" hidden></div>
   <h3 id="question"></h3><p id="logic"></p>
   <h3>实现细节</h3><p id="edge"></p>
-  <div id="experiment" hidden></div>
   <div class="caseFoot"><span></span><button>立即试玩</button></div>
  </div>
 </dialog>
@@ -258,10 +257,9 @@ for(const item of spotlight){
 }
 function showCase(g){
  const item=spotlight.find(s=>s.id===g.id);
- $('#case').classList.toggle('demonstration',!!item);
+ $('#case').classList.toggle('featuredCase',!!item);
  $('#contribution').hidden=!item;
  $('#contribution').textContent=item?'我的开发工作 · '+item.role:'';
- showExperiment(item);
  const [version,topic,question,first,second,hint]=cases[g.id],sheet=$('#case');
  $('#caseTitle').textContent=g.title;
  $('#case img').src='covers/'+g.id+'.jpg';
@@ -280,7 +278,13 @@ $('#dismiss').onclick=()=>$('#case').close();
 let preview,timer;
 function stopPreview(){
  clearTimeout(timer);
- if(preview){preview.pause();preview.removeAttribute('src');preview.load();preview.remove();preview=null}
+ if(!preview)return;
+ const video=preview;
+ preview=null;
+ video.remove();
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
 }
 function bindPreview(el,g){
  const media=el.querySelector('.media');
@@ -293,10 +297,19 @@ function bindPreview(el,g){
    preview=video;video.muted=true;video.playsInline=true;video.loop=true;
    video.setAttribute('aria-hidden','true');
    video.style.objectPosition='50% '+g.focus+'%';
-   video.onplaying=()=>video.classList.add('ready');
-   video.src='previews/'+g.id+'.webm';
-   media.append(video);video.play().catch(()=>video.remove());
-  },320);
+   video.poster=media.querySelector('img').src;
+   const reveal=()=>{
+    if(preview===video&&video.isConnected&&video.readyState>=2)video.classList.add('ready');
+   };
+   const fallback=()=>{if(preview===video)stopPreview()};
+   video.addEventListener('error',fallback,{once:true});
+   // The playing event can precede presentation of the first decoded frame.
+   if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(reveal);
+   else video.addEventListener('playing',()=>requestAnimationFrame(()=>requestAnimationFrame(reveal)),{once:true});
+   video.src='previews/'+g.id+'.webm?v=2';
+   media.append(video);
+   video.play().catch(fallback);
+  },140);
  };
  el.onpointerleave=stopPreview;
 }
@@ -322,7 +335,6 @@ $('h1').textContent=g.title;$('#desc').textContent=desc;$('#go').onclick=()=>pla
 $('#details').hidden=!cases[id];$('#details').onclick=()=>showCase(g);
 const item=spotlight.find(x=>x.id===id);
 $('#banner').classList.toggle('showcase',!project);
-$('#details').textContent=item?'交互拆解':'技术详情';
 if(!project){
  $('#tag').innerHTML=icon('star')+' 代表作 0'+(slide+1)+'　/　'+item.title;
  $('#desc').textContent=item.short;
