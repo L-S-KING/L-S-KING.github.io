@@ -35,7 +35,12 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 @media(max-width:740px){#projects{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 6px;padding-bottom:6px}#projects button{font-size:0;border:none;padding:7px 0;border-radius:8px;background:#f4f7fc}#projects button:after{content:attr(data-code);font-size:13px}#projects button:first-child:after{content:'全部'}#projects button.on{color:white;background:#2864ef}#tag{font-size:10px}#heading{font-size:17px}#banner h1{max-width:60%}}
 
 [hidden]{display:none!important}
-#projects{justify-content:space-between;gap:18px;scrollbar-width:thin}
+#projects{justify-content:space-between;gap:10px;scrollbar-width:thin}
+@media(min-width:741px) and (max-width:1330px){
+ #projects button{font-size:0}
+ #projects button:after{content:attr(data-code);font-size:13px}
+ #projects button:first-child:after{content:'全部'}
+}
 #reset{font-size:13px;color:#245bea;margin-bottom:18px}
 #projects button{flex:none}
 #projects button.on{color:#245bea}
@@ -377,8 +382,9 @@ function card(w,index){
  };
  return el;
 }
-function cards(items,start=0){
+function cards(items,start=0,columns=4){
  const row=document.createElement('div');row.className='cards';
+ row.style.setProperty('--columns',columns);
  items.forEach((w,i)=>row.append(card(w,start+i)));
  $('#grid').append(row);
 }
@@ -397,14 +403,15 @@ function render(){
    if(!items.length)continue;
    const h=document.createElement('h3');h.className='projectTitle';
    h.innerHTML='<span>'+group+'</span>'+(projects[group]||'系列试玩')+'<i>'+items.length+' 款</i>';
-   if(items.length>4){
+   const picks=items.filter(cover);
+   const limit=picks.length===3?3:4;
+   if(items.length>limit){
     const more=document.createElement('button');more.textContent='进入系列 ›';
     more.onclick=()=>{project=group;update();window.scrollTo(0,0)};
     h.append(more);
    }
    grid.append(h);
-   const picks=items.filter(cover);
-   cards([...picks,...items.filter(w=>!cover(w))].slice(0,4),picks.length);
+   cards([...picks,...items.filter(w=>!cover(w))].slice(0,limit),picks.length,limit);
   }
  }else{
   cards(results.slice(page*size,(page+1)*size),page*size);
