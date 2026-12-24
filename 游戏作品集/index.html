@@ -124,15 +124,22 @@ const games=[
  {"project":"BA","id":"BAPL122","file":"games/BA/BAPL122_甜品宾果.html","title":"甜品宾果","group":"数字宾果","focus":66,"desc":"跟随叫号点亮数字，连成一线。"},
  {"project":"WWV","id":"WWVPL007","file":"games/WWV/WWVPL007_舰艇武装战.html","title":"舰艇武装战","group":"战斗养成","focus":48,"desc":"给舰艇装备武器，迎战空中来袭的敌人。"}
 ];
-const featured=[1411,1302,1357,1404].map(id=>games.find(g=>g.id===id));
-const order=[...new Set([...featured,...games])].map(g=>g.id);
+const featuredIds={
+ GOF:1411, FFA:'FFAPL139', VM3:'TSPL050', FCT:'FCTPL121', IM:'IMPL160',
+ FAT:'FATPL030', DA:'Playable106', BA:'BAPL014', WWV:'WWVPL007'
+};
+const codes=[...new Set(games.map(g=>g.project))];
+const featured=codes.map(code=>{
+ const entries=games.filter(g=>g.project===code);
+ return entries.find(g=>g.id===featuredIds[code])??entries[0];
+});
+const order=[...new Set([1411,1302,1357,1404,...games.map(g=>g.id)])];
 const numberOf=g=>Number(String(g.id).match(/\d+$/)?.[0]??0);
 const projects={
  GOF:'Whiteout Survival（无尽冬日）', VM3:'Truck Star', DA:'Dragonscapes Adventure',
  WWV:'High Seas Hero', BA:'Bingo Aloha', FFA:'Family Farm Adventure',
  IM:'Idle Mafia', FAT:'Tasty Travels', FCT:'Frozen City'
 };
-const codes=[...new Set(games.map(g=>g.project))];
 let project='',features=[];
 function choose(code){
  project=code;category='全部';only=false;$('#q').value='';
@@ -205,6 +212,7 @@ if(g.project==='GOF'){
 }
 $('#banner').classList.toggle('other',g.project!=='GOF');
 if(g.project!=='GOF'){
+ $('.shot').style.objectPosition='50% '+g.focus+'%';
  $('.shot').src='covers/'+id+'.jpg';
  $('#banner').style.setProperty('--pic','url("covers/'+id+'.jpg")')
 }
