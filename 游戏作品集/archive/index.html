@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>历年试玩作品展 · 游戏作品集</title>
+<link rel="preload" as="image" href="../web/sm-hd1411.webp" media="(max-width:740px)" fetchpriority="high">
+<link rel="preload" as="image" href="../web/hd1411.webp" media="(width > 740px)" fetchpriority="high">
+<link rel="preload" as="script" href="../viewer.js?v=2">
+<link rel="preload" as="script" href="catalog.js?v=449">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152038;font:15px "Microsoft YaHei",sans-serif}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}button:hover,a:hover{color:#245bea}button:active{transform:scale(.97)}
 header{background:white;border-bottom:1px solid #e6ebf3}nav,main{width:min(1240px,92%);margin:auto}nav,.row,.info,.tools{display:flex;align-items:center;gap:16px}nav{height:76px}strong{font:1000 italic 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:39px;height:39px}nav b{font-size:17px;border-left:1px solid #d6dce7;padding-left:16px}label{margin-left:auto;background:#f3f5fa;border-radius:12px;color:#76829a;display:flex;align-items:center;padding:0 14px;gap:8px}input{width:clamp(148px,18vw,260px);height:42px;outline:none;background:none;border:none}label:focus-within{outline:2px solid #386dfa}#fav{font-weight:bold;font-size:14px;margin-left:8px}.saved{color:#ff476c!important}.saved svg{fill:currentColor}
@@ -13,7 +17,7 @@ h1{font-size:clamp(34px,3.5vw,52px);margin:12px 0 8px;letter-spacing:1px}#desc{c
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:60px}article{background:white;box-shadow:0 3px 14px #12264e0a,0 0 0 1px #13284c09;overflow:hidden;border-radius:17px;position:relative;transition:.2s}article:hover{transform:translateY(-4px);box-shadow:0 8px 25px #1433601c}.game{display:block;text-align:left;width:100%}img{display:block;width:100%;aspect-ratio:1.68;object-fit:cover;object-position:50% 51%;background:#d5e4f4}.info{padding:15px 16px;justify-content:space-between;gap:4px}.info b{font-size:17px}.info em{display:block;color:#75839b;font:13px/1.5 Arial;margin-top:5px}.info i{background:#edf3ff;color:#2864ef;border-radius:50%;display:grid;place-items:center;width:37px;height:37px;flex:none}.game:hover i{background:#2864ef;color:white}.heart{position:absolute;right:11px;top:11px;width:32px;height:32px;background:#0d244c70}.heart svg{width:18px}.empty{grid-column:1/-1;text-align:center;padding:60px;color:#65748c}
 dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px);height:96dvh;max-width:100%;max-height:100dvh;border-radius:14px}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#071226db;backdrop-filter:blur(7px)}.tools{padding:0 14px;min-height:52px;gap:14px}.tools b{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tools button:hover,.tools a:hover{color:#ffda48}iframe{width:100%;flex:1;border:none;min-height:0}body:has(dialog[open]){overflow:hidden}:fullscreen dialog{width:100%;height:100%;border-radius:0}
 @media(max-width:1080px){#grid{grid-template-columns:repeat(3,1fr);gap:16px}#filters{order:3;width:100%;overflow:auto;white-space:nowrap}#banner:before{background-size:175%;background-position:var(--left) var(--focus)}}
-@media(max-width:740px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}nav b,#fav span,.info i,#dots{display:none}nav{height:64px;gap:8px}strong{font-size:19px;gap:5px}strong svg{width:30px}input{width:32vw;font-size:13px;height:36px}label{padding:0 7px;gap:3px}#banner{margin:16px 0 22px;height:225px;border-radius:16px;padding-left:5%}#banner:before{background-size:max(225%,720px);background-position:33% var(--focus)}#banner:after{background:linear-gradient(90deg,#0b2247f5,#113969ab 45%,transparent 78%)}h1{font-size:27px}#desc{font-size:12px;width:54%;margin-bottom:14px}#tag{font-size:11px}#go{font-size:14px;padding:9px 16px}.arrows{right:12px;bottom:14px}.arrows button{width:32px;height:32px}h2{font-size:21px}.row{gap:12px;margin-bottom:14px}#filters button{padding:7px 11px;font-size:13px}.info{padding:10px}.info b{font-size:14px}.info em{font-size:11px}.heart{right:6px;top:6px;width:27px;height:27px}img{aspect-ratio:1.28}dialog{height:100dvh;border-radius:0}.tools{gap:10px;font-size:13px}}
+@media(max-width:740px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}nav b,#fav span,.info i,#dots{display:none}nav{height:64px;gap:8px}strong{font-size:19px;gap:5px}strong svg{width:30px}input{width:32vw;font-size:13px;height:36px}label{padding:0 7px;gap:3px}#banner{margin:16px 0 22px;height:225px;border-radius:16px;padding-left:5%}#banner:before{background-image:var(--mobilePic,var(--pic));background-size:max(225%,720px);background-position:33% var(--focus)}#banner:after{background:linear-gradient(90deg,#0b2247f5,#113969ab 45%,transparent 78%)}h1{font-size:27px}#desc{font-size:12px;width:54%;margin-bottom:14px}#tag{font-size:11px}#go{font-size:14px;padding:9px 16px}.arrows{right:12px;bottom:14px}.arrows button{width:32px;height:32px}h2{font-size:21px}.row{gap:12px;margin-bottom:14px}#filters button{padding:7px 11px;font-size:13px}.info{padding:10px}.info b{font-size:14px}.info em{font-size:11px}.heart{right:6px;top:6px;width:27px;height:27px}img{aspect-ratio:1.28}dialog{height:100dvh;border-radius:0}.tools{gap:10px;font-size:13px}}
 
 #projects{display:flex;gap:26px;max-width:min(1240px,92%);margin:auto;overflow:auto;scrollbar-width:thin}
 #projects button{color:#53627a;white-space:nowrap;font-weight:600;font-size:14px;border-bottom:3px solid transparent;padding:10px 0 13px}
@@ -80,9 +84,8 @@ iframe{background:black}
 @media(max-width:380px){strong{font-size:0;gap:0}#heading{font-size:15px}small{padding:3px 5px}}
 @media(prefers-reduced-motion:reduce){article,.art img{transition:none}}
 </style>
-<link rel="stylesheet" href="../engineering/spotlight.css">
+<link rel="stylesheet" href="../engineering/spotlight.css?v=4">
 <link rel="stylesheet" href="../viewer.css">
-<script src="../viewer.js"></script>
 <header><nav><a href="../index.html" title="返回作品集"><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong></a><b>历年试玩作品展</b><label><input id="q" type="search" placeholder="搜索玩法、系列或编号" aria-label="搜索玩法、系列或编号"></label><button id="fav" aria-label="我的收藏"><span>我的收藏</span></button></nav><div id="projects" aria-label="系列筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><button id="go">立即试玩</button><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
 <div id="years" class="years" role="group" aria-label="按年份查看代表玩法"></div>
@@ -93,6 +96,7 @@ iframe{background:black}
 <footer hidden><button id="back">上一页</button><span id="pages"></span><button id="more">下一页</button></footer></main>
 <dialog aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
 <script src="catalog.js?v=449"></script>
+<script src="../viewer.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';
@@ -272,12 +276,13 @@ const w=features[slide], [id,,title,desc]=cover(w), g={project:w.group,title};
 if(g.project==='GOF'){
  $('#banner').style.setProperty('--left',(({1357:11,1104:13,1258:14,1280:14,GOFPLxxx:10})[id]??22)+'%');
  $('#banner').style.setProperty('--focus',({1404:41,1357:95,1302:69,1411:48,1104:58,1258:18,1280:56,GOFPLxxx:82})[id]+'%');
- $('#banner').style.setProperty('--pic','url("../previews/hd'+id+'.webp")');
+ $('#banner').style.setProperty('--pic','url("../web/hd'+id+'.webp")');
+ $('#banner').style.setProperty('--mobilePic','url("../web/sm-hd'+id+'.webp")');
 }
 $('#banner').classList.toggle('other',g.project!=='GOF');
 if(g.project!=='GOF'){
- $('.shot').src='../covers/'+id+'.jpg';
- $('#banner').style.setProperty('--pic','url("../covers/'+id+'.jpg")')
+ $('.shot').src='../web/'+id+'.webp';
+ $('#banner').style.setProperty('--pic','url("../web/'+id+'.webp")')
 }
 $('.arrows').style.display=features.length===1?'none':'';
 $('#dots').style.visibility=features.length===1?'hidden':'visible';
@@ -371,8 +376,8 @@ function card(w,index){
  const title=/系列试玩$/.test(w.title)?id:w.title;
  if(w.capture||pic){
   const img=new Image();
-  img.alt='';img.loading='lazy';img.decoding='async';
-  img.src=w.capture?'covers/'+w.key+'.webp':'../covers/'+pic[0]+'.jpg';
+  img.alt='';img.decoding='async';
+  img.dataset.cover=w.capture?'covers/'+w.key+'.webp':'../web/'+pic[0]+'.webp';
   img.style.objectPosition='50% '+(exact?.[1]||50)+'%';
   image.append(img);
   if(!w.capture&&!exact)image.insertAdjacentHTML('beforeend','<small>系列配图</small>');
@@ -441,6 +446,7 @@ function render(){
   $('#pages').textContent=(page+1)+' / '+total;
   $('#back').disabled=!page;$('#more').disabled=page+1>=total;
  }
+ queueCovers(grid);
 }
 const openPlayer=createViewer(modal,w=>{
  const [,id]=ref(w);

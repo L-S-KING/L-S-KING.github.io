@@ -2,6 +2,9 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="28 款精选游戏在线试玩，涵盖 Cocos Creator 玩法实现、方块工坊开发工具与 449 款历年试玩。">
 <title>Playable Portfolio · 游戏作品集</title>
+<link rel="preload" as="image" href="web/sm-hd1411.webp" media="(max-width:740px)" fetchpriority="high">
+<link rel="preload" as="image" href="web/hd1411.webp" media="(width > 740px)" fetchpriority="high">
+<link rel="preload" as="script" href="viewer.js?v=2">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152038;font:15px "Microsoft YaHei",sans-serif}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}button:hover,a:hover{color:#245bea}button:active{transform:scale(.97)}
 header{background:white;border-bottom:1px solid #e6ebf3}nav,main{width:min(1240px,92%);margin:auto}nav,.row,.info,.tools{display:flex;align-items:center;gap:16px}nav{height:76px}strong{font:1000 italic 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:39px;height:39px}nav b{font-size:17px;border-left:1px solid #d6dce7;padding-left:16px}label{margin-left:auto;background:#f3f5fa;border-radius:12px;color:#76829a;display:flex;align-items:center;padding:0 14px;gap:8px}input{width:clamp(148px,18vw,260px);height:42px;outline:none;background:none;border:none}label:focus-within{outline:2px solid #386dfa}#fav{font-weight:bold;font-size:14px;margin-left:8px}.saved{color:#ff476c!important}.saved svg{fill:currentColor}
@@ -14,7 +17,7 @@ h1{font-size:clamp(34px,3.5vw,52px);margin:12px 0 8px;letter-spacing:1px}#desc{c
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:60px}article{background:white;box-shadow:0 3px 14px #12264e0a,0 0 0 1px #13284c09;overflow:hidden;border-radius:17px;position:relative;transition:.2s}article:hover{transform:translateY(-4px);box-shadow:0 8px 25px #1433601c}.game{display:block;text-align:left;width:100%}img{display:block;width:100%;aspect-ratio:1.68;object-fit:cover;object-position:50% 51%;background:#d5e4f4}.info{padding:15px 16px;justify-content:space-between;gap:4px}.info b{font-size:17px}.info em{display:block;color:#75839b;font:13px/1.5 Arial;margin-top:5px}.info i{background:#edf3ff;color:#2864ef;border-radius:50%;display:grid;place-items:center;width:37px;height:37px;flex:none}.game:hover i{background:#2864ef;color:white}.heart{position:absolute;right:11px;top:11px;width:32px;height:32px;background:#0d244c70}.heart svg{width:18px}.empty{grid-column:1/-1;text-align:center;padding:60px;color:#65748c}
 dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px);height:96dvh;max-width:100%;max-height:100dvh;border-radius:14px}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#071226db;backdrop-filter:blur(7px)}.tools{padding:0 14px;min-height:52px;gap:14px}.tools b{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tools button:hover,.tools a:hover{color:#ffda48}iframe{width:100%;flex:1;border:none;min-height:0}body:has(dialog[open]){overflow:hidden}:fullscreen dialog{width:100%;height:100%;border-radius:0}
 @media(max-width:1080px){#grid{grid-template-columns:repeat(3,1fr);gap:16px}#filters{order:3;width:100%;overflow:auto;white-space:nowrap}#banner:before{background-size:175%;background-position:var(--left) var(--focus)}}
-@media(max-width:740px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}nav b,#fav span,.info i,#dots{display:none}nav{height:64px;gap:8px}strong{font-size:19px;gap:5px}strong svg{width:30px}input{width:32vw;font-size:13px;height:36px}label{padding:0 7px;gap:3px}#banner{margin:16px 0 22px;height:225px;border-radius:16px;padding-left:5%}#banner:before{background-size:max(225%,720px);background-position:33% var(--focus)}#banner:after{background:linear-gradient(90deg,#0b2247f5,#113969ab 45%,transparent 78%)}h1{font-size:27px}#desc{font-size:12px;width:54%;margin-bottom:14px}#tag{font-size:11px}#go{font-size:14px;padding:9px 16px}.arrows{right:12px;bottom:14px}.arrows button{width:32px;height:32px}h2{font-size:21px}.row{gap:12px;margin-bottom:14px}#filters button{padding:7px 11px;font-size:13px}.info{padding:10px}.info b{font-size:14px}.info em{font-size:11px}.heart{right:6px;top:6px;width:27px;height:27px}img{aspect-ratio:1.28}dialog{height:100dvh;border-radius:0}.tools{gap:10px;font-size:13px}}
+@media(max-width:740px){#grid{grid-template-columns:repeat(2,1fr);gap:12px}nav b,#fav span,.info i,#dots{display:none}nav{height:64px;gap:8px}strong{font-size:19px;gap:5px}strong svg{width:30px}input{width:32vw;font-size:13px;height:36px}label{padding:0 7px;gap:3px}#banner{margin:16px 0 22px;height:225px;border-radius:16px;padding-left:5%}#banner:before{background-image:var(--mobilePic,var(--pic));background-size:max(225%,720px);background-position:33% var(--focus)}#banner:after{background:linear-gradient(90deg,#0b2247f5,#113969ab 45%,transparent 78%)}h1{font-size:27px}#desc{font-size:12px;width:54%;margin-bottom:14px}#tag{font-size:11px}#go{font-size:14px;padding:9px 16px}.arrows{right:12px;bottom:14px}.arrows button{width:32px;height:32px}h2{font-size:21px}.row{gap:12px;margin-bottom:14px}#filters button{padding:7px 11px;font-size:13px}.info{padding:10px}.info b{font-size:14px}.info em{font-size:11px}.heart{right:6px;top:6px;width:27px;height:27px}img{aspect-ratio:1.28}dialog{height:100dvh;border-radius:0}.tools{gap:10px;font-size:13px}}
 
 #projects{display:flex;gap:26px;max-width:min(1240px,92%);margin:auto;overflow:auto;scrollbar-width:thin}
 #projects button{color:#53627a;white-space:nowrap;font-weight:600;font-size:14px;border-bottom:3px solid transparent;padding:10px 0 13px}
@@ -67,7 +70,6 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 </style>
 <link rel="stylesheet" href="engineering/spotlight.css?v=4">
 <link rel="stylesheet" href="viewer.css">
-<script src="viewer.js"></script>
 <header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索玩法、项目或编号" aria-label="搜索玩法、项目或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><div class="actions"><button id="go">立即试玩</button></div><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
 <div class="quick">
@@ -83,13 +85,16 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 <dialog id="player" aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
 
 <aside style="width:min(1240px,92%);margin:32px auto 60px">
-  <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266),url('previews/hd1280.webp') center 40%/cover">
+  <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;position:relative;isolation:isolate;overflow:hidden;background:#0a203f">
+    <img alt="" loading="lazy" fetchpriority="low" decoding="async" src="web/sm-hd1280.webp" style="position:absolute;inset:0;height:100%;object-position:center 40%;z-index:-2">
+    <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266);z-index:-1"></span>
     <span><span style="color:#bcd9ff;font:bold 12px Arial;letter-spacing:2px">PLAYABLE ARCHIVE</span>
     <span style="display:block;font-size:clamp(21px,3vw,30px);font-weight:bold;margin:8px 0">历年试玩作品展</span>
     <span style="font-size:14px;color:#deebff">按年份和系列浏览更多游戏</span></span>
     <span style="border-radius:24px;background:white;color:#214fbf;font-weight:bold;padding:12px 18px;white-space:nowrap">进入展区 →</span>
   </a>
 </aside>
+<script src="viewer.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';
@@ -184,7 +189,8 @@ function bindPreview(el,g){
    preview=video;video.muted=true;video.playsInline=true;video.loop=true;
    video.setAttribute('aria-hidden','true');
    video.style.objectPosition='50% '+g.focus+'%';
-   video.poster=media.querySelector('img').src;
+   const poster=media.querySelector('img');
+   video.poster=poster.dataset.cover||poster.src;
    const reveal=()=>{
     if(preview===video&&video.isConnected&&video.readyState>=2)video.classList.add('ready');
    };
@@ -208,13 +214,14 @@ const g=features[slide],{id,desc}=g;
 if(g.project==='GOF'){
  $('#banner').style.setProperty('--left',(({1357:11,1104:13,1258:14,1280:14,GOFPLxxx:10})[id]??22)+'%');
  $('#banner').style.setProperty('--focus',({1404:41,1357:95,1302:69,1411:48,1104:58,1258:18,1280:56,GOFPLxxx:82})[id]+'%');
- $('#banner').style.setProperty('--pic','url("previews/hd'+id+'.webp")');
+ $('#banner').style.setProperty('--pic','url("web/hd'+id+'.webp")');
+ $('#banner').style.setProperty('--mobilePic','url("web/sm-hd'+id+'.webp")');
 }
 $('#banner').classList.toggle('other',g.project!=='GOF');
 if(g.project!=='GOF'){
  $('.shot').style.objectPosition='50% '+g.focus+'%';
- $('.shot').src='covers/'+id+'.jpg';
- $('#banner').style.setProperty('--pic','url("covers/'+id+'.jpg")')
+ $('.shot').src='web/'+id+'.webp';
+ $('#banner').style.setProperty('--pic','url("web/'+id+'.webp")')
 }
 $('.arrows').style.display=features.length===1?'none':'';
 $('#dots').style.visibility=features.length===1?'hidden':'visible';
@@ -256,7 +263,7 @@ for(const code of codes){
  const cards=document.createElement('div');cards.className='cards';cards.style.setProperty('--columns',items.length===3?3:4);$('#grid').append(cards);
  for(const g of items){
 let el=document.createElement('article'),liked=saved.has(g.id);
-el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><span class="media"><img loading="${list.indexOf(g)<4?'eager':'lazy'}" alt="" style="object-position:50% ${g.focus}%" src="covers/${g.id}.jpg"></span><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
+el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><span class="media"><img decoding="async" alt="" style="object-position:50% ${g.focus}%" data-cover="web/${g.id}.webp"></span><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
 el.firstChild.onclick=()=>play(g);
 const heart=el.lastChild;
 function mark(){
@@ -275,7 +282,9 @@ heart.onclick=()=>{
 bindPreview(el,g);
 cards.append(el)
 }
-}}
+}
+queueCovers($('#grid'));
+}
 $('#q').oninput=$('select').onchange=render;
 $('#fav').onclick=()=>{
  if(!only){
@@ -293,7 +302,7 @@ $('#clearResults').onclick=()=>{
 };
 const openPlayer=createViewer($('#player'),g=>({
  title:g.id+' · '+g.title+(g.version?' · '+g.version:''),
- url:g.file,image:'covers/'+g.id+'.jpg',allow:'autoplay; fullscreen'
+ url:g.file,image:'web/'+g.id+'.webp',allow:'autoplay; fullscreen'
 }),icon);
 function play(g){
  stopPreview();openPlayer(g,playQueue);

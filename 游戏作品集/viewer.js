@@ -82,3 +82,28 @@ function createViewer(dialog,describe,icon){
   load();
  };
 }
+
+// Keep the first row ready and avoid downloading distant rows on slow links.
+let coverObserver;
+function queueCovers(grid){
+ coverObserver?.disconnect();
+ const load=img=>{
+  if(!img.dataset.cover)return;
+  img.src=img.dataset.cover;
+  delete img.dataset.cover;
+ };
+ if('IntersectionObserver' in window){
+  coverObserver??=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    if(!isIntersecting||!target.isConnected)continue;
+    coverObserver.unobserve(target);
+    load(target);
+   }
+  },{rootMargin:'320px 0px'});
+ }
+ grid.querySelectorAll('img[data-cover]').forEach((img,index)=>{
+  if(index<4)load(img);
+  else if(coverObserver)coverObserver.observe(img);
+  else {img.loading='lazy';load(img)}
+ });
+}
