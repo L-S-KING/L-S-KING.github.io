@@ -38,7 +38,7 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #72a4ff;outline-offset:3px}
 #banner{margin-bottom:16px}
-.actions,.quick,.quick a,.quick span,.workTitle{display:flex;align-items:center}
+.actions,.quick,.quick a,.quick span{display:flex;align-items:center}
 .actions{gap:12px}
 .quick{background:white;border:1px solid #e3e9f4;border-radius:16px;margin:0 0 30px;padding:16px 22px;gap:24px}
 .quick a,.quick span{font-size:14px;gap:8px;color:#51627a;white-space:nowrap}
@@ -49,13 +49,6 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 .game .media{display:block;position:relative;overflow:hidden}
 .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .2s}
 .media video.ready{opacity:1}
-.workshop p{color:#52637e;line-height:1.8;margin:0}
-.workshop{width:min(1240px,92%);margin:0 auto 36px;scroll-margin-top:20px}
-.workTitle{gap:12px;margin-bottom:18px}
-.workTitle span{color:#275bd8;background:#e4ecff;font:bold 12px Arial;letter-spacing:1px;padding:6px 9px;border-radius:7px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.brand svg{width:46px;height:46px;stroke:none}
-.brand em{font:700 17px Arial;color:#50698e}
 @media(max-width:980px){
  .quick{gap:14px;padding:14px;flex-wrap:wrap}
  .quick a:last-child{padding-left:14px}
@@ -67,15 +60,12 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
  .quick .jump{margin:0;grid-column:1/3}
  .quick a:last-child{padding:0}
  .actions{gap:7px}
- .workshop p{font-size:14px}
  aside a{flex-wrap:wrap}
 }
 @media(max-width:390px){#banner .arrows{bottom:10px;right:10px}.actions{margin-bottom:8px}.quick b{font-size:15px}.quick a,.quick span{gap:3px}.quick a svg{display:none}}
 @media(prefers-reduced-motion:reduce){article,.media video{transition:none}}
 </style>
-<link rel="stylesheet" href="engineering/lab.css">
-<link rel="stylesheet" href="blockworks/entry.css">
-<link rel="stylesheet" href="engineering/spotlight.css?v=3">
+<link rel="stylesheet" href="engineering/spotlight.css?v=4">
 <link rel="stylesheet" href="viewer.css">
 <script src="viewer.js"></script>
 <header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索玩法、项目或编号" aria-label="搜索玩法、项目或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
@@ -84,54 +74,14 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
  <span><b>28</b>精选试玩</span>
  <a href="archive/index.html"><b>450</b>历年试玩</a>
  <a href="archive/index.html"><b>14</b>项目系列</a>
- <a class="jump" href="#studio">方块工坊 · 开发工具</a>
+ <a class="jump" href="blockworks/index.html">方块工坊 · 开发工具</a>
  <a href="archive/index.html">历年作品展 ›</a>
 </div>
 <div class="row"><h2><span id="heading">全部项目</span> <small aria-live="polite"></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div>
 <div class="resetList" hidden><span></span><button id="clearResults">清除筛选 ×</button></div>
 <div id="grid"></div></main>
 <dialog id="player" aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
-<section id="studio" aria-labelledby="studio-title">
- <div><div class="kicker">BLOCKWORKS　/　COCOS CREATOR</div>
- <h2 id="studio-title">方块工坊 · 在线体验</h2>
- <p>我为 Cocos Creator 项目开发的工具平台，展示 92 个模块、6 个资源示例和 54 个工具。可在线试用其中 27 个工具，包括模型减面、粒子调试和多分辨率试玩。</p>
- <nav><a href="blockworks/index.html">进入工坊 →</a><a href="blockworks/index.html#walkthrough">操作演示</a><a href="#workshop">技术案例 ↓</a></nav></div>
- <a class="board" href="blockworks/index.html#tools/playable" aria-label="查看四个样本的完整压缩报告">
- <b>单文件压缩报告 <small>目标 5 MB ↗</small></b>
- <span>A　2.4.10<i style="--bar:47.2%"></i>2.36 MB</span>
- <span>B　3.8.3<i style="--bar:60.4%"></i>3.02 MB</span>
- <span>C　2.3.4<i style="--bar:91.4%"></i>4.57 MB</span>
- <span>D　3.8.3<i style="--bar:72.5%"></i>3.62 MB</span>
- <em>4 个包体积达标，样本 B 启动时出现黑屏</em></a>
- <div class="tryTools"><b>推荐体验</b>
-  <a href="blockworks/index.html#tools/model">旋转示例模型 ↗</a>
-  <a href="blockworks/index.html#tools/particles">调整粒子效果 ↗</a>
-  <a href="blockworks/index.html#modules">浏览玩法模块 ↗</a>
-  <a href="blockworks/index.html#tools/playable">调整包体预算 ↗</a>
- </div>
-</section>
-<section id="workshop" class="workshop" aria-labelledby="workTitle">
- <div class="workTitle"><span>ENGINEERING</span><h2 id="workTitle">开发工具与工程实践</h2></div>
- <div class="lab">
-  <div class="labHead">
-   <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#4288ff" d="M22 1 41 11 22 21 3 11Z"/><path fill="#214fc8" d="M3 14 21 24 21 43 3 33Z"/><path fill="#69cfff" d="M24 24 41 14 41 33 24 43Z"/></svg><h2>方块工坊 <em>BlockWorks</em></h2></div>
-   <div class="labNav" role="group" aria-label="技术案例">
-    <button>依赖图分析</button><button>贴图去重</button><button>单文件压缩</button>
-   </div>
-  </div>
-  <div class="labBody">
-   <div class="labBoard">
-    <div class="labTitle"></div>
-    <div class="labControls"></div>
-    <div class="labPlot"></div>
-    <div class="readout" aria-live="polite"></div>
-   </div>
-   <div class="labText"></div>
-  </div>
- </div>
-</section>
-<script src="engineering/samples.js"></script>
-<script src="engineering/lab.js"></script>
+
 <aside style="width:min(1240px,92%);margin:32px auto 60px">
   <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266),url('previews/hd1280.webp') center 40%/cover">
     <span><span style="color:#bcd9ff;font:bold 12px Arial;letter-spacing:2px">PLAYABLE ARCHIVE</span>
@@ -341,5 +291,4 @@ function play(g){
  stopPreview();openPlayer(g,playQueue);
 }
 choose('');
-if(['#workshop','#studio'].includes(location.hash))$(location.hash).scrollIntoView();
 </script></html>

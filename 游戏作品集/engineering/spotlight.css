@@ -5,9 +5,6 @@
 .years em{display:block;font:600 12px/1.6 "Microsoft YaHei",sans-serif;color:#446091;margin-bottom:3px}
 #banner.showcase #dots{display:none}
 #banner.showcase #desc{max-width:48%;text-wrap:balance}
-#studio .tryTools{border-top:1px solid #ffffff26;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px 18px;grid-column:1/-1;color:#c0d0df;font-size:14px}
-#studio .tryTools a{color:#85f1ce}
-#studio .tryTools a:hover{text-decoration:underline}
 .years{margin:0 0 24px}
 .years button{display:block;padding:13px 16px;font-size:14px}
 .years em{color:#245bcd}
