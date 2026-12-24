@@ -9,7 +9,8 @@ const works = [
     "2026",
     "GOFPL1411"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "dae928ba9b5a8e0d",
@@ -21,7 +22,8 @@ const works = [
     "2026",
     "GOFPL1408"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3d61a3743bf34a16",
@@ -33,7 +35,8 @@ const works = [
     "2026",
     "GOFPL1407"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "18fc879e8d0f53b6",
@@ -45,7 +48,8 @@ const works = [
     "2026",
     "GOFPL1406"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b9b133c02fd222a2",
@@ -57,7 +61,8 @@ const works = [
     "2026",
     "GOFPL1404"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d0cafce0efd1c7f4",
@@ -69,7 +74,8 @@ const works = [
     "2026",
     "GOFPL1394"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "74bcb2742277af2b",
@@ -81,7 +87,8 @@ const works = [
     "2026",
     "GOFPL1393"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "65d69b07ece65307",
@@ -93,7 +100,8 @@ const works = [
     "2026",
     "GOFPL1376"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "48215b51c5e44138",
@@ -105,7 +113,8 @@ const works = [
     "2026",
     "GOFPL1357"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2068a19cbdba7fd3",
@@ -117,7 +126,8 @@ const works = [
     "2026",
     "GOFPL1356"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "39cc93ea9b7e0606",
@@ -129,7 +139,8 @@ const works = [
     "2026",
     "GOFPL1337"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "73dd0e1f0dbea433",
@@ -141,7 +152,8 @@ const works = [
     "2026",
     "GOFPL1329"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3e3ce2ce2103b9ba",
@@ -153,7 +165,8 @@ const works = [
     "2026",
     "GOFPL1327"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "06d38d22022ccc33",
@@ -165,7 +178,8 @@ const works = [
     "2026",
     "GOFPL1303"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ec6598a29b4c55c4",
@@ -177,7 +191,8 @@ const works = [
     "2026",
     "GOFPL1303_feiqi1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e9722a673aa09ea4",
@@ -189,7 +204,8 @@ const works = [
     "2026",
     "GOFPL1303_feiqi2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "45a71ce2c8656f10",
@@ -201,7 +217,8 @@ const works = [
     "2026",
     "GOFPL1302"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "863231576bad69e7",
@@ -213,7 +230,8 @@ const works = [
     "2026",
     "GOFPL1291"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5f27ffceb1baeb7b",
@@ -225,7 +243,8 @@ const works = [
     "2026",
     "GOFPL1290"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e5a6f4a81a5bcc7f",
@@ -237,7 +256,8 @@ const works = [
     "2026",
     "GOFPL1289"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3c28e8231f3bbf3d",
@@ -249,7 +269,8 @@ const works = [
     "2026",
     "GOFPL1283"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f23b02a135225851",
@@ -261,7 +282,8 @@ const works = [
     "2026",
     "GOFPL1281"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9ed6f1d355489276",
@@ -273,7 +295,8 @@ const works = [
     "2026",
     "GOFPL1280"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f21ad837c679ecb1",
@@ -285,7 +308,8 @@ const works = [
     "2026",
     "GOFPL1278"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "52234b89f85466c2",
@@ -297,7 +321,8 @@ const works = [
     "2026",
     "GOFPL1259"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cf45d4be3fbce78a",
@@ -309,7 +334,8 @@ const works = [
     "2026",
     "GOFPL1258"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7b3d02fae160ef13",
@@ -321,7 +347,8 @@ const works = [
     "2026",
     "GOFPL1246"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "79979bc75df1131d",
@@ -333,7 +360,8 @@ const works = [
     "2026",
     "GOFPL1245"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5ef09b12e190e516",
@@ -345,7 +373,8 @@ const works = [
     "2026",
     "GOFPL1232"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "56888af06aabeef1",
@@ -357,7 +386,8 @@ const works = [
     "2026",
     "GOFPL1229"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "dda082a62cc44ca9",
@@ -369,7 +399,8 @@ const works = [
     "2026",
     "GOFPL1222"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d4f4727325935e06",
@@ -381,7 +412,8 @@ const works = [
     "2026",
     "GOFPL1209"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ba05ff49c5688137",
@@ -393,7 +425,8 @@ const works = [
     "2026",
     "GOFPL1208"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "48600a9b855a5bd8",
@@ -405,7 +438,8 @@ const works = [
     "2026",
     "GOFPL1207"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "61773aed8d2ef10d",
@@ -417,7 +451,8 @@ const works = [
     "2026",
     "GOFPL1206"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a7ec7f5837dad8fd",
@@ -429,7 +464,8 @@ const works = [
     "2026",
     "GOFPL1205"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "440ada9f8e61673a",
@@ -441,7 +477,8 @@ const works = [
     "2026",
     "GOFPL1204"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "93d4cd4a8a567b87",
@@ -453,7 +490,8 @@ const works = [
     "2026",
     "GOFPL1203"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bd859e39ba8d0d7c",
@@ -465,7 +503,8 @@ const works = [
     "2026",
     "GOFPL1193"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "83b48958ed1716e6",
@@ -477,7 +516,8 @@ const works = [
     "2026",
     "GOFPL1192"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4b36df7581ac4e2d",
@@ -489,7 +529,8 @@ const works = [
     "2026",
     "GOFPLxxx-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c5ecc2251a4f03e8",
@@ -501,7 +542,8 @@ const works = [
     "2026",
     "GOFPLxxxNew-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e2897c845f50aaf2",
@@ -513,7 +555,8 @@ const works = [
     "2026",
     "GOFPLxxx"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "328c4b47d71bf1bb",
@@ -525,7 +568,8 @@ const works = [
     "2026",
     "GOFPLxxxNew"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a49c90d1a79074b1",
@@ -537,7 +581,8 @@ const works = [
     "2026",
     "草丛寻宝（废弃）"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9187ff0833b6a6f9",
@@ -549,7 +594,8 @@ const works = [
     "2025",
     "BAPL122"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "01842153d8378e90",
@@ -561,7 +607,8 @@ const works = [
     "2025",
     "BAPL115"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4ae2ce18de997fb6",
@@ -573,7 +620,8 @@ const works = [
     "2025",
     "BAPL114"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2416196709d18bc1",
@@ -585,7 +633,8 @@ const works = [
     "2025",
     "BAPL106"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d2974646f88fb561",
@@ -597,7 +646,8 @@ const works = [
     "2025",
     "BAPL105"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2011da93bfe77231",
@@ -609,7 +659,8 @@ const works = [
     "2025",
     "BAPL104"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fa47f592976b9499",
@@ -621,7 +672,8 @@ const works = [
     "2025",
     "BAPL104-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4b6ad59e40f43933",
@@ -633,7 +685,8 @@ const works = [
     "2025",
     "BAPL104-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d6b8287f1901a200",
@@ -645,7 +698,8 @@ const works = [
     "2025",
     "BAPL104-3"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "95e2e57af6da88ae",
@@ -657,7 +711,8 @@ const works = [
     "2025",
     "BAPL103"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0a002adb43a33f05",
@@ -669,7 +724,8 @@ const works = [
     "2025",
     "DSPLRC3D360-WeChat"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "84aa20eb29636e9a",
@@ -681,7 +737,8 @@ const works = [
     "2025",
     "DSPLSM3D444"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "29ff6c7f00a53543",
@@ -693,7 +750,8 @@ const works = [
     "2025",
     "DSPLSM3D461"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "67950cd82d6a19b3",
@@ -705,7 +763,8 @@ const works = [
     "2025",
     "DSPLSM3D465"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "94a49f067e54acf2",
@@ -717,7 +776,8 @@ const works = [
     "2025",
     "DSPLSM2D434"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cc06eed37271ec38",
@@ -729,7 +789,8 @@ const works = [
     "2025",
     "DSPLSM2D435"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4c685a55194602aa",
@@ -741,7 +802,8 @@ const works = [
     "2025",
     "DSPLSM2D438"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bf180bd323d70238",
@@ -753,7 +815,8 @@ const works = [
     "2025",
     "DSPLSM2D440"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c9bebeeafe45022d",
@@ -765,7 +828,8 @@ const works = [
     "2025",
     "DSPLSM2D449"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b9bbff2274f7f1b5",
@@ -777,7 +841,8 @@ const works = [
     "2025",
     "DSPLSM2D451"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7f9d3d186b722af5",
@@ -789,7 +854,8 @@ const works = [
     "2025",
     "DSPLSM2D453"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b555dabea0c270a2",
@@ -801,7 +867,8 @@ const works = [
     "2025",
     "DSPLSM2D469"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5820f4162289db70",
@@ -813,7 +880,8 @@ const works = [
     "2025",
     "DSPLSM2D470"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cf714e06d68733eb",
@@ -825,7 +893,8 @@ const works = [
     "2025",
     "DSPLSM2D470-WeChat"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "40d069bee52ddbf6",
@@ -837,7 +906,8 @@ const works = [
     "2025",
     "DSPLSM2D472"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e7dbaeb6d73f3f8c",
@@ -849,7 +919,8 @@ const works = [
     "2025",
     "DSPLSM2D476"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b235efe1f0d9c3b5",
@@ -861,7 +932,8 @@ const works = [
     "2025",
     "DSPLSM2D477"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8051a1f27234de87",
@@ -873,7 +945,8 @@ const works = [
     "2025",
     "GOFPL1183"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b109e2c263050372",
@@ -885,7 +958,8 @@ const works = [
     "2025",
     "GOFPL1182"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "63d4e198e09cc876",
@@ -897,7 +971,8 @@ const works = [
     "2025",
     "GOFPL1170"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "91a5f4786f5b89e4",
@@ -909,7 +984,8 @@ const works = [
     "2025",
     "GOFPL1169"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "efabbe67dac21f14",
@@ -921,7 +997,8 @@ const works = [
     "2025",
     "GOFPL1159"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ea3424bbfa74ba5f",
@@ -933,7 +1010,8 @@ const works = [
     "2025",
     "GOFPL1158"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c03b6a599f0e1b5e",
@@ -945,7 +1023,8 @@ const works = [
     "2025",
     "GOFPL1157"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ca43d4a3d8818990",
@@ -957,7 +1036,8 @@ const works = [
     "2025",
     "GOFPL1156"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6e6c27c8837b4b7e",
@@ -969,7 +1049,8 @@ const works = [
     "2025",
     "GOFPL1155"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e860beb81ed0a0e9",
@@ -981,7 +1062,8 @@ const works = [
     "2025",
     "GOFPL1144"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d73098c2f7a09eda",
@@ -993,7 +1075,8 @@ const works = [
     "2025",
     "GOFPL1134"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1f27a8cc03f6b64e",
@@ -1005,7 +1088,8 @@ const works = [
     "2025",
     "GOFPL1127"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a91696ef366d2704",
@@ -1017,7 +1101,8 @@ const works = [
     "2025",
     "GOFPL1106"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1a5edfd99c020d38",
@@ -1029,7 +1114,8 @@ const works = [
     "2025",
     "GOFPL1105"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9eb900d65ec0573e",
@@ -1041,7 +1127,8 @@ const works = [
     "2025",
     "GOFPL1104"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4bfccbf9ed64efed",
@@ -1053,7 +1140,8 @@ const works = [
     "2025",
     "GOFPL1097"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0081ac6c87f499ba",
@@ -1065,7 +1153,8 @@ const works = [
     "2025",
     "GOFPL1087"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "122f514604e8492a",
@@ -1077,7 +1166,8 @@ const works = [
     "2025",
     "TSPL236"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e2acac4348c742b1",
@@ -1089,7 +1179,8 @@ const works = [
     "2025",
     "TSPL232"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c7f01ba64417d28a",
@@ -1101,7 +1192,8 @@ const works = [
     "2025",
     "TSPL193"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a68b0c3e09076cb5",
@@ -1113,7 +1205,8 @@ const works = [
     "2025",
     "TSCNPL166"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d01d817a86faab6b",
@@ -1125,7 +1218,8 @@ const works = [
     "2025",
     "TSCNPL164"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3134a00f100bb351",
@@ -1137,7 +1231,8 @@ const works = [
     "2025",
     "TSCNPL161"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "62277f4be7b06090",
@@ -1149,7 +1244,8 @@ const works = [
     "2025",
     "TSPL130"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1b3580d778916a44",
@@ -1161,7 +1257,8 @@ const works = [
     "2025",
     "TSPL129"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "288426fcd1e7f5f6",
@@ -1173,7 +1270,8 @@ const works = [
     "2025",
     "TSPL085-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "803c57d64a5d5b6a",
@@ -1185,7 +1283,8 @@ const works = [
     "2025",
     "TSPL050"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c17ece99f57829a2",
@@ -1197,7 +1296,8 @@ const works = [
     "2025",
     "TSPL031"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "173cf98220dd7224",
@@ -1209,7 +1309,8 @@ const works = [
     "2025",
     "TSPL003"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fb1034cc127450b0",
@@ -1221,7 +1322,8 @@ const works = [
     "2025",
     "WWVPL041"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "857ebcc099963af2",
@@ -1233,7 +1335,8 @@ const works = [
     "2024",
     "BAPL065"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1d1d621d44c5eaba",
@@ -1245,7 +1348,8 @@ const works = [
     "2024",
     "BAPL062"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "880a90ec9f2fcaa9",
@@ -1257,7 +1361,8 @@ const works = [
     "2024",
     "BAPL060"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fa16da0ecaee7968",
@@ -1269,7 +1374,8 @@ const works = [
     "2024",
     "BAPL052"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f2b42ec83710d7c9",
@@ -1285,7 +1391,8 @@ const works = [
     "早期",
     "BAPL019"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0266ce06f02203f1",
@@ -1301,7 +1408,8 @@ const works = [
     "早期",
     "BAPL019-fuhuojie"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "416283e8ae3d7d9e",
@@ -1313,7 +1421,8 @@ const works = [
     "2024",
     "DSPLKO3D366"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "efa43f55b182ffc2",
@@ -1325,7 +1434,8 @@ const works = [
     "2024",
     "DSPLRC3D360"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a9412cb6333d3f1e",
@@ -1337,7 +1447,8 @@ const works = [
     "2024",
     "DSPLSM2D389"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ab2fd4037306887b",
@@ -1349,7 +1460,8 @@ const works = [
     "2024",
     "DSPLSM2D389-new"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f3577f51de356760",
@@ -1361,7 +1473,8 @@ const works = [
     "2024",
     "DSPLSM2D390"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4a7dfd32963ec6e6",
@@ -1373,7 +1486,8 @@ const works = [
     "2024",
     "DSPLSM2D390-new"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e1ceec186e3a81d3",
@@ -1385,7 +1499,8 @@ const works = [
     "2024",
     "DSPLSM2D416"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "179d159ba0f7f729",
@@ -1397,7 +1512,8 @@ const works = [
     "2024",
     "DSPLSM2D416-new"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3f0b7ae97da2a3d0",
@@ -1409,7 +1525,8 @@ const works = [
     "2024",
     "DSPLSM2D428"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a809af51f45cb05b",
@@ -1421,7 +1538,8 @@ const works = [
     "2024",
     "DSPLSM2D428-new"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "33badd2eb60c90cd",
@@ -1433,7 +1551,8 @@ const works = [
     "2024",
     "DSPLSM2D449"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7818b139752bcc59",
@@ -1445,7 +1564,8 @@ const works = [
     "2024",
     "DSPLSM2D450"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b8347f2013062e97",
@@ -1457,7 +1577,8 @@ const works = [
     "2024",
     "DSPLSM2D457"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0067cb2a186bd975",
@@ -1469,7 +1590,8 @@ const works = [
     "2024",
     "FATPL030"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a2dc21606f2dfec5",
@@ -1481,7 +1603,8 @@ const works = [
     "2024",
     "FATPL029"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3ab25da17488107b",
@@ -1493,7 +1616,8 @@ const works = [
     "2024",
     "FATPL028"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b45cd46623b785d2",
@@ -1505,7 +1629,8 @@ const works = [
     "2024",
     "FATPL022"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "53ad8bd0226c4621",
@@ -1517,7 +1642,8 @@ const works = [
     "2024",
     "FATPL021"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6e6427f1199532bf",
@@ -1529,7 +1655,8 @@ const works = [
     "2024",
     "FATPL019"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "abef204a8e588874",
@@ -1541,7 +1668,8 @@ const works = [
     "2024",
     "FATPL012"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "baf048ebe495404a",
@@ -1553,7 +1681,8 @@ const works = [
     "2024",
     "FATPL011"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "122ac93351b94295",
@@ -1565,7 +1694,8 @@ const works = [
     "2024",
     "FATPL010"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "901456aa231ca8be",
@@ -1577,7 +1707,8 @@ const works = [
     "2024",
     "FATPL009"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "04c129580d526f39",
@@ -1593,7 +1724,8 @@ const works = [
     "早期",
     "FATPL003"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d1ff27c6692180b0",
@@ -1605,7 +1737,8 @@ const works = [
     "2024",
     "FCTPL131"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2af6e8aebdeea62b",
@@ -1617,7 +1750,8 @@ const works = [
     "2024",
     "FCTPL131-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3304705eb2db673e",
@@ -1629,7 +1763,8 @@ const works = [
     "2024",
     "FCTPL129"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "23fe32b6debc3539",
@@ -1641,7 +1776,8 @@ const works = [
     "2024",
     "FCTPL129-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5cab16630babec1c",
@@ -1653,7 +1789,8 @@ const works = [
     "2024",
     "FCTPL126"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "72c4a78e961bea9b",
@@ -1665,7 +1802,8 @@ const works = [
     "2024",
     "FCTPL125"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "25a4111a5a874245",
@@ -1677,7 +1815,8 @@ const works = [
     "2024",
     "FCTPL124"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "208c398f427846b7",
@@ -1693,7 +1832,8 @@ const works = [
     "早期",
     "FCTPL122"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b4e164f40488f954",
@@ -1705,7 +1845,8 @@ const works = [
     "2024",
     "FCTPL122-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e401c1462ff9147b",
@@ -1721,7 +1862,8 @@ const works = [
     "早期",
     "FCTPL121"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3ba7210ca256bf52",
@@ -1737,7 +1879,8 @@ const works = [
     "早期",
     "FCTPL120"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9c40ae401ae9c61d",
@@ -1753,7 +1896,8 @@ const works = [
     "早期",
     "FCTPL119"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c83b0113d17eb1fc",
@@ -1769,7 +1913,8 @@ const works = [
     "早期",
     "FCTPL112"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3a0c65391aa5cb03",
@@ -1785,7 +1930,8 @@ const works = [
     "早期",
     "FCTPL112-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "509ac37e1e8b52f6",
@@ -1801,7 +1947,8 @@ const works = [
     "早期",
     "FCTPL107"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "64918cfed734f0c2",
@@ -1817,7 +1964,8 @@ const works = [
     "早期",
     "FCTPL106"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1c628eefb0e87a6c",
@@ -1833,7 +1981,8 @@ const works = [
     "早期",
     "FCTPL104"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2cbeb3edb1f5c922",
@@ -1845,7 +1994,8 @@ const works = [
     "2024",
     "FCTPL096"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "16bd0cf0ac7b23d8",
@@ -1861,7 +2011,8 @@ const works = [
     "早期",
     "FCTPL095"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a315f7656e0145a2",
@@ -1877,7 +2028,8 @@ const works = [
     "早期",
     "FCTPL068"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f432998bc51d9159",
@@ -1893,7 +2045,8 @@ const works = [
     "早期",
     "FCTPL060"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "288685719e5dd555",
@@ -1909,7 +2062,8 @@ const works = [
     "早期",
     "FCTPL050"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1e638b4ab06d4490",
@@ -1921,7 +2075,8 @@ const works = [
     "2024",
     "FCTPL005-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7ee9600b32fa9d0e",
@@ -1937,7 +2092,8 @@ const works = [
     "早期",
     "FFAPL139"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3d4a06bf965a5078",
@@ -1953,7 +2109,8 @@ const works = [
     "早期",
     "FFAPL133"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "aabf448a1d94af05",
@@ -1965,7 +2122,8 @@ const works = [
     "2024",
     "GOFPL920"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2a9454c966943551",
@@ -1977,7 +2135,8 @@ const works = [
     "2024",
     "GOFPL862"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b4a32f8bc5087cd6",
@@ -1989,7 +2148,8 @@ const works = [
     "2024",
     "GOFPL849"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "819d8b2d0f6d6974",
@@ -2001,7 +2161,8 @@ const works = [
     "2024",
     "GOFPL846"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6bdf89840c0b1aa9",
@@ -2013,7 +2174,8 @@ const works = [
     "2024",
     "GOFPL845"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f5414b40ba2fa0a8",
@@ -2025,7 +2187,8 @@ const works = [
     "2024",
     "GOFPL844"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4c4e017991df9236",
@@ -2037,7 +2200,8 @@ const works = [
     "2024",
     "GOFPL843"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5ff5cbb232c8bce7",
@@ -2049,7 +2213,8 @@ const works = [
     "2024",
     "GOFPL842"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "82b380ee3766c1c9",
@@ -2061,7 +2226,8 @@ const works = [
     "2024",
     "GOFPL825"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3298cc5ba4273eae",
@@ -2073,7 +2239,8 @@ const works = [
     "2024",
     "GOFPL822"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "92e3d950acf61fd2",
@@ -2085,7 +2252,8 @@ const works = [
     "2024",
     "GOFPL814"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4457b57858cc1c83",
@@ -2101,7 +2269,8 @@ const works = [
     "早期",
     "GOFPL803"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "23004e625e0d9bcf",
@@ -2117,7 +2286,8 @@ const works = [
     "早期",
     "GOFPL189"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "09dd5772e56ece73",
@@ -2133,7 +2303,8 @@ const works = [
     "早期",
     "GOFPL188"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "486954550baa5498",
@@ -2149,7 +2320,8 @@ const works = [
     "早期",
     "GOFPL187"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d976c5c76b7f00d4",
@@ -2165,7 +2337,8 @@ const works = [
     "早期",
     "GOFPL186"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3a071281a0b0e292",
@@ -2181,7 +2354,8 @@ const works = [
     "早期",
     "GOFPL170"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a826ba4f1bbd1c8c",
@@ -2197,7 +2371,8 @@ const works = [
     "早期",
     "GOFPL160"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d086e3038ac5bff7",
@@ -2213,7 +2388,8 @@ const works = [
     "早期",
     "GOFPL157"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d1383c8bd8534c3c",
@@ -2229,7 +2405,8 @@ const works = [
     "早期",
     "GOFPL156"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ddf53410f930190b",
@@ -2245,7 +2422,8 @@ const works = [
     "早期",
     "GOFPL152"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b78eadb827e4cbd1",
@@ -2261,7 +2439,8 @@ const works = [
     "早期",
     "GOFPL131"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0deea472a9850d67",
@@ -2277,7 +2456,8 @@ const works = [
     "早期",
     "GOFPL130"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "75b77fe97583b4f4",
@@ -2293,7 +2473,8 @@ const works = [
     "早期",
     "GOFPL121"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "20b616a6d6422437",
@@ -2309,7 +2490,8 @@ const works = [
     "早期",
     "GOFPL119"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fdd0d2bbb790b154",
@@ -2325,7 +2507,8 @@ const works = [
     "早期",
     "GOFPL118"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f363e8bb20127097",
@@ -2341,7 +2524,8 @@ const works = [
     "早期",
     "GOFPL116"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3149fb6d915f54d3",
@@ -2357,7 +2541,8 @@ const works = [
     "早期",
     "GOFPL115"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f16433ff3b2dc1c7",
@@ -2373,7 +2558,8 @@ const works = [
     "早期",
     "GOFPL113"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4c808ba7ea79c8b7",
@@ -2389,7 +2575,8 @@ const works = [
     "早期",
     "GOFPL106"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "deef68fb81077ade",
@@ -2405,7 +2592,8 @@ const works = [
     "早期",
     "GOFPL097"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3a0629f19f14e8be",
@@ -2417,7 +2605,8 @@ const works = [
     "2024",
     "IMPL239"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "493ad1257e64befa",
@@ -2429,7 +2618,8 @@ const works = [
     "2024",
     "IMPL234"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e228f2950d88e8ba",
@@ -2441,7 +2631,8 @@ const works = [
     "2024",
     "IMPL226"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bdbdb99a150eae58",
@@ -2457,7 +2648,8 @@ const works = [
     "早期",
     "IMPL217"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "51829545ceff5524",
@@ -2473,7 +2665,8 @@ const works = [
     "早期",
     "IMPL215"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0ba6f7430862a96b",
@@ -2489,7 +2682,8 @@ const works = [
     "早期",
     "IMPL213"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "80511e9a330612dd",
@@ -2505,7 +2699,8 @@ const works = [
     "早期",
     "IMPL203"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "68abacfad298682e",
@@ -2521,7 +2716,8 @@ const works = [
     "早期",
     "IMPL191"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "521f36eb1b7131cd",
@@ -2537,7 +2733,8 @@ const works = [
     "早期",
     "IMPL188"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5a84e3e2a64c620e",
@@ -2553,7 +2750,8 @@ const works = [
     "早期",
     "IMPL184"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6d7c9c6ae97bdac7",
@@ -2569,7 +2767,8 @@ const works = [
     "早期",
     "IMPL184-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "93aca17708fd5845",
@@ -2585,7 +2784,8 @@ const works = [
     "早期",
     "IMPL173-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "891177e89a048ae5",
@@ -2601,7 +2801,8 @@ const works = [
     "早期",
     "IMPL165"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "561b419bf7654eef",
@@ -2617,7 +2818,8 @@ const works = [
     "早期",
     "IMPL165-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "334bfa657d583384",
@@ -2633,7 +2835,8 @@ const works = [
     "早期",
     "IMPL097-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a69299cd18aef12b",
@@ -2649,7 +2852,8 @@ const works = [
     "早期",
     "IMPL096-7"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1a438522f2905527",
@@ -2665,7 +2869,8 @@ const works = [
     "早期",
     "IMPL050-23"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "980729da481ff975",
@@ -2677,7 +2882,8 @@ const works = [
     "2024",
     "IMPL050-25"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e2bb0d96ab491d77",
@@ -2693,7 +2899,8 @@ const works = [
     "早期",
     "IMPL050-6-4"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a271b11f2a3db345",
@@ -2709,7 +2916,8 @@ const works = [
     "早期",
     "IMPL050-8-7"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e1f0b47bc929502d",
@@ -2721,7 +2929,8 @@ const works = [
     "2024",
     "TSPL076"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "db7b6bdffb6985f6",
@@ -2733,7 +2942,8 @@ const works = [
     "2024",
     "TSPL054"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "17c73c51dcfdfe2f",
@@ -2749,7 +2959,8 @@ const works = [
     "早期",
     "TSPL023"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a87d4886abaf05a5",
@@ -2765,7 +2976,8 @@ const works = [
     "早期",
     "TSPL018"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4014f905f10786fc",
@@ -2781,7 +2993,8 @@ const works = [
     "早期",
     "TSPL008"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ee64eb0336abcf28",
@@ -2797,7 +3010,8 @@ const works = [
     "早期",
     "TSPL004"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "77241096e2182634",
@@ -2809,7 +3023,8 @@ const works = [
     "2024",
     "WB"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "93c8649d622178ae",
@@ -2821,7 +3036,8 @@ const works = [
     "2024",
     "WWVPL027"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d8de79a05b1e2c61",
@@ -2833,7 +3049,8 @@ const works = [
     "2024",
     "WWVPL022"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "84c525e9831a173b",
@@ -2845,7 +3062,8 @@ const works = [
     "2024",
     "WWVPL020"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bac1aaf1336478e7",
@@ -2857,7 +3075,8 @@ const works = [
     "2024",
     "WWVPL018"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "514df62f9b58971d",
@@ -2869,7 +3088,8 @@ const works = [
     "2024",
     "WWVPL012"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2a2b41274dcd0d3d",
@@ -2881,7 +3101,8 @@ const works = [
     "2024",
     "WWVPL007"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7ca71ae412eb03c6",
@@ -2897,7 +3118,8 @@ const works = [
     "早期",
     "WWVPL001"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "36cc228310a24330",
@@ -2909,7 +3131,8 @@ const works = [
     "早期",
     "AStar"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "69ac0ba9dc957f08",
@@ -2921,7 +3144,8 @@ const works = [
     "早期",
     "ACE_EC004"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "39f785147bf9ea1e",
@@ -2933,7 +3157,8 @@ const works = [
     "早期",
     "ACE_EC003"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8173398ae6dfefd5",
@@ -2945,7 +3170,8 @@ const works = [
     "早期",
     "ACE_EC002"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "12ccadfd53292b3d",
@@ -2957,7 +3183,8 @@ const works = [
     "早期",
     "ACE_EC001"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1a13337927681f0b",
@@ -2969,7 +3196,8 @@ const works = [
     "早期",
     "BAPL014"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e975f010e71087c5",
@@ -2981,7 +3209,8 @@ const works = [
     "早期",
     "BAPL013"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6cb5417b7c00998f",
@@ -2993,7 +3222,8 @@ const works = [
     "早期",
     "DAPL122"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e37ca4e417c33466",
@@ -3005,7 +3235,8 @@ const works = [
     "早期",
     "DAPL120"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "43d66220d513e1ed",
@@ -3017,7 +3248,8 @@ const works = [
     "早期",
     "DAPL106"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "21090bc45b10fcb3",
@@ -3029,7 +3261,8 @@ const works = [
     "早期",
     "DAPLKO2D194"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cf93151c4e3cb5b1",
@@ -3041,7 +3274,8 @@ const works = [
     "早期",
     "DAPLKO2D195"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "74bbedcb50e52e37",
@@ -3053,7 +3287,8 @@ const works = [
     "早期",
     "FCTPL_333EC"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "41e71fdfc0f372e3",
@@ -3065,7 +3300,8 @@ const works = [
     "早期",
     "FCTPL092"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "adccae78fa5d165c",
@@ -3077,7 +3313,8 @@ const works = [
     "早期",
     "FCTPL091"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7dca52f6b70c7e2f",
@@ -3089,7 +3326,8 @@ const works = [
     "早期",
     "FCTPL089"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a0c0c045c830674a",
@@ -3101,7 +3339,8 @@ const works = [
     "早期",
     "FCTPL087"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "263aa42c1e194bd7",
@@ -3113,7 +3352,8 @@ const works = [
     "早期",
     "FCTPL086"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b038d1d81c7b58a9",
@@ -3125,7 +3365,8 @@ const works = [
     "早期",
     "FCTPL084"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b78f57b59fe56039",
@@ -3137,7 +3378,8 @@ const works = [
     "早期",
     "FCTPL080"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "40f447bf41f6fa27",
@@ -3149,7 +3391,8 @@ const works = [
     "早期",
     "FCTPL077"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "02ea429c60efe4f6",
@@ -3161,7 +3404,8 @@ const works = [
     "早期",
     "FCTPL075"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e561f6ab87a552ed",
@@ -3173,7 +3417,8 @@ const works = [
     "早期",
     "FCTPL074"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1b0967bd2d670a08",
@@ -3185,7 +3430,8 @@ const works = [
     "早期",
     "FCTPL073"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "02450409076ff31d",
@@ -3197,7 +3443,8 @@ const works = [
     "早期",
     "FCTPL071"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fecf71250c5717de",
@@ -3209,7 +3456,8 @@ const works = [
     "早期",
     "FCTPL064"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "06a828512bc323a8",
@@ -3221,7 +3469,8 @@ const works = [
     "早期",
     "FCTPL062"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3afc77c9e11d12fa",
@@ -3233,7 +3482,8 @@ const works = [
     "早期",
     "FCTPL061"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3d3ec70c61b10509",
@@ -3245,7 +3495,8 @@ const works = [
     "早期",
     "FCTPL057"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "725066f0f60bf284",
@@ -3257,7 +3508,8 @@ const works = [
     "早期",
     "FCTPL056"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "559b8d5b82c1a158",
@@ -3269,7 +3521,8 @@ const works = [
     "早期",
     "FCTPL053"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8e1b4892a939a261",
@@ -3281,7 +3534,8 @@ const works = [
     "早期",
     "FCTPL052"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d8255683dabf9b1c",
@@ -3293,7 +3547,8 @@ const works = [
     "早期",
     "FCTPL048"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ad307d4cf1897a3d",
@@ -3305,7 +3560,8 @@ const works = [
     "早期",
     "FCTPL047"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4c2e71941117053e",
@@ -3317,7 +3573,8 @@ const works = [
     "早期",
     "FCTPL046"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "efb46ec12830c596",
@@ -3329,7 +3586,8 @@ const works = [
     "早期",
     "FCTPL042"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3a4c9094b8b20493",
@@ -3341,7 +3599,8 @@ const works = [
     "早期",
     "FCTPL039"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2c028fcf09e69882",
@@ -3353,7 +3612,8 @@ const works = [
     "早期",
     "FCTPL038"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2fc90943f7faa00f",
@@ -3365,7 +3625,8 @@ const works = [
     "早期",
     "FCTPL036"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "aea57b343831f3fb",
@@ -3377,7 +3638,8 @@ const works = [
     "早期",
     "FCTPL035"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f5cabd7d6b5add59",
@@ -3389,7 +3651,8 @@ const works = [
     "早期",
     "FCTPL034"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "69a02ef6fbbff412",
@@ -3401,7 +3664,8 @@ const works = [
     "早期",
     "FCTPL033"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "439c32fbb7e7b261",
@@ -3413,7 +3677,8 @@ const works = [
     "早期",
     "FCTPL030"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "21e637dd7e2fd8d5",
@@ -3425,7 +3690,8 @@ const works = [
     "早期",
     "FCTPL027"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "314c044b0c8ab9ca",
@@ -3437,7 +3703,8 @@ const works = [
     "早期",
     "FCTPL026"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6321c41435e8ac01",
@@ -3449,7 +3716,8 @@ const works = [
     "早期",
     "FCTPL025"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "14a738d25375cebb",
@@ -3461,7 +3729,8 @@ const works = [
     "早期",
     "FCTPL024"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "44852e45c2508147",
@@ -3473,7 +3742,8 @@ const works = [
     "早期",
     "FCTPL022"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e8eeccab21cff756",
@@ -3485,7 +3755,8 @@ const works = [
     "早期",
     "FCTPL013-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "08d2f446d2149843",
@@ -3497,7 +3768,8 @@ const works = [
     "早期",
     "FCTPL011"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4bf35aa63ef4611c",
@@ -3509,7 +3781,8 @@ const works = [
     "早期",
     "FCTPL011_2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "906b3c4b4e77cc4a",
@@ -3521,7 +3794,8 @@ const works = [
     "早期",
     "FCTPL008"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a119662293f87b16",
@@ -3533,7 +3807,8 @@ const works = [
     "早期",
     "FCTPL007"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7b8174d6aa1c4f92",
@@ -3545,7 +3820,8 @@ const works = [
     "早期",
     "FCTPL007-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cf1466fe6423771f",
@@ -3557,7 +3833,8 @@ const works = [
     "早期",
     "FCTPL005"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "055a4fbabb7badce",
@@ -3569,7 +3846,8 @@ const works = [
     "早期",
     "FCTPL005-1_jingxiang"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fdf70ae7702ceb20",
@@ -3581,7 +3859,8 @@ const works = [
     "早期",
     "FCTPL005-2_weitiao"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fd023deddabee889",
@@ -3593,7 +3872,8 @@ const works = [
     "早期",
     "FCTPL005-3_youhua"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f1a766d41d3b874c",
@@ -3605,7 +3885,8 @@ const works = [
     "早期",
     "FCTPL005_duan"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "99594158152a2d94",
@@ -3617,7 +3898,8 @@ const works = [
     "早期",
     "FCTPL003"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "76712d3b8cb6f489",
@@ -3629,7 +3911,8 @@ const works = [
     "早期",
     "FCTPL003_EC"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bc21b3217c12b498",
@@ -3641,7 +3924,8 @@ const works = [
     "早期",
     "FCTPL002"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bfe09d62d6e7961c",
@@ -3653,7 +3937,8 @@ const works = [
     "早期",
     "FCTPL002_EC"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0f3ed3d4daccaf1f",
@@ -3665,7 +3950,8 @@ const works = [
     "早期",
     "FCTPL001_EC"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c92f34bdf60e6e6d",
@@ -3677,7 +3963,8 @@ const works = [
     "早期",
     "FFAPL131"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6597bdbdc8750bac",
@@ -3689,7 +3976,8 @@ const works = [
     "早期",
     "FFAPL129-A"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d058f0178cc6e9bd",
@@ -3701,7 +3989,8 @@ const works = [
     "早期",
     "FFAPL129-B"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c2b318a9765a5614",
@@ -3713,7 +4002,8 @@ const works = [
     "早期",
     "FFAPL101_RailwayHarvest"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d8b34d25e49da806",
@@ -3725,7 +4015,8 @@ const works = [
     "早期",
     "FFAPL100"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2544e9856f82819b",
@@ -3737,7 +4028,8 @@ const works = [
     "早期",
     "FFAPL098"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2654cac1870f290c",
@@ -3749,7 +4041,8 @@ const works = [
     "早期",
     "FFAPL095_RailwayHarvest"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6b220feccb740336",
@@ -3761,7 +4054,8 @@ const works = [
     "早期",
     "FFAPL092"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c0cf9bc56cfc92a5",
@@ -3773,7 +4067,8 @@ const works = [
     "早期",
     "FFAPL091"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "38655da3061d95ac",
@@ -3785,7 +4080,8 @@ const works = [
     "早期",
     "FFAPL088"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "32fd9da31b21f1d4",
@@ -3797,7 +4093,8 @@ const works = [
     "早期",
     "FFAPL087"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5e64809ac3d9f2ef",
@@ -3809,7 +4106,8 @@ const works = [
     "早期",
     "FFAPL084"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "202c877246a69ed8",
@@ -3821,7 +4119,8 @@ const works = [
     "早期",
     "FFAPL082"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0650a70d9bf0a560",
@@ -3833,7 +4132,8 @@ const works = [
     "早期",
     "FFAPL080_LUNA"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "40f687c4d236abb1",
@@ -3845,7 +4145,8 @@ const works = [
     "早期",
     "FFAPL078"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9f85cb71791afb55",
@@ -3857,7 +4158,8 @@ const works = [
     "早期",
     "FFAPL077"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "98008ab17227c4a1",
@@ -3869,7 +4171,8 @@ const works = [
     "早期",
     "FFAPL076"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "80ed3c516a047eb8",
@@ -3881,7 +4184,8 @@ const works = [
     "早期",
     "FFAPL072_073"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fe25d8d3676e5fbf",
@@ -3893,7 +4197,8 @@ const works = [
     "早期",
     "FFAPL071"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "47ca9aaf3feff911",
@@ -3905,7 +4210,8 @@ const works = [
     "早期",
     "FFAPL068"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a3ad4f8e9d603455",
@@ -3917,7 +4223,8 @@ const works = [
     "早期",
     "FFAPL060_LUNA"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2e1df7cd2fb01888",
@@ -3929,7 +4236,8 @@ const works = [
     "早期",
     "FFAPL056"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fe2d4db6deca4538",
@@ -3941,7 +4249,8 @@ const works = [
     "早期",
     "FFAPL049"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b4219d6c7ad6211e",
@@ -3953,7 +4262,8 @@ const works = [
     "早期",
     "FFAPL047"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f8a0e2fc98027d01",
@@ -3965,7 +4275,8 @@ const works = [
     "早期",
     "FFAPL039"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "03183e8c4b14df28",
@@ -3977,7 +4288,8 @@ const works = [
     "早期",
     "FFAPL038_SlidingCrops"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1c4218afda2796cd",
@@ -3989,7 +4301,8 @@ const works = [
     "早期",
     "FFAPL037_SlidingCrops"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9a87c9474a378c26",
@@ -4001,7 +4314,8 @@ const works = [
     "早期",
     "FFAPL032_HarvestCar"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d484fe5e3fc0e1a4",
@@ -4013,7 +4327,8 @@ const works = [
     "早期",
     "FFAPL032_HarvestCar_less"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "05865c8ec4f486b8",
@@ -4025,7 +4340,8 @@ const works = [
     "早期",
     "FFAPL032_HarvestCar_touch"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "103ec5f944a0d924",
@@ -4037,7 +4353,8 @@ const works = [
     "早期",
     "FFAPL032_HarvestCar_touch_less"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5df9d2e6c6415856",
@@ -4049,7 +4366,8 @@ const works = [
     "早期",
     "FFAPL013"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b1566f79b54dfbd8",
@@ -4061,7 +4379,8 @@ const works = [
     "早期",
     "FFA_2DHarvest"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "caeaede2a145c464",
@@ -4073,7 +4392,8 @@ const works = [
     "早期",
     "FFA_2DHarvest_youhua"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b4d09a358bf4aaed",
@@ -4085,7 +4405,8 @@ const works = [
     "早期",
     "FFA_2DHarvest_youhua2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c254e510e4661e5a",
@@ -4097,7 +4418,8 @@ const works = [
     "早期",
     "FFA_mijishouge2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "282b696effd98de7",
@@ -4109,7 +4431,8 @@ const works = [
     "早期",
     "FFA_mijishouge2_FaceBook"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2d96992f2801aeee",
@@ -4121,7 +4444,8 @@ const works = [
     "早期",
     "FFA_HighAndLowTerrainOrder"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "dbbfd06e82976664",
@@ -4133,7 +4457,8 @@ const works = [
     "早期",
     "FFA_HighAndLowTerrainOrder_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "25932cb972170b2a",
@@ -4145,7 +4470,8 @@ const works = [
     "早期",
     "FFA_NumericalDecoration"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "86d5fadb1ff607e8",
@@ -4157,7 +4483,8 @@ const works = [
     "早期",
     "FFA_chuansongdai"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cf9d10ebddf9dd2b",
@@ -4169,7 +4496,8 @@ const works = [
     "早期",
     "FFA_mijishouge"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9a40e819a25d346f",
@@ -4181,7 +4509,8 @@ const works = [
     "早期",
     "FFA_mijishouge_FaceBook"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6fe3ba2d445c495b",
@@ -4193,7 +4522,8 @@ const works = [
     "早期",
     "FFA_repair"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c351be2dcb063ed9",
@@ -4205,7 +4535,8 @@ const works = [
     "早期",
     "FFA_repair_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "50c20c8ba42d827d",
@@ -4217,7 +4548,8 @@ const works = [
     "早期",
     "GOFPL108"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2cdfd3be104e27b4",
@@ -4229,7 +4561,8 @@ const works = [
     "早期",
     "GOFPL098"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8c1a1d9c08605180",
@@ -4241,7 +4574,8 @@ const works = [
     "早期",
     "GOFPL095"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4c8bfd0c478ef659",
@@ -4253,7 +4587,8 @@ const works = [
     "早期",
     "GOFPL092"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "eb1fc0a511ba26b1",
@@ -4265,7 +4600,8 @@ const works = [
     "早期",
     "GOFPL089"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b8ded78140bd1ff2",
@@ -4277,7 +4613,8 @@ const works = [
     "早期",
     "GOFPL084"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a565dee063a75341",
@@ -4289,7 +4626,8 @@ const works = [
     "早期",
     "GOFPL075"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f16f59dbe2f4dce1",
@@ -4301,7 +4639,8 @@ const works = [
     "早期",
     "GOFPL070"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "935ba35a837c063b",
@@ -4313,7 +4652,8 @@ const works = [
     "早期",
     "GOFPL066"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ea9c176b265c0029",
@@ -4325,7 +4665,8 @@ const works = [
     "早期",
     "GOFPL066 - 副本"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3cdab3f9e19251f7",
@@ -4337,7 +4678,8 @@ const works = [
     "早期",
     "GOFPL063"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "90d098ab429485bb",
@@ -4349,7 +4691,8 @@ const works = [
     "早期",
     "GOFPL052"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "645e91990f42afa1",
@@ -4361,7 +4704,8 @@ const works = [
     "早期",
     "GOFPL051"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "96aeb92cb1b18829",
@@ -4373,7 +4717,8 @@ const works = [
     "早期",
     "GOFPL050"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "91020d838e3e2e2d",
@@ -4385,7 +4730,8 @@ const works = [
     "早期",
     "GOFPL043"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4e255d217f08995f",
@@ -4397,7 +4743,8 @@ const works = [
     "早期",
     "GOFPL040"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bfbc33d15c500517",
@@ -4409,7 +4756,8 @@ const works = [
     "早期",
     "GOFPL037"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fb3512553587a8f6",
@@ -4421,7 +4769,8 @@ const works = [
     "早期",
     "GOFPL036"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ebe81afe22443d3f",
@@ -4433,7 +4782,8 @@ const works = [
     "早期",
     "GOFPL034"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "388e3f0c29e57c89",
@@ -4445,7 +4795,8 @@ const works = [
     "早期",
     "GOFPL032"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "01d4639d26c5fcad",
@@ -4457,7 +4808,8 @@ const works = [
     "早期",
     "GOFPL020"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c176744c37be91dc",
@@ -4469,7 +4821,8 @@ const works = [
     "早期",
     "GOFPL012"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "49f84f2470769078",
@@ -4481,7 +4834,8 @@ const works = [
     "早期",
     "GOFPL011"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "91c8b60c1d0a3b74",
@@ -4493,7 +4847,8 @@ const works = [
     "早期",
     "GOFPL008"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "14b1c57a59effd75",
@@ -4505,7 +4860,8 @@ const works = [
     "早期",
     "Merge-ToiletFlooded"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9b5c732a69f874eb",
@@ -4517,7 +4873,8 @@ const works = [
     "早期",
     "IMPL178"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "867a1683a8877008",
@@ -4529,7 +4886,8 @@ const works = [
     "早期",
     "IMPL176"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "fa06afb55c23d453",
@@ -4541,7 +4899,8 @@ const works = [
     "早期",
     "IMPL173"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3beb922b8e19c0fd",
@@ -4553,7 +4912,8 @@ const works = [
     "早期",
     "IMPL167"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ec30d446dad530b6",
@@ -4565,7 +4925,8 @@ const works = [
     "早期",
     "IMPL160"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "60e580767b5422bf",
@@ -4577,7 +4938,8 @@ const works = [
     "早期",
     "IMPL157"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a46735b9f41a8e43",
@@ -4589,7 +4951,8 @@ const works = [
     "早期",
     "IMPL156"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "74a81a70c383c97f",
@@ -4601,7 +4964,8 @@ const works = [
     "早期",
     "IMPL153"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b6201bc737fe9709",
@@ -4613,7 +4977,8 @@ const works = [
     "早期",
     "IMPL152"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "82319dec4cb5cce1",
@@ -4625,7 +4990,8 @@ const works = [
     "早期",
     "IMPL150"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3cdfc5024a43511c",
@@ -4637,7 +5003,8 @@ const works = [
     "早期",
     "IMPL145"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6ac2ae5299720585",
@@ -4649,7 +5016,8 @@ const works = [
     "早期",
     "IMPL140"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "08c38699d2824d6a",
@@ -4661,7 +5029,8 @@ const works = [
     "早期",
     "IMPL135"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "648949ae9da56bc2",
@@ -4673,7 +5042,8 @@ const works = [
     "早期",
     "IMPL126"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0331dcf246364a51",
@@ -4685,7 +5055,8 @@ const works = [
     "早期",
     "IMPL119-3D"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "77b7f3698e19f2a6",
@@ -4697,7 +5068,8 @@ const works = [
     "早期",
     "IMPL117_RunARacetrack"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cc8d8d25b3bddfec",
@@ -4709,7 +5081,8 @@ const works = [
     "早期",
     "IMPL116"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d2f82b20ba59e33e",
@@ -4721,7 +5094,8 @@ const works = [
     "早期",
     "IMPL116_Google"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b5b8a27618800477",
@@ -4733,7 +5107,8 @@ const works = [
     "早期",
     "IMPL111"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "716db71c6b977d0f",
@@ -4745,7 +5120,8 @@ const works = [
     "早期",
     "IMPL102"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bf12a94e9feabead",
@@ -4757,7 +5133,8 @@ const works = [
     "早期",
     "IMPL100"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9a74cf3b7ab232ae",
@@ -4769,7 +5146,8 @@ const works = [
     "早期",
     "IMPL092_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "04abf763a1c3cb56",
@@ -4781,7 +5159,8 @@ const works = [
     "早期",
     "IMPL090-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ca1b5d26f54ed2f7",
@@ -4793,7 +5172,8 @@ const works = [
     "早期",
     "IMPL088_RunACarWash"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cb539e6ed7aab7cf",
@@ -4805,7 +5185,8 @@ const works = [
     "早期",
     "IMPL086-1_PoliceBuild"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "400b78fb7ec07e47",
@@ -4817,7 +5198,8 @@ const works = [
     "早期",
     "IMPL086_PoliceBuild"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f7fff9b3ea8171f8",
@@ -4829,7 +5211,8 @@ const works = [
     "早期",
     "IMPL084_OperatingWeaponsStore"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "723b9220990f9dd0",
@@ -4841,7 +5224,8 @@ const works = [
     "早期",
     "IMPL082_RunARacetrack"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "15da863b0e5dd743",
@@ -4853,7 +5237,8 @@ const works = [
     "早期",
     "IMPL081_BoxingRing"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "feaf6d26b1ada9ec",
@@ -4865,7 +5250,8 @@ const works = [
     "早期",
     "IMPL069_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "da41e837dd17f62e",
@@ -4877,7 +5263,8 @@ const works = [
     "早期",
     "IMPL069_CarSalesMarket_jingxiang"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "566d104a753eea10",
@@ -4889,7 +5276,8 @@ const works = [
     "早期",
     "IMPL068-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f82b97a2929958c6",
@@ -4901,7 +5289,8 @@ const works = [
     "早期",
     "IMPL068-1-Google"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9bc3d34c3e24e1f2",
@@ -4913,7 +5302,8 @@ const works = [
     "早期",
     "IMPL068_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ac0ed6c671bda88b",
@@ -4925,7 +5315,8 @@ const works = [
     "早期",
     "IMPL068_CarSalesMarket_jingxiang"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "17c467417d886cc8",
@@ -4937,7 +5328,8 @@ const works = [
     "早期",
     "IMPL067_RunARacetrack"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "949f39b81508fb00",
@@ -4949,7 +5341,8 @@ const works = [
     "早期",
     "IMPL066_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e16a846f69b3a4fa",
@@ -4961,7 +5354,8 @@ const works = [
     "早期",
     "IMPL059_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "e0fd3172a3661cfa",
@@ -4973,7 +5367,8 @@ const works = [
     "早期",
     "IMPL058_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8ad41224c802e63a",
@@ -4985,7 +5380,8 @@ const works = [
     "早期",
     "IMPL057_CarSalesMarket"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "3fa86e4ebbda8379",
@@ -4997,7 +5393,8 @@ const works = [
     "早期",
     "IMPL050-11"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2a4844e25acb9268",
@@ -5009,7 +5406,8 @@ const works = [
     "早期",
     "IMPL050-11-1"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4d80938839399332",
@@ -5021,7 +5419,8 @@ const works = [
     "早期",
     "IMPL050-11-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "47010c991169b7a0",
@@ -5033,7 +5432,8 @@ const works = [
     "早期",
     "IMPL050-12"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ea7d1ab252b059fc",
@@ -5045,7 +5445,8 @@ const works = [
     "早期",
     "IMPL050-13"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "bf7ea4f8a1e5a040",
@@ -5057,7 +5458,8 @@ const works = [
     "早期",
     "IMPL050-14"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "17885d07c941184e",
@@ -5069,7 +5471,8 @@ const works = [
     "早期",
     "IMPL050-15"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "34aa816335dabd59",
@@ -5081,7 +5484,8 @@ const works = [
     "早期",
     "IMPL050-17"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "736582a732b17456",
@@ -5093,7 +5497,8 @@ const works = [
     "早期",
     "IMPL050-21"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "c4d4c6d8435b4fd3",
@@ -5105,7 +5510,8 @@ const works = [
     "早期",
     "IMPL050-22"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "75e431bc4b5459b2",
@@ -5117,7 +5523,8 @@ const works = [
     "早期",
     "IMPL050-4"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "ba2d8512a8fabecd",
@@ -5129,7 +5536,8 @@ const works = [
     "早期",
     "IMPL050-5"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "630a92c7c20468b7",
@@ -5141,7 +5549,8 @@ const works = [
     "早期",
     "IMPL050-6"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5a3d834559adcf73",
@@ -5153,7 +5562,8 @@ const works = [
     "早期",
     "IMPL050-7"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "42db23e9b33f16ab",
@@ -5165,7 +5575,8 @@ const works = [
     "早期",
     "IMPL050-8"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "2af1eea935c5ccef",
@@ -5177,7 +5588,8 @@ const works = [
     "早期",
     "IMPL050-8-2"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "36447ae6ac0a402e",
@@ -5189,7 +5601,8 @@ const works = [
     "早期",
     "IMPL050-8-4"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5a787c6fa0b9e035",
@@ -5201,7 +5614,8 @@ const works = [
     "早期",
     "IMPL050-9"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "469ec7ca6964a965",
@@ -5213,7 +5627,8 @@ const works = [
     "早期",
     "IMPL048_ClickToFight"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4a45582830900de6",
@@ -5225,7 +5640,8 @@ const works = [
     "早期",
     "IMPL039_LuckDraw"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b570b68edf83ba49",
@@ -5237,7 +5653,8 @@ const works = [
     "早期",
     "IMPL027_BuildBlock"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "19e0cc88e57ab713",
@@ -5249,7 +5666,8 @@ const works = [
     "早期",
     "IMPL025_Harvest"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8ab1fedefe5ad04d",
@@ -5261,7 +5679,8 @@ const works = [
     "早期",
     "IMPL023_RunARacetrack"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "99e2847ba90322ca",
@@ -5273,7 +5692,8 @@ const works = [
     "早期",
     "IMPL021_OccupiedBlock"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "4489508ebc2954b3",
@@ -5285,7 +5705,8 @@ const works = [
     "早期",
     "IMPL021_OccupiedBlock_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7a93063c5ab90852",
@@ -5297,7 +5718,8 @@ const works = [
     "早期",
     "IMPL016_MarijuanaManageThreeBtn"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0e9034e3e8c1edb5",
@@ -5309,7 +5731,8 @@ const works = [
     "早期",
     "IMPL015_MarijuanaManageFirstBtn"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "36607693072808d6",
@@ -5321,7 +5744,8 @@ const works = [
     "早期",
     "IMPL009_GunShopOperation"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "8cbf20f4cde684ca",
@@ -5333,7 +5757,8 @@ const works = [
     "早期",
     "IMPL009_GunShopOperation_touch"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "55ec9d917e9bcc96",
@@ -5345,7 +5770,8 @@ const works = [
     "早期",
     "IMPL008_1_MarijuanaBusiness_touch"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "faaddc31c666a747",
@@ -5357,7 +5783,8 @@ const works = [
     "早期",
     "IMPL008_2_MarijuanaBusiness_touch"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "5a5ee77a63a72fda",
@@ -5369,7 +5796,8 @@ const works = [
     "早期",
     "IMPL008_MarijuanaBusiness"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "b25a708c67ab457a",
@@ -5381,7 +5809,8 @@ const works = [
     "早期",
     "IMPL006_MarijuanaEstate"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "7dd0c68275a4c3b4",
@@ -5393,7 +5822,8 @@ const works = [
     "早期",
     "IMPL006_MarijuanaEstate_add"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "1f87824a4578a74c",
@@ -5405,7 +5835,8 @@ const works = [
     "早期",
     "IMPL006_MarijuanaEstate_less"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "161be4d7c9ce39f7",
@@ -5417,7 +5848,8 @@ const works = [
     "早期",
     "IMPL003_FashionUniverse"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "398b8b28e632997d",
@@ -5429,7 +5861,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_city"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "6ab66d552cf1e318",
@@ -5441,7 +5874,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_city_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "cd826dc5b1baacac",
@@ -5453,7 +5887,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_city_zidong"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "41da3a7cd29d77d6",
@@ -5465,7 +5900,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_city_zidong_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "14a87c9fe8ea4822",
@@ -5477,7 +5913,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_snow"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "95f6c2d0e1a84ab8",
@@ -5489,7 +5926,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_snow_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "760856a1a1e2b9ee",
@@ -5501,7 +5939,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_snow_zidong"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "df172d8fc1fa7372",
@@ -5513,7 +5952,8 @@ const works = [
     "早期",
     "IMPL001_shuzhizhanjudian_snow_zidong_"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "829108219b93669f",
@@ -5525,7 +5965,8 @@ const works = [
     "早期",
     "M3PL001"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "a22d7c596aa42f56",
@@ -5537,7 +5978,8 @@ const works = [
     "早期",
     "M3PL006"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0202f19df3d48634",
@@ -5549,7 +5991,8 @@ const works = [
     "早期",
     "M3PL007"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "f5b8edd07412d3e3",
@@ -5561,7 +6004,8 @@ const works = [
     "早期",
     "M3WBPL003"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "0d818ed32e311399",
@@ -5573,7 +6017,8 @@ const works = [
     "早期",
     "VL_EC005"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "21206fe9b5318eae",
@@ -5585,7 +6030,8 @@ const works = [
     "早期",
     "VL_EC004"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "9cdd935c06d7353a",
@@ -5597,7 +6043,8 @@ const works = [
     "早期",
     "VL_2DHarvest"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "25dd853050ca5e78",
@@ -5609,7 +6056,8 @@ const works = [
     "早期",
     "VL_2DHarvest_JP"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "d39d9d38e48db15e",
@@ -5621,7 +6069,8 @@ const works = [
     "早期",
     "VL_ForgingWeapons"
    ]
-  ]
+  ],
+  "capture": true
  },
  {
   "key": "17de2ee2761a4fa9",
@@ -5633,6 +6082,7 @@ const works = [
     "早期",
     "VL_ForgingWeapons_JP"
    ]
-  ]
+  ],
+  "capture": true
  }
 ];

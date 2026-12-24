@@ -268,7 +268,7 @@ const w=features[slide], [id,,title,desc]=cover(w), g={project:w.group,title};
 if(g.project==='GOF'){
  $('#banner').style.setProperty('--left',(({1357:11,1104:13,1258:14,1280:14,GOFPLxxx:10})[id]??22)+'%');
  $('#banner').style.setProperty('--focus',({1404:41,1357:95,1302:69,1411:48,1104:58,1258:18,1280:56,GOFPLxxx:82})[id]+'%');
- $('#banner').style.setProperty('--pic','url("../covers/hd'+id+'.png")');
+ $('#banner').style.setProperty('--pic','url("../previews/hd'+id+'.webp")');
 }
 $('#banner').classList.toggle('other',g.project!=='GOF');
 if(g.project!=='GOF'){
@@ -348,12 +348,13 @@ function card(w,index){
  el.innerHTML='<button class="game"><span class="art"></span><span class="info"><span><b></b><em></em></span><i>'+icon('play')+'</i></span></button><button class="heart">'+icon('heart')+'</button>';
  const button=el.firstChild,heart=el.lastChild,image=button.firstChild;
  const title=/系列试玩$/.test(w.title)?id:w.title;
- if(pic){
+ if(w.capture||pic){
   const img=new Image();
-  img.alt='';img.loading='lazy';img.src='../covers/'+pic[0]+'.jpg';
-  img.style.objectPosition='50% '+pic[1]+'%';
+  img.alt='';img.loading='lazy';img.decoding='async';
+  img.src=w.capture?'covers/'+w.key+'.webp':'../covers/'+pic[0]+'.jpg';
+  img.style.objectPosition='50% '+(exact?.[1]||50)+'%';
   image.append(img);
-  if(!exact)image.insertAdjacentHTML('beforeend','<small>系列配图</small>');
+  if(!w.capture&&!exact)image.insertAdjacentHTML('beforeend','<small>系列配图</small>');
  }else{
   const poster=document.createElement('span');
   poster.className='poster';poster.style.setProperty('--h',parseInt(w.key.slice(0,4),16)%360);
@@ -404,14 +405,15 @@ function render(){
    const h=document.createElement('h3');h.className='projectTitle';
    h.innerHTML='<span>'+group+'</span>'+(projects[group]||'系列试玩')+'<i>'+items.length+' 款</i>';
    const picks=items.filter(cover);
-   const limit=picks.length===3?3:4;
+   const limit=items.length===3?3:4;
    if(items.length>limit){
     const more=document.createElement('button');more.textContent='进入系列 ›';
     more.onclick=()=>{project=group;update();window.scrollTo(0,0)};
     h.append(more);
    }
    grid.append(h);
-   cards([...picks,...items.filter(w=>!cover(w))].slice(0,limit),picks.length,limit);
+   const remaining=items.filter(w=>!cover(w)).sort((a,b)=>Number(!!b.capture)-Number(!!a.capture));
+   cards([...picks,...remaining].slice(0,limit),picks.length,limit);
   }
  }else{
   cards(results.slice(page*size,(page+1)*size),page*size);

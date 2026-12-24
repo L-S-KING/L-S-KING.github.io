@@ -1,0 +1,31 @@
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-block:15px}
+.btn,.tool-output a,.live{display:inline-block;cursor:pointer;color:var(--mint);text-decoration:none;padding:9px 12px;background:var(--active);border-radius:8px}
+.tool-output canvas,.tool-output img{max-width:100%;border-radius:8px;display:block}
+.tool-output img{max-height:300px;cursor:crosshair}
+.tool-output a{display:block;margin:10px 0;overflow-wrap:anywhere}
+.tool-output>div{min-width:0;overflow:auto}
+.tool-output pre{white-space:pre-wrap}
+.tool-output table{width:100%;text-align:left}
+.tool-output th,.tool-output td{padding:8px;border-bottom:1px solid var(--edge)}
+.tool-inputs .field{display:grid;gap:6px;min-width:0}
+.field input,.field textarea,.field select{width:100%;min-width:0;max-width:100%}
+.field input[type=checkbox]{width:20px}
+.field textarea{min-height:110px;resize:vertical;background:var(--rail);color:var(--ink);border:1px solid var(--edge);padding:10px;border-radius:9px}
+.field input[type=color]{height:45px}
+.bench-card .launch:focus-visible{outline:2px solid var(--mint)}
+.bench-card .launch[data-mode]:after{content:attr(data-mode);position:absolute;bottom:3px;right:9px;opacity:0;font-size:11px;background:var(--card);color:var(--mint);padding:1px 4px;border-radius:4px}
+.bench-card .launch:hover:after,.bench-card .launch:focus-visible:after{opacity:1}
+.bench-desc{margin-bottom:17px}
+.box{min-width:0;padding:18px;background:var(--card);border:1px solid var(--edge);border-radius:15px}
+.box p{margin:6px 0 12px}
+.bw-report .bw-budget input{padding:0;height:auto}
+.bw-report summary{padding:7px}
+.ad-desk a{text-decoration:none}
+.ad-line{margin:8px 0}
+.more{margin-top:14px}
+.tool-layout{margin-top:14px}
+.tool-output .model-options{display:flex;gap:9px;flex-wrap:wrap;margin-block:12px}
+.model-options label{display:grid;max-width:100%}
+.tool-output .model-stage{overflow:hidden}
+#bench .public-note{color:var(--sub);font-size:13px;margin-top:14px}
+@media(max-width:550px){.ad-area .pack-fields{grid-template-columns:minmax(0,1fr)}.bench-heading{gap:8px}.bench-heading h1{font-size:21px}.bench-heading h1 small{font-size:12px}.tool-output,.tool-inputs{padding:12px}}

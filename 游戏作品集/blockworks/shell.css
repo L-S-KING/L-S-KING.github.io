@@ -1,0 +1,23 @@
+.hub-header .admin-btn{border:1px solid var(--edge);background:var(--rail);border-radius:9px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ink)}
+.hub-header .admin-btn.active{background:var(--active);color:var(--mint)}
+.hub .hub-header .module-action:not(.accent){background:var(--card)}
+.hub.home-mode .hub-header .admin-btn,.hub.tools-mode .hub-header .admin-btn,.hub:not(.module-mode) .hub-header .module-action,.hub:not(.module-mode) .hub-header .hub-help,.hub.module-mode .hub-header .admin-btn:not(.module-action,.hub-help){display:none}
+#tools-library{position:fixed;inset:var(--hub-height) 0 0}
+.hub [hidden]{display:none!important}
+#drawer #detail{display:block;background:var(--scene);text-align:center}
+#detail img,#detail video{display:block;margin:auto;max-width:100%;max-height:68dvh;min-height:240px;object-fit:contain}
+#guide{width:min(580px,92vw)}
+#guide .bar{justify-content:space-between}
+#instructions,.breakdown{padding:24px;text-align:left}
+#instructions p,.breakdown p{line-height:1.8;color:var(--sub)}
+#instructions a,.return-portfolio a,.breakdown h3{color:var(--mint)}
+#instructions a{display:block;margin-top:15px}
+.return-portfolio{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--sub);font-size:13px;margin-top:38px;border-top:1px solid var(--edge);padding-top:16px}
+.weight{display:grid;grid-template-columns:1fr 2fr 90px;align-items:center;gap:14px;margin:10px 0}
+.weight meter{width:100%}
+#tabs button span{margin-left:6px;font-size:12px}
+#tabs{scrollbar-width:thin}
+.hub .hub-header .hub-tabs{flex-shrink:0}
+@media(max-width:850px){.hub .hub-header .admin-btn{padding-inline:6px;justify-content:center}.hub .hub-header .hub-tabs{gap:10px}}
+@media(max-width:560px){.hub .hub-header .hub-tabs{gap:5px}.hub .hub-header .hub-tabs button{padding-inline:1px;font-size:13px}.hub .hub-header .hub-logo{padding:0}.hub .hub-header{gap:5px}.hub .hub-header .hub-tabs{margin:0}.hub .hub-header .hub-logo b{display:none}.hub.home-mode .hub-header .hub-logo b{display:inline}.hub .hub-header .hub-logo svg{width:24px}.hub .hub-header .square{width:32px}.hub.module-mode .hub-header .module-search{flex-basis:calc(100% - 46px)}.hub .hub-header .module-action{height:32px}}
+@media(max-width:390px){.hub .hub-header .hub-tabs{gap:3px}.hub .hub-header .hub-tabs button{font-size:12px}.hub .hub-header{padding-inline:8px}}

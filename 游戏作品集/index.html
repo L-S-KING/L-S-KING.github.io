@@ -1,5 +1,6 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="28 款精选游戏在线试玩，涵盖 Cocos Creator 玩法实现、方块工坊开发工具与 450 款历年试玩。">
 <title>Playable Portfolio · 游戏作品集</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#152038;font:15px "Microsoft YaHei",sans-serif}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9}button:hover,a:hover{color:#245bea}button:active{transform:scale(.97)}
@@ -33,13 +34,128 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 #projects button{font-size:13px}
 @media(max-width:1180px){#projects{justify-content:flex-start;gap:18px}}
 @media(max-width:740px){#projects{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 6px;padding-bottom:6px}#projects button{font-size:0;border:none;padding:7px 0;border-radius:8px;background:#f4f7fc}#projects button:after{content:attr(data-code);font-size:13px}#projects button:first-child:after{content:'全部'}#projects button.on{color:white;background:#2864ef}#tag{font-size:10px}#heading{font-size:17px}#banner h1{max-width:60%}}
+/* Portfolio navigation and previews */
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #72a4ff;outline-offset:3px}
+#banner{margin-bottom:16px}
+.actions,.quick,.quick a,.quick span,.caseFoot,.caseMeta,.workTitle{display:flex;align-items:center}
+.actions{gap:12px}
+#details{border:1px solid #fff9;border-radius:28px;font-weight:700;padding:13px 22px;background:#07193555;color:white}
+#details:hover{background:#fff;color:#102c5a}
+.quick{background:white;border:1px solid #e3e9f4;border-radius:16px;margin:0 0 30px;padding:16px 22px;gap:24px}
+.quick a,.quick span{font-size:14px;gap:8px;color:#51627a;white-space:nowrap}
+.quick b{font:800 23px Arial;color:#172844}
+.quick a:hover,.quick a:hover b,.quick .jump,.quick .jump b{color:#225ee6}
+.quick .jump{margin-left:auto;font-weight:bold}
+.quick a:last-child{color:#245bea;font-weight:bold;border-left:1px solid #dce4f3;padding-left:24px}
+.game .media{display:block;position:relative;overflow:hidden}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .2s}
+.media video.ready{opacity:1}
+.tech{display:flex;width:100%;border-top:1px solid #edf1f8;justify-content:space-between;padding:11px 16px;font-size:13px;color:#245bea;font-weight:600}
+.tech:hover{background:#f4f8ff}
+.tech svg{width:15px;height:15px}
+#case{width:min(740px,94%);height:auto;max-height:92dvh;background:#fff;color:#152038;border-radius:21px;overflow:auto;padding:0}
+#case[open]{display:block}
+.casePhoto{height:180px;position:relative;background:#12345a;isolation:isolate;display:flex;align-items:flex-end;padding:24px 28px;color:white}
+.casePhoto img,.casePhoto:after{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.casePhoto:after{content:'';background:linear-gradient(65deg,#061837ef,#0a2a5866 62%,transparent);z-index:-1}
+.casePhoto button{position:absolute;top:16px;right:16px;color:white;background:#0d254799;width:36px;height:36px;border-radius:50%}
+.caseBody{padding:22px 28px 26px}
+.caseMeta{flex-wrap:wrap;gap:7px}
+.caseMeta span{font:600 13px Arial;background:#eef4ff;color:#235bcf;padding:6px 10px;border-radius:7px}
+.caseBody h3{font-size:17px;margin:22px 0 6px}
+.caseBody p,.workshop p{color:#52637e;line-height:1.8;margin:0}
+.caseFoot{border-top:1px solid #e4ebf6;margin-top:21px;padding-top:18px;justify-content:space-between;gap:16px}
+.caseFoot button{background:#225ee6;color:white;padding:11px 20px;border-radius:24px;font-weight:bold;flex:none}
+.caseFoot span{color:#52637e;font-size:14px}
+.workshop{width:min(1240px,92%);margin:0 auto 36px;scroll-margin-top:20px}
+.workTitle{gap:12px;margin-bottom:18px}
+.workTitle span{color:#275bd8;background:#e4ecff;font:bold 12px Arial;letter-spacing:1px;padding:6px 9px;border-radius:7px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.brand svg{width:46px;height:46px;stroke:none}
+.brand em{font:700 17px Arial;color:#50698e}
+@media(max-width:980px){
+ .quick{gap:14px;padding:14px;flex-wrap:wrap}
+ .quick a:last-child{padding-left:14px}
+}
+@media(max-width:740px){
+ .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4px;padding:12px 8px;margin-bottom:22px}
+ .quick a,.quick span{font-size:12px;gap:4px;justify-content:center}
+ .quick b{font-size:17px}
+ .quick .jump{margin:0;grid-column:1/3}
+ .quick a:last-child{padding:0}
+ .actions{gap:7px}
+ #details{padding:9px 12px;font-size:13px}
+ .tech{font-size:12px;padding:10px}
+ .caseBody,.casePhoto{padding:18px}
+ .casePhoto{height:140px}
+ .caseFoot span{font-size:12px}
+ .caseFoot button{padding:10px 12px;font-size:14px}
+ .workshop p{font-size:14px}
+ aside a{flex-wrap:wrap}
+}
+@media(max-width:390px){#banner .arrows{bottom:10px;right:10px}.actions{margin-bottom:8px}.quick b{font-size:15px}.quick a,.quick span{gap:3px}.quick a svg{display:none}}
+@media(prefers-reduced-motion:reduce){article,.media video{transition:none}}
 </style>
+<link rel="stylesheet" href="engineering/lab.css">
+<link rel="stylesheet" href="blockworks/entry.css">
 <header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索项目或编号" aria-label="搜索项目或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
-<main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><button id="go">立即试玩</button><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
+<main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><div class="actions"><button id="go">立即试玩</button><button id="details">技术详情</button></div><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
+<div class="quick">
+ <span><b>28</b>精选试玩</span>
+ <a href="archive/index.html"><b>450</b>历年试玩</a>
+ <a href="archive/index.html"><b>14</b>项目系列</a>
+ <a class="jump" href="#studio">方块工坊 · 开发工具</a>
+ <a href="archive/index.html">历年作品展 ›</a>
+</div>
 <div class="row"><h2><span id="heading">全部项目</span> <small></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div><div id="grid"></div></main>
-<dialog><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
+<dialog id="player" aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
+<section id="studio" aria-labelledby="studio-title">
+ <div><div class="kicker">BLOCKWORKS　/　COCOS CREATOR</div>
+ <h2 id="studio-title">方块工坊 · 在线体验</h2>
+ <p>我为 Cocos Creator 项目开发的工具平台，收录 92 个模块、627 项资源和 54 个工具。可在线试用其中 27 个工具，包括模型减面、粒子调试和多分辨率试玩。</p>
+ <nav><a href="blockworks/index.html">进入工坊 →</a><a href="blockworks/index.html#walkthrough">操作演示</a><a href="#workshop">技术案例 ↓</a></nav></div>
+ <a class="board" href="blockworks/index.html#tools/playable" aria-label="查看四个样本的完整压缩报告">
+ <b>单文件压缩报告 <small>目标 5 MB ↗</small></b>
+ <span>A　2.4.10<i style="--bar:47.2%"></i>2.36 MB</span>
+ <span>B　3.8.3<i style="--bar:60.4%"></i>3.02 MB</span>
+ <span>C　2.3.4<i style="--bar:91.4%"></i>4.57 MB</span>
+ <span>D　3.8.3<i style="--bar:72.5%"></i>3.62 MB</span>
+ <em>4 个包体积达标，样本 B 启动时出现黑屏</em></a>
+</section>
+<section id="workshop" class="workshop" aria-labelledby="workTitle">
+ <div class="workTitle"><span>ENGINEERING</span><h2 id="workTitle">开发工具与工程实践</h2></div>
+ <div class="lab">
+  <div class="labHead">
+   <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#4288ff" d="M22 1 41 11 22 21 3 11Z"/><path fill="#214fc8" d="M3 14 21 24 21 43 3 33Z"/><path fill="#69cfff" d="M24 24 41 14 41 33 24 43Z"/></svg><h2>方块工坊 <em>BlockWorks</em></h2></div>
+   <div class="labNav" role="group" aria-label="技术案例">
+    <button>依赖图分析</button><button>贴图去重</button><button>单文件压缩</button>
+   </div>
+  </div>
+  <div class="labBody">
+   <div class="labBoard">
+    <div class="labTitle"></div>
+    <div class="labControls"></div>
+    <div class="labPlot"></div>
+    <div class="readout" aria-live="polite"></div>
+   </div>
+   <div class="labText"></div>
+  </div>
+ </div>
+</section>
+<script src="engineering/samples.js"></script>
+<script src="engineering/lab.js"></script>
+<dialog id="case" aria-labelledby="caseTitle">
+ <div class="casePhoto"><img alt=""><h2 id="caseTitle"></h2><button id="dismiss" aria-label="关闭技术详情">×</button></div>
+ <div class="caseBody">
+  <div class="caseMeta"></div>
+  <h3 id="question"></h3><p id="logic"></p>
+  <h3>实现细节</h3><p id="edge"></p>
+  <div class="caseFoot"><span></span><button>立即试玩</button></div>
+ </div>
+</dialog>
 <aside style="width:min(1240px,92%);margin:32px auto 60px">
-  <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266),url('covers/hd1280.png') center 40%/cover">
+  <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266),url('previews/hd1280.webp') center 40%/cover">
     <span><span style="color:#bcd9ff;font:bold 12px Arial;letter-spacing:2px">PLAYABLE ARCHIVE</span>
     <span style="display:block;font-size:clamp(21px,3vw,30px);font-weight:bold;margin:8px 0">历年试玩作品展</span>
     <span style="font-size:14px;color:#deebff">按年份和系列浏览更多游戏</span></span>
@@ -49,7 +165,7 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 <script>
 const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';
-for(const [s,k] of Object.entries({label:'search','#fav':'heart','#go':'play','#prev':'prev','#next':'next','#close':'close','#reload':'reload','#full':'full',a:'open'}))$(s).insertAdjacentHTML('afterbegin',icon(k));
+for(const [s,k] of Object.entries({label:'search','#fav':'heart','#go':'play','#prev':'prev','#next':'next','#close':'close','#reload':'reload','#full':'full','#player a':'open'}))$(s).insertAdjacentHTML('afterbegin',icon(k));
 const games=[
  {"project":"GOF","id":1404,"file":"games/GOF/GOFPL1404_BJ垂钓危鱼.html","title":"垂钓危鱼","group":"休闲模拟","focus":50,"desc":"冰湖垂钓，挑战水下潜伏的大鱼。"},
  {"project":"GOF","id":1357,"file":"games/GOF/GOFPL1357_BJ箭塔圈地-模拟前置版-首屏优化版.html","title":"箭塔圈地","group":"建造扩张","focus":55,"desc":"在雪林中建起箭塔，守住营地，拓展领地。"},
@@ -110,13 +226,69 @@ for(const code of ['',...codes]){
 }
 let slide=0,category='全部',only=false,saved=new Set(),active;
 try{saved=new Set(JSON.parse(localStorage.gofplCollection||'[]'))}catch{}
+const cases={
+ TSPL050:['2.3.4','双轨传送带','两条传送带怎样同时开始运转？','关卡先生成零件和移动路径。第一次点击时，同时启动左右两组零件，收起操作提示。后面的点击只处理零件选择。','根据被点击零件所属的轨道和类型判断选择结果。路径生成单独计算贝塞尔曲线长度，零件组件负责前进、停止和回退。','观察第一次点击前后两侧零件的变化。'],
+ BAPL122:['2.4.10','棋盘连线判定','怎样判断一次点选是否完成宾果？','当前叫号和棋盘数字分开维护。玩家点中正确数字后，将对应格子的值标记为零，保留棋盘的行列位置。','分别检查横排、竖列和对角线，把连线结果交给表现层播放宾果动画。叫号和道具演出期间单独控制能否点击。','跟随叫号点亮格子，留意成线时的反馈。'],
+ FATPL030:['2.3.4','拖拽与合成','怎样避免拖放失败后棋子错位？','按下时记录选中的棋子，拖动时让它跟随手指。松手后检查目标是否能合成，条件不满足就让棋子回到原位。','合成时先移除当前节点的触摸监听，再处理旧棋子的销毁、新棋子的生成和周边障碍的变化。','先拖到不同棋子上，再尝试合并相同棋子。'],
+ FCTPL124:['2.3.4','碰撞与升级','碰到岩石时，怎样让收割机停下来？','将收割机移动、刀盘表现和碰撞检测分开处理。撞到岩石后暂停收割，切换受阻表现并显示升级提示。','升级时按等级更新车身和齿轮动画。岩石破碎后恢复前进，卡车单独处理木材装载和进出场。','对比碰撞、升级和继续伐木三个阶段。'],
+ FFAPL139:['2.3.4','农场生产与扩建','收割、交付和新地块如何衔接？','角色进入不同交互区时，分别处理作物收割、饲料拾取和牛奶收取。交付完成后更新背包里的物品和数量显示。','支付时根据持有金额判断是否解锁地块。资金不足会给出提示，完成支付才显示新的可经营区域。','收集并交付作物，再到扩建位置试试。'],
+ 1404:['3.8.6','钓鱼状态切换','鱼上钩后，什么时候算入库？','把抛竿、等待、咬钩和收竿分开处理。鱼在空中时持续跟随钓竿，等释放动作触发后，再交给鱼群控制器计算落点。','多个钓位共用容量限制。储量到上限时，自动钓鱼的工人会暂停，避免继续产出。','留意鱼离开水面到落地的过程。'],
+ 1357:['3.8.6','建造与战斗联动','箭塔建了一半就能攻击吗？','箭塔预览根据交付进度更新外观。显示节点之前先关闭弩箭逻辑，避免预览状态提前锁定目标或发射。','建造完成后再启用攻击。各座塔分别维护解锁状态，控制器统一调整攻击范围。','向建造点交付，观察箭塔何时开始攻击。'],
+ 1302:['3.8.6','首领索敌与转向','多名角色进入攻击范围时，巨熊该打谁？','触发器记录进出范围的角色，攻击前检查目标是否仍然有效。目标离开或失效后，重新选择可攻击的角色。','根据目标方向计算转角，先把巨熊转向目标，再衔接攻击动画。追击过程中单独处理近身距离。','绕到巨熊侧面，观察它的转向和追击。'],
+ 1411:['3.8.3','加工与顾客交易','怎样把狩猎、加工和售卖串起来？','生肉入炉时分配位置，加工完成后再将烤肉转入成品堆。两种物料各自管理，烟雾表现跟随加工过程。','顾客到位后开始检查库存。取货时计算商品飞行终点，按购买进度更新头顶的需求气泡。','带猎物回营地，观察顾客取货和订单进度。'],
+ 'GOFPLxxx':['3.8.6','路径采样与拖拽','角色转弯时，怎样让获救者沿河道跟上？','记录玩家移动轨迹，按照拖拽顺序从历史路径取点。落水者沿走过的路线移动，转弯时也能保持前后间距。','接近岸边后，从水面跟随切换到攀爬，再把角色交给岸上的后续行为。','拖着幸存者转弯，观察绳索和上岸动作。'],
+ 1104:['3.8.3','物料交付时序','飞到一半的玉米能被再次取走吗？','桌面上的玉米用参考节点确定朝向、起点和缩放，再按位置间隔与容量分配落点。','交付开始时标记为移动中，飞行动画结束后才解除标记。后续工序取料时跳过在途物品。','跟着一批玉米看收割和交付的衔接。'],
+ 1258:['3.8.3','角色与载具切换','上下车时怎样交接控制权？','登车时记录角色状态并切换到火炉车控制。离车时计算落点，用贝塞尔曲线衔接跳下车辆的动作。','下车动画结束后恢复角色控制并清理载具引用。停车区和车辆损坏分别处理停放与重置。','试着上下火炉车，观察移动控制的变化。'],
+ 1280:['3.8.3','磁吸队列与容量','材料同时飞来时，怎样避免背包超收？','容量计算同时纳入已堆放、飞行中、排队等待的材料。物品进入队列时就占用名额，无需等它落到背包上。','磁铁记录范围内的候选物，分批处理吸附。释放材料后，重新检查仍在范围内的物品。','让磁铁靠近密集的材料堆，观察吸附顺序。']
+};
+function showCase(g){
+ const [version,topic,question,first,second,hint]=cases[g.id],sheet=$('#case');
+ $('#caseTitle').textContent=g.title;
+ $('#case img').src='covers/'+g.id+'.jpg';
+ $('#case img').style.objectPosition='50% '+g.focus+'%';
+ $('.caseMeta').replaceChildren(...['Cocos Creator '+version,'TypeScript',topic].map(t=>{
+   const s=document.createElement('span');s.textContent=t;return s;
+ }));
+ $('#question').textContent=question;
+ $('#logic').textContent=first;
+ $('#edge').textContent=second;
+ $('.caseFoot span').textContent=hint;
+ $('.caseFoot button').onclick=()=>{sheet.close();play(g)};
+ sheet.showModal();sheet.scrollTop=0;
+}
+$('#dismiss').onclick=()=>$('#case').close();
+let preview,timer;
+function stopPreview(){
+ clearTimeout(timer);
+ if(preview){preview.pause();preview.removeAttribute('src');preview.load();preview.remove();preview=null}
+}
+function bindPreview(el,g){
+ const media=el.querySelector('.media');
+ el.onpointerenter=e=>{
+  if(e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches||navigator.connection?.saveData)return;
+  stopPreview();
+  timer=setTimeout(()=>{
+   if(!el.isConnected||!el.matches(':hover')||$('dialog[open]'))return;
+   const video=document.createElement('video');
+   preview=video;video.muted=true;video.playsInline=true;video.loop=true;
+   video.setAttribute('aria-hidden','true');
+   video.style.objectPosition='50% '+g.focus+'%';
+   video.onplaying=()=>video.classList.add('ready');
+   video.src='previews/'+g.id+'.webm';
+   media.append(video);video.play().catch(()=>video.remove());
+  },320);
+ };
+ el.onpointerleave=stopPreview;
+}
+document.addEventListener('visibilitychange',stopPreview);
+
 function feature(i){
 slide=(i+features.length)%features.length;
 const g=features[slide],{id,desc}=g;
 if(g.project==='GOF'){
  $('#banner').style.setProperty('--left',(({1357:11,1104:13,1258:14,1280:14,GOFPLxxx:10})[id]??22)+'%');
  $('#banner').style.setProperty('--focus',({1404:41,1357:95,1302:69,1411:48,1104:58,1258:18,1280:56,GOFPLxxx:82})[id]+'%');
- $('#banner').style.setProperty('--pic','url("covers/hd'+id+'.png")');
+ $('#banner').style.setProperty('--pic','url("previews/hd'+id+'.webp")');
 }
 $('#banner').classList.toggle('other',g.project!=='GOF');
 if(g.project!=='GOF'){
@@ -127,11 +299,13 @@ $('.arrows').style.display=features.length===1?'none':'';
 $('#dots').style.visibility=features.length===1?'hidden':'visible';
 $('#tag').innerHTML=icon('star')+' 精选作品　/　'+(project?g.group:projects[g.project]);
 $('h1').textContent=g.title;$('#desc').textContent=desc;$('#go').onclick=()=>play(g);
+$('#details').hidden=!cases[id];$('#details').onclick=()=>showCase(g);
 $('#dots').innerHTML=features.map((a,j)=>'<button aria-label="精选 '+(j+1)+'" class="'+(slide===j?'on':'')+'"></button>').join('');
 $('#dots').childNodes.forEach((b,j)=>b.onclick=()=>feature(j))
 }
 $('#prev').onclick=()=>feature(slide-1);$('#next').onclick=()=>feature(slide+1);
 function render(){
+stopPreview();
 let term=$('#q').value.trim().toLowerCase(),sort=$('select').selectedIndex;
 let list=games.filter(g=>(!project||g.project===project)&&(!only||saved.has(g.id))&&(category==='全部'||g.group===category)&&([g.id,g.file,g.group,g.title,g.project,projects[g.project]].join(' ')).toLowerCase().includes(term));
 list.sort((a,b)=>sort===1?numberOf(b)-numberOf(a):sort===2?numberOf(a)-numberOf(b):order.indexOf(a.id)-order.indexOf(b.id));
@@ -155,24 +329,31 @@ for(const code of codes){
  const cards=document.createElement('div');cards.className='cards';cards.style.setProperty('--columns',items.length===3?3:4);$('#grid').append(cards);
  for(const g of items){
 let el=document.createElement('article'),liked=saved.has(g.id);
-el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><img loading="${project && list.length>12 ? 'lazy' : 'eager'}" alt="" style="object-position:50% ${g.focus}%" src="covers/${g.id}.jpg"><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
-el.firstChild.onclick=()=>play(g);el.lastChild.onclick=()=>{liked?saved.delete(g.id):saved.add(g.id);try{localStorage.gofplCollection=JSON.stringify([...saved])}catch{}render()};cards.append(el)
+el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><span class="media"><img loading="${list.indexOf(g)<4?'eager':'lazy'}" alt="" style="object-position:50% ${g.focus}%" src="covers/${g.id}.jpg"></span><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
+el.firstChild.onclick=()=>play(g);el.lastChild.onclick=()=>{liked?saved.delete(g.id):saved.add(g.id);try{localStorage.gofplCollection=JSON.stringify([...saved])}catch{}render()};
+bindPreview(el,g);
+if(cases[g.id]){
+ const button=document.createElement('button');button.className='tech';
+ button.innerHTML=cases[g.id][1]+icon('next');
+ button.title=g.title+' · 技术详情';
+ button.onclick=()=>{stopPreview();showCase(g)};
+ el.append(button)
+}
+cards.append(el)
 }
 }}
 $('#q').oninput=$('select').onchange=render;$('#fav').onclick=()=>{const next=!only;choose('');only=next;category='全部';$('#q').value='';render()};
-const modal=$('dialog');
+const modal=$('#player');
 function play(g){
-active=g;$('.tools b').textContent=g.id+' · '+g.title+(g.version?' · '+g.version:'');$('a').href=g.file;
+stopPreview();
+active=g;$('.tools b').textContent=g.id+' · '+g.title+(g.version?' · '+g.version:'');$('#player a').href=g.file;
 $('iframe')?.remove();let frame=document.createElement('iframe');frame.title=g.title;frame.allow='autoplay; fullscreen';frame.src=g.file;
 if(!modal.open)modal.showModal();modal.append(frame);frame.focus()
 }
 $('#close').onclick=()=>modal.close();modal.onclose=()=>{$('iframe')?.remove();if(document.fullscreenElement===document.documentElement)document.exitFullscreen()};
 $('#reload').onclick=()=>play(active);$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(!document.fullscreenEnabled)$('#full').hidden=true;
-choose('')
+$('#dismiss').innerHTML=icon('close');
+$('.caseFoot button').insertAdjacentHTML('afterbegin',icon('play'));
+choose('');
+if(['#workshop','#studio'].includes(location.hash))$(location.hash).scrollIntoView();
 </script></html>
-
-
-
-
-
-

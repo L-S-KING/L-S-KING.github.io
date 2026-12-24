@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src blob:; frame-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方块工坊 · 在线体验</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="shell.css">
+</head><body class="hub home-mode"><header class="hub-header"><a href="#home" class="hub-logo" aria-label="方块工坊首页"><svg viewBox="0 0 32 32"><path d="M16 1 30 9 16 17 2 9Z"/><path opacity=".7" d="M2 11 15 18.5V31L2 23.5Z"/><path opacity=".42" d="M30 11 17 18.5V31L30 23.5Z"/></svg><b>方块工坊</b></a><div class="hub-tabs" role="navigation" aria-label="切换内容库">
+  <button data-library="home">首页</button>
+  <button data-library="modules"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>模块库<small>6</small></button>
+  <button data-library="assets"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-5 4 4"/></svg>资源库<small id="total">6</small></button>
+  <button data-library="tools"><svg viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 18h10m4 0h2M4 12h12m4 0h1"/><circle cx="10" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>工具库</button></div><button class="square hub-menu" aria-label="模块分类"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><label class="search module-search"><span data-glyph="search"></span><input type="search" id="module-search" placeholder="搜索模块、分类或功能" aria-label="搜索模块"><kbd>/</kbd></label><label class="search"><span data-glyph="search"></span><input type="search" id="q" placeholder="搜索资源名称或分类" aria-label="搜索"><kbd>/</kbd></label><button id="theme" class="square" aria-label="切换主题" title="切换主题"></button><button class="admin-btn module-action accent" data-guide="import">＋ 导入模块</button>
+<button class="admin-btn module-action" data-guide="export">导出模块</button>
+<button class="admin-btn hub-help" data-guide="modules"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>使用指南</button>
+<button class="admin-btn primary" data-guide="import">＋ 导入资源</button>
+<button class="admin-btn" id="exportAssets">导出示例清单</button>
+</header><aside>
+ <div class="brand"><svg viewBox="0 0 32 32"><path d="M16 1 30 9 16 17 2 9Z"/><path opacity=".7" d="M2 11 15 18.5V31L2 23.5Z"/><path opacity=".42" d="M30 11 17 18.5V31L30 23.5Z"/></svg>方块工坊</div>
+ <div id="all"></div><div class="side-title">资源目录</div><div id="folders"></div>
+ <footer><a id="manifest" href="#" download="资源示例.json"><span data-glyph="file"></span>资源清单<span data-glyph="out"></span></a></footer>
+</aside>
+<main>
+
+<div class="title"><h1 id="heading">资源示例</h1><span id="count" aria-live="polite"></span>
+<div class="switch"><button id="roomy" title="大卡片" aria-label="大卡片" aria-pressed="true" data-glyph="grid"></button><button id="dense" title="小卡片" aria-label="小卡片" aria-pressed="false" data-glyph="dense"></button></div></div>
+<nav><select id="group" aria-label="主分类"><option value="">全部目录</option></select><select hidden id="section" aria-label="子分类"><option value="">全部子类</option></select><div id="tabs" role="group" aria-label="子分类"></div>
+<details id="advanced"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>筛选</summary>
+<div class="options"><select id="family" aria-label="细分" hidden><option value="">全部细分</option></select><select id="kind" aria-label="资源类型"><option value="">文件类型</option></select></div></details><button id="reset" hidden><span data-glyph="reset"></span>清除</button></nav>
+<div id="list"></div></main>
+<dialog id="drawer" aria-label="资源详情"><div class="bar"><div><strong id="name"></strong><small id="category"></small></div><button id="close" class="square" aria-label="关闭" data-glyph="close"></button></div><section id="detail"></section></dialog>
+
+
+<div id="module-library" hidden></div><div id="tools-library" hidden></div>
+<template id="module-template">
+<header>
+<button id="menu" class="square mobile" aria-label="切换分类菜单" data-icon="menu"></button>
+<a class="brand" href="./index.html"><svg width="30" height="30" viewBox="0 0 30 30" fill="#95efd1"><path d="M1 9 15 2 29 9 15 16Z"/><path opacity=".7" d="M1 14 4 12.5 15 18 26 12.5 29 14 15 21Z"/><path opacity=".4" d="M1 19 4 17.5 15 23 26 17.5 29 19 15 26Z"/></svg><span>模块资源库</span></a>
+<label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索模块、分类或功能" aria-label="搜索模块"><kbd>Ctrl K</kbd></label>
+<button id="help" class="plain"><span data-icon="book"></span>使用指南</button>
+<div class="engine"><i></i><span id="engine"></span></div>
+</header>
+<div id="shade"></div>
+<aside>
+<nav id="nav" aria-label="模块分类"></nav>
+<a class="footer" href="../index.html"><span data-icon="layers"></span>返回作品集<span id="version"></span><span data-icon="right"></span></a>
+</aside>
+<main>
+<div class="bar"><h1 id="heading">全部模块</h1><span id="count" aria-live="polite"></span>
+<div class="actions"><label class="sort"><span data-icon="sort"></span><select id="order" aria-label="排序"><option value="popular">推荐排序</option><option value="name">名称排序</option></select><span data-icon="down"></span></label>
+<div class="switch"><button id="grid" aria-label="卡片视图" title="卡片视图" data-icon="grid"></button><button id="list" aria-label="列表视图" title="列表视图" data-icon="list"></button></div></div>
+</div>
+<div id="directInfo" hidden><span>以下为预制体示例，仅展示分类与功能示意。</span></div>
+<div id="filters" aria-label="复用类型"></div>
+<div id="cards"></div>
+</main>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="toast"></div>
+</template>
+<dialog id="guide"><div class="bar"><strong>方块工坊 · 在线体验</strong><button class="square" aria-label="关闭说明" data-glyph="close"></button></div><div id="instructions"></div></dialog>
+<script src="model.bundle.js"></script><script src="studio-demo.js"></script></body></html>

@@ -1,0 +1,26 @@
+body.hub.home-mode .hub-logo{margin-right:auto}
+.work-hero h1{margin-bottom:6px}
+.work-hero p{margin:0 0 25px;color:#b9cbd6}
+.work-hero{padding:clamp(30px,7vh,75px) 0 38px}
+.browse-bar,.model-options,.weight{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#view select,.model-options button{border:1px solid var(--edge);color:var(--ink);background:#152129;border-radius:9px;padding:10px;font:inherit;max-width:100%}
+.model-options button:hover,.model-options .primary{color:var(--mint);border-color:var(--mint)}
+#view .more{margin:18px auto}
+#view .more:not([hidden]){display:flex}
+#view .live{color:var(--mint)}
+.model-options{margin-block:14px}
+.model-options label{display:grid;gap:4px;max-width:100%}
+.display canvas{display:block}
+#view .field input[type=checkbox]{justify-self:start;width:20px;height:20px;accent-color:var(--mint)}
+#view .weight{margin:8px 0;display:grid;grid-template-columns:1fr 2fr 84px}
+.weight meter{width:100%;height:14px;accent-color:var(--mint)}
+#view hr{border:0;border-top:1px solid var(--edge);margin:22px 0}
+#view .filters{gap:6px}
+#view .filters button{font-size:14px}
+#view .model-stage canvas{touch-action:none}
+#view .box h2{font-size:20px}
+#view .tile div{overflow-wrap:anywhere}
+#view .grid{align-items:stretch}
+#view .grid .tile img{height:auto;aspect-ratio:3/2}
+@media(max-width:700px){.work-hero p{font-size:13px}.work-hero{padding:24px 0}.browse-bar select{flex:1;min-width:0}#view .filters{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:6px}#view .filters button{flex:none}#view input[type=search]{width:100%}.work-home .work-libraries span{max-width:70%}#view .model-stage{height:300px}#view .weight{grid-template-columns:1fr 1fr 74px}}
+
