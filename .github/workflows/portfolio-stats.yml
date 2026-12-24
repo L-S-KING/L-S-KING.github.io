@@ -1,0 +1,25 @@
+name: Portfolio visits
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+concurrency: portfolio-daily-stats
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Update daily aggregate counts
+        env:
+          CF_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT: ${{ vars.PORTFOLIO_CF_ACCOUNT }}
+          CF_SITE: ${{ vars.PORTFOLIO_CF_SITE }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/sync_stats.py
