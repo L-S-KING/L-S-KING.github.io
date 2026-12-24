@@ -6,9 +6,38 @@ const date = offset => new Date(Date.now()+28800000-offset*86400000).toISOString
 const reject = status => new Response(null,{status});
 
 export default {
-  async fetch(request, {DB}) {
+  async scheduled(controller,{DB}){
+    await DB.prepare('DELETE FROM daily WHERE day<?').bind(date(29)).run();
+    await DB.prepare("DELETE FROM reports WHERE json_extract(payload,'$.days[#-1].date')<?").bind(date(29)).run();
+  },
+  async fetch(request, {DB,READER,SYNC}) {
     const path = new URL(request.url).pathname;
-    if (request.method==='GET' && path==='/summary') {
+    if (path==='/report' || path==='/summary') {
+      const headers={'Cache-Control':'private, no-store','Access-Control-Allow-Origin':origin,
+        'Access-Control-Allow-Methods':'GET','Access-Control-Allow-Headers':'Authorization'};
+      if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
+      const auth=request.headers.get('Authorization');
+      const sync=SYNC && auth==='Bearer '+SYNC;
+      const read=READER && auth==='Bearer '+READER;
+      if(!sync && !(read && path==='/report' && request.method==='GET'))
+        return new Response(null,{status:401,headers});
+      if(path==='/report'){
+        if(request.method==='GET'){
+          const data=await DB.prepare('SELECT payload FROM reports WHERE id=1').first('payload');
+          const doc=data?JSON.parse(data):{days:[]};
+          if(!sync){
+            doc.days=doc.days.filter(d=>d.date>=date(29));
+            for(const day in doc.play)if(day<date(29))delete doc.play[day];
+          }
+          return Response.json(doc,{headers});
+        }
+        if(request.method!=='PUT' || !sync)return reject(405);
+        const doc=await request.json();
+        if(!Array.isArray(doc.days)||!doc.days.length||doc.days.length>30||doc.days.some(d=>d.date<date(29)))return reject(400);
+        await DB.prepare('INSERT OR REPLACE INTO reports(id,payload) VALUES(1,?)').bind(JSON.stringify(doc)).run();
+        return new Response(null,{status:204,headers});
+      }
+      if(request.method!=='GET')return reject(405);
       const {results} = await DB.prepare('SELECT * FROM daily WHERE day>=? ORDER BY day,item').bind(date(29)).all();
       const days = {};
       for (const {day,item,loads,plays,seconds} of results) {
@@ -16,7 +45,7 @@ export default {
         if (Object.hasOwn(catalog,item)) row.games.push([catalog[item],plays,seconds]);
         else if (['home','archive','studio'].includes(item)) row[item]=[loads,plays];
       }
-      return Response.json(days,{headers:{'Cache-Control':'public,max-age=60'}});
+      return Response.json(days,{headers});
     }
     if (request.method!=='POST' || path!=='/measure') return reject(404);
     if (request.headers.get('Origin')!==origin || !request.headers.get('Content-Type')?.startsWith('text/plain')) return reject(403);
