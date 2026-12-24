@@ -101,6 +101,8 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 <link rel="stylesheet" href="blockworks/entry.css">
 <link rel="stylesheet" href="engineering/spotlight.css?v=2">
 <script src="engineering/spotlight.js?v=2"></script>
+<link rel="stylesheet" href="viewer.css">
+<script src="viewer.js"></script>
 <header><nav><strong><svg viewBox="0 0 40 40" stroke="none" style="stroke:none"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 11h6l-4 18H7z" fill="#92cfff"/><path d="M21 9 35 20 16 31z" fill="white"/></svg>Playable Portfolio</strong><b>游戏作品集</b><label><input id="q" type="search" placeholder="搜索玩法、技术或编号" aria-label="搜索玩法、技术或编号"></label><button id="fav"><span>我的收藏</span></button></nav><div id="projects" aria-label="项目筛选"></div></header>
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><div class="actions"><button id="go">立即试玩</button><button id="details">技术详情</button></div><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
 <div id="spotlight" role="group" aria-label="切换技术代表作"></div>
@@ -111,7 +113,9 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
  <a class="jump" href="#studio">方块工坊 · 开发工具</a>
  <a href="archive/index.html">历年作品展 ›</a>
 </div>
-<div class="row"><h2><span id="heading">全部项目</span> <small></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div><div id="grid"></div></main>
+<div class="row"><h2><span id="heading">全部项目</span> <small aria-live="polite"></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div>
+<div class="resetList" hidden><span></span><button id="clearResults">清除筛选 ×</button></div>
+<div id="grid"></div></main>
 <dialog id="player" aria-label="作品试玩"><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
 <section id="studio" aria-labelledby="studio-title">
  <div><div class="kicker">BLOCKWORKS　/　COCOS CREATOR</div>
@@ -234,7 +238,7 @@ for(const code of ['',...codes]){
  const b=document.createElement('button');b.dataset.code=code;b.title=projects[code]||'全部项目';b.textContent=code==='GOF'?'无尽冬日':b.title;
  b.setAttribute('aria-label',b.title);b.onclick=()=>choose(code);$('#projects').append(b)
 }
-let slide=0,category='全部',only=false,saved=new Set(),active;
+let slide=0,category='全部',only=false,saved=new Set(),playQueue=[],beforeFavorites;
 try{saved=new Set(JSON.parse(localStorage.gofplCollection||'[]'))}catch{}
 const cases={
  TSPL050:['2.3.4','双轨传送带','两条传送带怎样同时开始运转？','关卡先生成零件和移动路径。第一次点击时，同时启动左右两组零件，收起操作提示。后面的点击只处理零件选择。','根据被点击零件所属的轨道和类型判断选择结果。路径生成单独计算贝塞尔曲线长度，零件组件负责前进、停止和回退。','观察第一次点击前后两侧零件的变化。'],
@@ -349,14 +353,20 @@ stopPreview();
 let term=$('#q').value.trim().toLowerCase(),sort=$('select').selectedIndex;
 let list=games.filter(g=>(!project||g.project===project)&&(!only||saved.has(g.id))&&(category==='全部'||g.group===category)&&([g.id,g.file,g.group,g.title,g.project,projects[g.project],cases[g.id]?.[1],spotlight.find(x=>x.id===g.id)?.role,spotlight.find(x=>x.id===g.id)?.area].join(' ')).toLowerCase().includes(term));
 list.sort((a,b)=>sort===1?numberOf(b)-numberOf(a):sort===2?numberOf(a)-numberOf(b):order.indexOf(a.id)-order.indexOf(b.id));
+playQueue=[];
+const terms=[term&&'搜索“'+$('#q').value.trim()+'”',category!=='全部'&&category,sort&&$('select').selectedOptions[0].text].filter(Boolean);
+$('.resetList').hidden=!terms.length&&!project&&!only;
+$('.resetList span').textContent=terms.join(' · ');
+$('#clearResults').textContent=only?'返回作品列表':'清除筛选 ×';
 $('#heading').textContent=only?'我的收藏':projects[project]||'全部项目';
-$('small').textContent=list.length;$('#fav').classList.toggle('saved',only);$('#fav').setAttribute('aria-pressed',only);$('#fav').title=only?'显示全部游戏':'我的收藏';
+$('small').textContent=list.length;$('#fav').classList.toggle('saved',only);$('#fav').setAttribute('aria-pressed',only);$('#fav').title=only?'返回作品列表':'我的收藏';$('#fav span').textContent=only?'返回列表':'我的收藏';$('#fav').setAttribute('aria-label',$('#fav').title);
 $('#banner').style.display=term||only||category!=='全部'?'none':'';$('#spotlight').hidden=!!project||!!$('#banner').style.display;$('.row').style.marginTop=$('#banner').style.display?'30px':'';
-$('#filters').childNodes.forEach(b=>b.classList.toggle('on',category===b.textContent));
+$('#filters').childNodes.forEach(b=>{b.classList.toggle('on',category===b.textContent);b.setAttribute('aria-pressed',String(category===b.textContent))});
 $('#grid').innerHTML=list.length?'':'<p class="empty">'+(only&&!term&&!list.length?'点击封面上的爱心收藏游戏':'没有符合条件的游戏')+'</p>';
 for(const code of codes){
  let items=list.filter(g=>g.project===code);
  if(!items.length)continue;
+ playQueue.push(...items);
  if(!project){
   const h=document.createElement('h3');h.className='projectTitle';
   h.innerHTML='<span>'+code+'</span>'+projects[code]+'<i>'+(code==='GOF'?'主项目 · ':'')+items.length+' 款</i>';
@@ -370,7 +380,21 @@ for(const code of codes){
  for(const g of items){
 let el=document.createElement('article'),liked=saved.has(g.id);
 el.innerHTML=`<button class="game" title="${g.file.split('/').pop().slice(0,-5)}"><span class="media"><img loading="${list.indexOf(g)<4?'eager':'lazy'}" alt="" style="object-position:50% ${g.focus}%" src="covers/${g.id}.jpg"></span><span class="info"><span><b>${g.title}</b><em>${g.id} · ${g.version||g.group}</em></span><i>${icon('play')}</i></span></button><button class="heart ${liked?'saved':''}" title="${liked?'取消收藏':'收藏'}${g.title}" aria-pressed="${liked}">${icon('heart')}</button>`;
-el.firstChild.onclick=()=>play(g);el.lastChild.onclick=()=>{liked?saved.delete(g.id):saved.add(g.id);try{localStorage.gofplCollection=JSON.stringify([...saved])}catch{}render()};
+el.firstChild.onclick=()=>play(g);
+const heart=el.lastChild;
+function mark(){
+ const on=saved.has(g.id);
+ heart.classList.toggle('saved',on);
+ heart.setAttribute('aria-pressed',String(on));
+ heart.title=(on?'取消收藏':'收藏')+g.title;
+ heart.setAttribute('aria-label',heart.title);
+}
+mark();
+heart.onclick=()=>{
+ if(saved.has(g.id))saved.delete(g.id);else saved.add(g.id);
+ try{localStorage.gofplCollection=JSON.stringify([...saved])}catch{}
+ if(only)render();else mark();
+};
 bindPreview(el,g);
 if(cases[g.id]){
  const button=document.createElement('button');button.className='tech';
@@ -382,16 +406,28 @@ if(cases[g.id]){
 cards.append(el)
 }
 }}
-$('#q').oninput=$('select').onchange=render;$('#fav').onclick=()=>{const next=!only;choose('');only=next;category='全部';$('#q').value='';render()};
-const modal=$('#player');
+$('#q').oninput=$('select').onchange=render;
+$('#fav').onclick=()=>{
+ if(!only){
+  beforeFavorites={project,category,slide,term:$('#q').value,sort:$('select').selectedIndex,y:window.scrollY};
+  $('select').selectedIndex=0;choose('');only=true;render();
+ }else{
+  const state=beforeFavorites;
+  choose(state.project);category=state.category;$('#q').value=state.term;
+  $('select').selectedIndex=state.sort;feature(state.slide);render();window.scrollTo(0,state.y);
+ }
+};
+$('#clearResults').onclick=()=>{
+ if(only){$('#fav').click();return}
+ $('select').selectedIndex=0;choose('');
+};
+const openPlayer=createViewer($('#player'),g=>({
+ title:g.id+' · '+g.title+(g.version?' · '+g.version:''),
+ url:g.file,image:'covers/'+g.id+'.jpg',allow:'autoplay; fullscreen'
+}),icon);
 function play(g){
-stopPreview();
-active=g;$('.tools b').textContent=g.id+' · '+g.title+(g.version?' · '+g.version:'');$('#player a').href=g.file;
-$('iframe')?.remove();let frame=document.createElement('iframe');frame.title=g.title;frame.allow='autoplay; fullscreen';frame.src=g.file;
-if(!modal.open)modal.showModal();modal.append(frame);frame.focus()
+ stopPreview();openPlayer(g,playQueue);
 }
-$('#close').onclick=()=>modal.close();modal.onclose=()=>{$('iframe')?.remove();if(document.fullscreenElement===document.documentElement)document.exitFullscreen()};
-$('#reload').onclick=()=>play(active);$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#dismiss').innerHTML=icon('close');
 $('.caseFoot button').insertAdjacentHTML('afterbegin',icon('play'));
 setupSpotlight(games,feature);
