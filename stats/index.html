@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>访问统计 · 游戏作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#132442;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #e2e9f4}nav,main{width:min(1080px,92%);margin:auto}
+nav,.row,.brand,.range,.legend,button{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between;flex-wrap:wrap}
+nav{height:68px}svg{width:18px;height:18px}.brand{font-size:18px;letter-spacing:-.5px;font-weight:750}.brand svg{width:32px;height:32px}
+button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #dce4f0;padding:8px 15px;border-radius:10px;font-size:14px}
+button:hover{color:#175bed;border-color:#99baff}button:disabled{opacity:.6;cursor:wait}
+main{padding:36px 0}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.8px}h2{font-size:19px}
+small,p,.legend,footer{color:#5a6c86;font-size:13px}.domain{font:13px system-ui;color:#64728c}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+article,section{background:white;border:1px solid #e0e7f2;border-radius:18px;box-shadow:0 4px 18px #13244204;padding:22px 26px}
+article{font-weight:600;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+article:first-child{color:white;border-color:transparent;background:radial-gradient(170px circle at 100% 0,#4d94ff,transparent),linear-gradient(125deg,#164fdf,#2169f7)}
+article:first-child small{color:#e8f1ff}article small{font-weight:400}
+strong{font-size:clamp(30px,4vw,44px);letter-spacing:-1px;line-height:1.25}
+section{margin-bottom:18px}.range{background:#edf2fa;border-radius:11px;padding:4px;gap:2px}.range button{padding:6px 14px;background:none;color:#556883;border:0;border-radius:8px}
+button[aria-pressed=true]{background:white;color:#1557de;font-weight:650;box-shadow:0 1px 4px #29487e20}
+.legend{margin:14px 0 22px;gap:18px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#2563eb}
+.legend span+span:before{background:#26b59d}
+#scroll{overflow-x:auto}.plot{height:202px;display:flex;position:relative;background:repeating-linear-gradient(to top,#e7edf5 0 1px,transparent 1px 25%);margin:8px 0 34px}
+.day{position:relative;flex:1;display:flex;align-items:end;justify-content:center;gap:3px}
+.day:hover,.day:focus{background:#edf4ff85;outline-offset:-2px}
+.day i{display:block;width:23%;max-width:34px;border-radius:5px 5px 0 0;background:#2563eb;position:relative}
+.day i+i{background:#26b59d}.day label{position:absolute;bottom:100%;width:100%;text-align:center;left:0;font:600 13px/22px system-ui;color:#243856}
+.day time{position:absolute;top:calc(100% + 6px);font-size:12px;color:#667792;white-space:nowrap}
+.day.blank:before{content:'—';color:#b3bed0;margin-bottom:3px}
+.month{min-width:830px}.month .day i{width:35%}.month label{display:none}.month time{font-size:11px}
+#note{margin-top:8px;min-height:22px}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:14px;font-size:14px}th,td{padding:12px;border-bottom:1px solid #e8edf5}
+th{color:#61728f;font-size:13px;background:#f6f8fc;font-weight:500}th:first-child,td:first-child{text-align:left}tbody tr:first-child{font-weight:650;color:#1854cf}tbody tr:last-child td{border:0}
+footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
+@media(max-width:830px){.cards{grid-template-columns:1fr 1fr;gap:10px}article,section{padding:16px}main{padding:22px 0}.domain{display:none}nav{height:58px}h1{font-size:24px}article{font-size:14px;gap:5px}article small{font-size:12px}.plot{height:160px}.range button{padding:5px 10px}.day i{width:30%}.day label{font-size:11px}.day time{font-size:11px}th,td{padding:10px 4px}.legend{margin-top:12px}#status{font-size:12px}}
+</style>
+<script src="stats.js" defer></script>
+</head>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 9 35 20 11 31Z" fill="white"/><path d="M11 9 16 9 11 31H6Z" fill="#90daff"/></svg>Playable Portfolio</div>
+<span class="domain">l-s-king.github.io / 游戏作品集</span></nav></header>
+<main>
+<div class="row"><div><h1>作品集首页访问统计</h1><p id="status" role="status">正在读取最新汇总…</p></div>
+<button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>刷新</button></div>
+<div class="cards">
+<article>今日访问次数<strong id="visits">—</strong><small>从站外或直接打开</small></article>
+<article>今日浏览量<strong id="views">—</strong><small>包含再次加载首页</small></article>
+<article><span id="visitLabel">近 7 天访问次数</span><strong id="totalVisits">—</strong><small id="coverage">按自然日汇总</small></article>
+<article><span id="viewLabel">近 7 天浏览量</span><strong id="totalViews">—</strong><small id="period">含今天</small></article>
+</div>
+<section>
+<div class="row"><h2>每日趋势</h2><div class="range" role="group" aria-label="统计范围"><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30" aria-pressed="false">近 30 天</button></div></div>
+<div class="legend"><span>访问次数</span><span>浏览量</span></div>
+<div id="scroll"><div id="chart" class="plot"></div></div>
+<p id="note" aria-live="polite">横线表示当天没有统计记录。</p>
+</section>
+<section><div class="row"><h2>每日明细</h2><button id="csv" disabled>导出 CSV ↓</button></div>
+<table><thead><tr><th>日期</th><th>访问次数</th><th>浏览量</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer>数据来自 Cloudflare Web Analytics，按北京时间每小时同步。仅统计作品集首页，已排除识别出的机器人。访问次数不能用来确定面试官人数，自己打开首页也可能计入。</footer>
+</main></body></html>
