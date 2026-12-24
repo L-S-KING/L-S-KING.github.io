@@ -38,6 +38,14 @@ dialog{border:none;color:white;background:#101a2b;padding:0;width:min(100%,650px
 <main><section id="banner"><img class="shot" alt=""><div id="tag"></div><h1></h1><p id="desc"></p><button id="go">立即试玩</button><div id="dots"></div><div class="arrows"><button id="prev" aria-label="上一款"></button><button id="next" aria-label="下一款"></button></div></section>
 <div class="row"><h2><span id="heading">全部项目</span> <small></small></h2><div id="filters"></div><select aria-label="排序"><option>推荐排序</option><option>编号从高到低</option><option>编号从低到高</option></select></div><div id="grid"></div></main>
 <dialog><div class="tools"><b></b><button id="reload" title="重新开始"></button><a target="_blank" rel="noopener" title="新窗口打开"></a><button id="full" title="切换全屏"></button><button id="close" title="关闭游戏"></button></div></dialog>
+<aside style="width:min(1240px,92%);margin:32px auto 60px">
+  <a href="archive/index.html" style="display:flex;justify-content:space-between;gap:20px;padding:32px 5%;border-radius:22px;color:white;background:linear-gradient(100deg,#0a203f 12%,#12366bee 53%,#10367266),url('covers/hd1280.png') center 40%/cover">
+    <span><span style="color:#bcd9ff;font:bold 12px Arial;letter-spacing:2px">PLAYABLE ARCHIVE</span>
+    <span style="display:block;font-size:clamp(21px,3vw,30px);font-weight:bold;margin:8px 0">历年试玩作品展</span>
+    <span style="font-size:14px;color:#deebff">按年份和系列浏览更多游戏</span></span>
+    <span style="border-radius:24px;background:white;color:#214fbf;font-weight:bold;padding:12px 18px;white-space:nowrap">进入展区 →</span>
+  </a>
+</aside>
 <script>
 const $=s=>document.querySelector(s),paths={heart:'M20.5 5.6a5.5 5.5 0 0 0-7.8 0L12 6.4l-.7-.8a5.5 5.5 0 0 0-7.8 7.8L12 21l8.5-7.6a5.5 5.5 0 0 0 0-7.8Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',play:'M6 4 20 12 6 20Z',prev:'M15 5 8 12l7 7',next:'M9 5l7 7-7 7',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',close:'M5 5l14 14M19 5 5 19',reload:'M4 11a8 8 0 1 1 2 7M4 4v7h7',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',open:'M14 3h7v7m0-7L10 14m0-10H4v16h16v-6'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>';

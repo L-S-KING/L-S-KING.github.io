@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历年试玩作品展 · 游戏作品集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#142441;font:15px "Microsoft YaHei",sans-serif}
+button,input,select,a{font:inherit;color:inherit}
+a,button,select{cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0}
+main{width:min(1160px,92%);margin:auto;padding:24px 0 60px}
+header,.filters,.bar,.tools,footer,nav{display:flex;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header a{font-weight:700;color:#234ca9}
+header b{font:italic 900 20px Arial}
+section{background:linear-gradient(100deg,#071b38 5%,#103566ea 48%,#12316b1a),url('../covers/hd1280.png') center 40%/cover;color:white;padding:40px 5%;margin:22px 0 26px;border-radius:22px}
+section b{font:700 12px Arial;color:#bddcff;letter-spacing:2px}
+h1{font-size:clamp(26px,4vw,42px);margin:10px 0}
+section p{color:#e1ecff;margin:0}
+nav{gap:6px;flex-wrap:wrap}
+nav button,footer button,#reset{border-radius:10px;padding:10px 16px;font-weight:600}
+nav button[aria-pressed=true],footer button{background:#225ee6;color:white}
+nav button[aria-pressed=false]:hover,#reset:hover{background:#dde8ff}
+.filters{margin:18px 0;flex-wrap:wrap}
+input,select{background:white;border:1px solid #dce4f3;border-radius:10px;padding:12px;min-width:0}
+input{flex:1}
+.bar{margin:22px 0 14px;color:#586884;font-size:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:13px}
+.card{min-width:0;display:flex;align-items:center;text-align:left;gap:14px;background:white;border:1px solid #e1e8f3;padding:16px;border-radius:15px;transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:#9cbcff;box-shadow:0 5px 14px #1c51a111}
+.badge{display:grid;place-content:center;width:60px;height:68px;border-radius:11px;flex:none;color:white;background:linear-gradient(140deg,hsl(var(--h) 72% 56%),hsl(calc(var(--h) + 25) 62% 35%));font:900 italic 16px Arial}
+.copy{min-width:0;flex:1}
+.copy>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.copy b{font-size:16px;margin:4px 0}
+small{color:#657492;font-size:12px}
+.play{background:#edf3ff;border-radius:50%;padding:10px 10px 10px 13px;color:#275fe5;font-size:12px}
+footer{margin-top:24px;justify-content:center}
+button:disabled{opacity:.4;cursor:default}
+dialog{padding:0;border:none;border-radius:16px;background:#101c32;color:white;width:min(640px,100%);height:95dvh;max-height:100dvh;max-width:100%}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#07142ad9}
+.tools{padding:16px;font-size:14px;white-space:nowrap}
+.tools b{overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+iframe{border:0;width:100%;min-height:0;flex:1;background:black}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:620px){
+ section{padding:26px 18px}header b{font-size:16px}nav{justify-content:space-between;gap:2px}
+ nav button{padding:9px 8px;font-size:14px}input{flex-basis:100%}select{flex:1}
+ dialog{height:100dvh;border-radius:0}.tools{gap:10px;padding:12px}
+}
+</style>
+<main>
+  <header><a href="../index.html">← 返回作品集</a><b>PLAYABLE</b></header>
+  <section><b>PLAYABLE ARCHIVE</b><h1>历年试玩作品展</h1><p id="summary"></p></section>
+  <nav aria-label="项目目录"></nav>
+  <div class="filters">
+    <input type="search" aria-label="搜索作品" placeholder="搜索玩法、作品名称或编号">
+    <select aria-label="系列"><option value="">全部系列</option></select>
+    <button id="reset">重置筛选</button>
+  </div>
+  <div class="bar"><span id="count" aria-live="polite"></span><button id="random">随机试玩 ↗</button></div>
+  <div id="list"></div>
+  <footer><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button></footer>
+</main>
+<dialog aria-label="作品试玩">
+  <div class="tools"><b></b><button id="reload">重玩</button><a target="_blank" rel="noopener">独立打开</a><button id="close">关闭 ×</button></div>
+</dialog>
+<script src="catalog.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const modal=$('dialog'), search=$('input'), series=$('select'), size=30;
+let year='', page=0, results=[];
+const groups=[...new Set(works.map(w=>w.group))].sort();
+$('#summary').textContent=works.length+' 款试玩 · '+groups.length+' 个系列';
+for(const group of groups) series.add(new Option(group,group));
+for(const key of ['','2026','2025','2024','早期']){
+  const btn=document.createElement('button');
+  btn.textContent=key||'全部';
+  btn.dataset.year=key;
+  btn.onclick=()=>{year=key;filter()};
+  $('nav').append(btn);
+}
+function filter(){
+  page=0;
+  for(const btn of $('nav').children) btn.setAttribute('aria-pressed',btn.dataset.year===year);
+  const q=search.value.trim().toLowerCase();
+  results=works.filter(w=>(!series.value||w.group===series.value)&&w.refs.some(([y,id])=>
+    (!year||y===year)&&(id+' '+w.title+' '+w.group).toLowerCase().includes(q)));
+  render();
+}
+function render(){
+  const total=Math.ceil(results.length/size);
+  $('#count').textContent=total?'找到 '+results.length+' 款作品':'没有匹配的作品，请换个关键词或重置筛选';
+  $('#random').disabled=!total;
+  $('#pages').textContent=total?(page+1)+' / '+total:'—';
+  $('#prev').disabled=!page;
+  $('#next').disabled=page+1>=total;
+  $('#list').replaceChildren();
+  for(const w of results.slice(page*size,(page+1)*size)){
+    const btn=document.createElement('button');
+    btn.className='card';
+    btn.innerHTML='<span class="badge"></span><span class="copy"><small></small><b></b><small></small></span><span class="play">▶</span>';
+    btn.style.setProperty('--h',(groups.indexOf(w.group)*137+215)%360);
+    btn.firstChild.textContent=w.group;
+    const refs=w.refs.filter(([y])=>!year||y===year);
+    const [y,id]=refs.find(([,id])=>id.toLowerCase().includes(search.value.trim().toLowerCase()))||refs[0];
+    const copy=btn.children[1];
+    copy.firstChild.textContent=y+'  /  '+id;
+    copy.children[1].textContent=w.title;
+    copy.lastChild.textContent=w.source+(w.refs.length>1?' · 同包合并':'');
+    btn.title=w.title+'\n'+w.refs.map(r=>r.join(' / ')).join('\n');
+    btn.onclick=()=>play(w,id);
+    $('#list').append(btn);
+  }
+}
+function previewUrl(w){
+  const path='games/'+w.key+'/index.html';
+  if(location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return path;
+  const archive=w.refs[0][0]==='早期'?'01':'02';
+  return 'https://l-s-king.github.io/playable-archive-'+archive+'/'+path;
+}
+function play(w,id=w.refs[0][1]){
+  modal.querySelector('iframe')?.remove();
+  const frame=document.createElement('iframe');
+  frame.title=$('.tools b').textContent=id+' · '+w.title;
+  frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');
+  frame.allow='fullscreen';
+  frame.src=$('.tools a').href=previewUrl(w);
+  modal.append(frame);
+  if(!modal.open) modal.showModal();
+  $('#reload').onclick=()=>play(w,id);
+}
+$('#random').onclick=()=>play(results[Math.floor(Math.random()*results.length)]);
+$('#close').onclick=()=>modal.close();
+modal.onclose=()=>modal.querySelector('iframe')?.remove();
+for(const [id,delta] of [['prev',-1],['next',1]]) $('#'+id).onclick=()=>{
+  page+=delta;render();$('nav').scrollIntoView();
+};
+search.oninput=series.onchange=filter;
+$('#reset').onclick=()=>{year=search.value=series.value='';filter()};
+filter();
+</script>
+</html>
