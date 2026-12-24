@@ -3,6 +3,7 @@ import base64
 import json
 import os
 import re
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from urllib.request import Request, urlopen
 
@@ -26,56 +27,110 @@ def utc(time):
     return time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def source(host):
+    host = (host or "").lower().strip(".")
+    if not host:
+        return "直接打开或来源未知"
+    if host == "l-s-king.github.io":
+        return "站内跳转"
+    for suffix, label in {"github.com":"GitHub", "baidu.com":"百度", "google.com":"Google",
+                          "bing.com":"Bing", "zhipin.com":"BOSS 直聘", "liepin.com":"猎聘",
+                          "linkedin.com":"LinkedIn", "weixin.qq.com":"微信"}.items():
+        if host == suffix or host.endswith("." + suffix):
+            return label
+    return "其他外部网站"
+
+
 def totals(day, now):
     account, site = os.environ["CF_ACCOUNT"], os.environ["CF_SITE"]
     if not all(re.fullmatch("[a-f0-9]{32}", value) for value in (account, site)):
         raise ValueError("Missing Cloudflare account or site")
     start = datetime.combine(day, datetime.min.time(), tzinfo=LOCAL)
     end = min(start + DAY, now)
-    query = f'''
-    query {{ viewer {{ accounts(filter: {{accountTag: "{account}"}}) {{
-      rumPageloadEventsAdaptiveGroups(limit: 1, filter: {{
+    where = f'''{{
         siteTag: "{site}", bot: 0, requestHost: "l-s-king.github.io",
         datetime_geq: "{utc(start)}", datetime_lt: "{utc(end)}"
-      }}) {{ count sum {{ visits }} }}
-    }} }} }}'''
-    result = api("https://api.cloudflare.com/client/v4/graphql", os.environ["CF_TOKEN"],
-                 {"query": query})
-    if result.get("errors"):
-        msg = result["errors"][0]["message"]
-        raise RuntimeError(re.sub(r"[0-9a-f]{32}", "[id]", msg)[:250])
-    rows = result["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
-    if rows == []:
-        return 0, 0
-    return rows[0]["sum"]["visits"], rows[0]["count"]
+      }}'''
+
+    def query(fields):
+        body = 'query {viewer {accounts(filter:{accountTag:"'+account+'"}) {'+fields+'}}}'
+        result = api("https://api.cloudflare.com/client/v4/graphql", os.environ["CF_TOKEN"],
+                     {"query": body})
+        if result.get("errors"):
+            msg = result["errors"][0]["message"]
+            raise RuntimeError(re.sub(r"[0-9a-f]{32}", "[id]", msg)[:250])
+        return result["data"]["viewer"]["accounts"][0]
+
+    page = "rumPageloadEventsAdaptiveGroups"
+    rows = query(f't:{page}(limit:1,filter:{where}){{count sum{{visits}}}}')["t"]
+    row = dict(date=day.isoformat(), visits=rows[0]["sum"]["visits"] if rows else 0,
+               views=rows[0]["count"] if rows else 0)
+    if not row["views"]:
+        return row
+    # Aggregate dimensions separately. Never publish combinations or raw referrers.
+    dims = ["datetimeHour","countryName","deviceType","userAgentBrowser","userAgentOs","refererHost"]
+    for fields in (dims[:3],dims[3:]):
+        result = query(" ".join(f'{key}:{page}(limit:500,filter:{where}){{count dimensions{{{key}}}}}'
+                                for key in fields))
+        for key in fields:
+            counts = Counter()
+            for group in result[key]:
+                label = group["dimensions"][key] or "未知"
+                if key == "datetimeHour":
+                    label = datetime.fromisoformat(label.replace("Z","+00:00")).astimezone(LOCAL).strftime("%H")
+                elif key == "refererHost":
+                    label = source(group["dimensions"][key])
+                counts[label[:48]] += group["count"]
+            row[key] = dict(counts)
+    perf = query(f'p:rumPerformanceEventsAdaptiveGroups(limit:1,filter:{where}){{count avg{{pageLoadTime}}}}')["p"]
+    if perf and perf[0]["avg"]["pageLoadTime"] is not None:
+        row["loadMs"] = round(perf[0]["avg"]["pageLoadTime"], 1)
+        row["samples"] = perf[0]["count"]
+    return row
 
 
 def build(days, now):
     today = now.date()
-    first = max(START, today - 29 * DAY)
+    first = START
     records = {row["date"]: row for row in days}
     output = []
     day = first
     while day <= today:
         key = day.isoformat()
-        if key not in records or day >= today - DAY:
-            visits, views = totals(day, now)
-        else:
-            visits, views = records[key]["visits"], records[key]["views"]
-        if not all(type(n) is int and n >= 0 for n in (visits, views)):
+        row = records.get(key)
+        if day >= today - DAY or (not row and day >= today - 29*DAY):
+            row = totals(day, now)
+        if not row:
+            day += DAY
+            continue
+        if not all(type(n) is int and n >= 0 for n in (row["visits"], row["views"])):
             raise ValueError("Invalid daily counts")
-        output.append(dict(date=key, visits=visits, views=views))
+        output.append(row)
         day += DAY
     if not output:
         raise ValueError("Clock predates analytics installation")
-    return dict(updated=utc(now), days=output)
+    return dict(updated=utc(now), days=output, cumulative=sum(r["visits"] for r in output))
 
 
 if __name__ == "__main__":
     token = os.environ["GH_TOKEN"]
     prev = api(DATA + "?ref=stats-data", token)
-    days = json.loads(base64.b64decode(prev["content"]))["days"]
-    doc = build(days, datetime.now(LOCAL))
+    prior = json.loads(base64.b64decode(prev["content"]))
+    doc = build(prior["days"], datetime.now(LOCAL))
+    try:
+        req = Request('https://portfolio-counter.portfolio-cloudflare-cli.workers.dev/summary',
+                      headers={"User-Agent":"Portfolio-Stats"})
+        with urlopen(req, timeout=12) as res:
+            summary = json.load(res)
+        if not isinstance(summary, dict):
+            raise ValueError("Invalid play data")
+        doc["play"] = summary
+        doc["playUpdated"] = doc["updated"]
+    except (OSError, ValueError):
+        print("::warning::Could not refresh game totals")
+        for key in ("play","playUpdated"):
+            if key in prior:
+                doc[key] = prior[key]
     content = base64.b64encode((json.dumps(doc, indent=2) + "\n").encode()).decode()
     api(DATA, token, dict(branch="stats-data", message="Refresh daily totals",
                            content=content, sha=prev["sha"]), "PUT")
