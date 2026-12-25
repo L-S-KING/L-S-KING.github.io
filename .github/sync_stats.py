@@ -108,6 +108,54 @@ def build(days, now):
     return dict(updated=utc(now), days=output[-30:], cumulative=sum(r["visits"] for r in output))
 
 
+def public_report(doc):
+    # Only allow listed aggregates. No raw game IDs, referral URLs, or private fields.
+    out = {k: doc[k] for k in ('updated', 'cumulative', 'playUpdated')}
+    out.update(days=[], play={})
+    for day in doc['days']:
+        row = {k: day[k] for k in ('date','visits','views')}
+        if day['visits'] >= 5:
+            for k in ('countryName','datetimeHour','userAgentBrowser','userAgentOs','refererHost','deviceType'):
+                row[k] = {label: n for label,n in day.get(k,{}).items() if n >= 5}
+            if day.get('samples',0) >= 5:
+                row.update(samples=day['samples'], loadMs=day['loadMs'])
+        out['days'].append(row)
+        d = doc['play'].get(day['date'])
+        if not d:
+            continue
+        entry = {k: d[k][:2] for k in ('home','archive','studio') if k in d}
+        games = Counter()
+        durations = Counter()
+        for title,starts,seconds in d.get('games',[]):
+            games[title] += starts
+            durations[title] += seconds
+        entry['starts'] = sum(games.values())
+        entry['seconds'] = sum(durations.values())
+        entry['games'] = [[t,n,durations[t]] for t,n in games.items() if n >= 5]
+        out['play'][day['date']] = entry
+    return out
+
+
+def publish(doc):
+    from urllib.error import HTTPError
+    token = os.environ['GH_TOKEN']
+    root = 'https://api.github.com/repos/L-S-KING/L-S-KING.github.io/git/'
+    data = json.dumps(public_report(doc), ensure_ascii=False, separators=(',',':'))
+    tree = api(root+'trees', token, {'tree':[
+        {'path':'report.json','mode':'100644','type':'blob','content':data}]})
+    # Independent snapshots keep main untouched and avoid a growing branch history.
+    commit = api(root+'commits', token, {'message':'Refresh public totals','tree':tree['sha'],'parents':[]})
+    ref = 'refs/heads/public-stats'
+    try:
+        api(root+'ref/heads/public-stats',token)
+    except HTTPError as e:
+        if e.code != 404:
+            raise
+        api(root+'refs',token,{'ref':ref,'sha':commit['sha']})
+    else:
+        api(root+ref,token,{'sha':commit['sha'],'force':True},'PATCH')
+
+
 if __name__ == "__main__":
     token = os.environ["PORTFOLIO_SYNC_KEY"]
     prior = api(DATA + "/report", token)
@@ -118,4 +166,5 @@ if __name__ == "__main__":
     doc["play"] = api(DATA + "/summary", token)
     doc["playUpdated"] = doc["updated"]
     api(DATA + "/report", token, doc, "PUT")
-    print("Refreshed private report.")
+    publish(doc)
+    print("Refreshed private report and public totals.")
