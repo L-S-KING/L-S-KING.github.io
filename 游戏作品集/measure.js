@@ -16,7 +16,7 @@
  #settings{background:#edf3fe;color:#445877;padding:4px 10px;font-size:12px}
  </style><button id="settings" hidden>统计设置</button>
  <section><strong>是否允许访问统计？</strong>
- <p>作品集作者使用 Cloudflare 汇总浏览量、来源、国家或地区、设备、加载速度和试玩次数及时长，用于改进作品。自建报表保留近 30 天数据及累计访问量。拒绝不影响试玩。选择保存在此浏览器，可随时更改。</p>
+ <p>作品集作者使用 Cloudflare 汇总浏览量、来源、国家或地区、设备、加载速度和试玩次数及时长，用于改进作品。近 30 天汇总和累计访问量公开展示，小样本访客分类会隐藏。拒绝不影响试玩。选择保存在此浏览器，可随时更改。</p>
  <div><button id="no">拒绝</button><button id="yes">允许</button></div></section>`;
  document.body.append(box);
  const panel=shadow.querySelector('section'),settings=shadow.querySelector('#settings');

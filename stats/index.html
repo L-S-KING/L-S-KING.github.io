@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://portfolio-counter.portfolio-cloudflare-cli.workers.dev; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>访问统计 · 游戏作品集</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#132442;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -56,27 +56,14 @@ footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
 .links{display:flex;gap:18px;margin:14px 0;flex-wrap:wrap}.links a{color:#265cd1;font-size:14px;text-decoration:none}
 @media(max-width:720px){.pair{grid-template-columns:1fr;gap:12px}#hours{grid-template-columns:repeat(12,1fr)}.subhead small{display:block;margin:4px 0}.barrow{font-size:13px;gap:6px}.summary{gap:8px 15px}.links{gap:12px}.range button{font-size:13px}}
 [hidden]{display:none!important}
-#unlock{max-width:440px;margin:10vh auto;padding:32px}
-#unlock input{box-sizing:border-box;width:100%;margin:16px 0;padding:13px;border-radius:10px;border:1px solid #b2c5e0;font-size:16px}
-#unlock button{background:#205ae5;color:white;width:100%;padding:12px}
-#unlock a{color:#205ae5}
-#feedback{color:#934112}
-#backup{border-top:1px solid #e2e9f4;margin-top:18px;padding-top:14px;font-size:14px}
-#backup summary{color:#245bc7;cursor:pointer}
 </style>
-<script src="stats.js?v=4" defer></script>
+<script src="stats.js?v=5" defer></script>
 </head>
 <body>
 <header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 9 35 20 11 31Z" fill="white"/><path d="M11 9 16 9 11 31H6Z" fill="#90daff"/></svg>Playable Portfolio</div>
 <span class="domain">l-s-king.github.io / 游戏作品集</span></nav></header>
 <main>
-<section id="unlock"><h1>作品集访问统计</h1>
-<p>仅限本人查看。请从 <a href="https://github.com/L-S-KING/portfolio-stats-private/blob/main/dashboard-key.txt" target="_blank" rel="noopener noreferrer">GitHub 私有仓库</a> 复制统计访问密钥。</p>
-<form id="login" autocomplete="off"><input type="password" required id="key" aria-label="统计访问密钥" placeholder="粘贴统计访问密钥" autocomplete="off"><button id="submit">查看报表</button></form>
-<p id="feedback" role="status">密钥仅用于当前页面，刷新后需重新输入。</p>
-<details id="backup"><summary>无法连接？从 GitHub 私下查看</summary>
-<p>登录 GitHub 后打开<a rel="noreferrer" target="_blank" href="https://github.com/L-S-KING/portfolio-stats-private/actions/workflows/report.yml">备用报表</a>，选择最近一次成功运行，在 Summary 中查看。需要重新读取时点 Run workflow。无需粘贴密钥。</p></details></section>
-<div id="dashboard" hidden><button id="lock">锁定报表</button>
+<div id="dashboard">
 <div class="row"><div><h1>作品集访问统计</h1><p id="status" role="status">正在读取最新汇总…</p></div>
 <button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>刷新</button></div>
 <div class="row"><div class="links"><a href="#overview">访问概览</a><a href="#audience">访客分析</a><a href="#performance">作品表现</a><a href="#details">每日明细</a></div>
@@ -111,10 +98,10 @@ footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
 <article>总试玩时长<strong id="duration">—</strong><small>不包含加载等待时间</small></article>
 </div>
 <section><h2>展区浏览量</h2><div id="sections"></div><p id="rankSummary">转化率按精选和历年列表页的打开次数计算，每次打开最多计一次转化。此处与首页概览使用不同的统计方式，数值可能有差异。</p></section>
-<section><h2>试玩排行榜</h2><p>按试玩次数排序，同一作品的精选和历年数据合并。</p>
+<section><h2>试玩排行榜</h2><p>同一作品的精选和历年数据合并。仅展示单日试玩达到 5 次的记录，总次数包含所有试玩。</p>
 <div class="wide"><table id="games"><thead><tr><th>作品</th><th>次数</th><th>平均时长</th><th>总时长</th></tr></thead><tbody id="ranking"></tbody></table></div>
 <p id="emptyGames"></p><button id="expand" hidden>展开全部</button></section>
 <section id="details"><div class="row"><h2>每日明细</h2><button id="csv" disabled>导出 CSV ↓</button></div>
 <table><thead><tr><th>日期</th><th>访问次数</th><th>浏览量</th></tr></thead><tbody id="rows"></tbody></table></section>
-<footer>启用访客选择后，统计仅覆盖允许参与的浏览器。首页概览和访客分析来自 Cloudflare Web Analytics，排除已识别的机器人。作品表现来自独立计数器，按北京时间每小时同步。仅统计内嵌试玩窗口，时长不代表持续操作时间。网络阻断或关闭页面可能漏报。访问次数不能用于确认面试官人数。</footer>
+<footer>本页公开展示汇总数据。启用访客选择后，统计仅覆盖允许参与的浏览器。首页概览和访客分析来自 Cloudflare Web Analytics，排除已识别的机器人。作品表现来自独立计数器，按北京时间每小时同步。仅统计内嵌试玩窗口，时长不代表持续操作时间。网络阻断或关闭页面可能漏报。访问次数不能用于确认面试官人数。</footer>
 </div></main></body></html>
