@@ -200,7 +200,8 @@ async function refresh(){
   el('submit').disabled=el('refresh').disabled=true;
   el('feedback').textContent='正在验证…';
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),12000);
+  const timer=setTimeout(()=>controller.abort(),18000);
+  let error='浏览器未能连接统计服务。可切换网络或使用下方 GitHub 备用报表。';
   try{
     const res=await fetch('https://portfolio-counter.portfolio-cloudflare-cli.workers.dev/report',{
       headers:{Authorization:'Bearer '+key},signal:controller.signal,
@@ -211,20 +212,29 @@ async function refresh(){
       el('feedback').textContent='密钥无效，请重新复制。';
       return;
     }
-    if(!res.ok)throw Error();
+    if(!res.ok){
+      error='统计服务返回 HTTP '+res.status+'，请使用下方备用报表。';
+      throw Error();
+    }
+    error='服务返回的报表格式异常，请尝试备用报表。';
     const doc=validate(await res.json());
     if(!key)return;
+    const previous=report;
     report=doc;
     failed=false;
-    render();
+    error='浏览器未能显示报表，请更新浏览器或使用备用报表。';
+    try{render()}catch(e){report=previous;throw e}
     el('unlock').hidden=true;
     el('dashboard').hidden=false;
   }catch{
     failed=true;
-    if(report)render();
-    else{
+    if(report){
+      el('status').className='warn';
+      el('status').textContent='刷新失败，仍显示上次结果 · '+beijing(Date.parse(report.updated)).slice(0,16).replace('T',' ');
+    }else{
       key='';
-      el('feedback').textContent='读取失败，请检查网络或稍后重试。';
+      el('feedback').textContent=controller.signal.aborted?'连接统计服务超时，请使用下方备用报表。':error;
+      el('backup').open=true;
     }
   }finally{
     clearTimeout(timer);
@@ -234,7 +244,13 @@ async function refresh(){
 el('lock').onclick=lock;
 el('login').onsubmit=e=>{
   e.preventDefault();
-  key=el('key').value.trim();
+  key=el('key').value.replace(/[\s\u200B-\u200D\uFEFF]/g,'');
+  if(!/^[A-Za-z0-9_-]{43}$/.test(key)){
+    key='';
+    el('key').value='';
+    el('feedback').textContent='密钥格式不对。请打开 dashboard-key.txt，复制文件内整行 43 个字符，不要复制网址或文件名。';
+    return;
+  }
   el('key').value='';
   refresh();
 };

@@ -61,8 +61,10 @@ footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
 #unlock button{background:#205ae5;color:white;width:100%;padding:12px}
 #unlock a{color:#205ae5}
 #feedback{color:#934112}
+#backup{border-top:1px solid #e2e9f4;margin-top:18px;padding-top:14px;font-size:14px}
+#backup summary{color:#245bc7;cursor:pointer}
 </style>
-<script src="stats.js?v=3" defer></script>
+<script src="stats.js?v=4" defer></script>
 </head>
 <body>
 <header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2864ef"/><path d="M11 9 35 20 11 31Z" fill="white"/><path d="M11 9 16 9 11 31H6Z" fill="#90daff"/></svg>Playable Portfolio</div>
@@ -71,7 +73,9 @@ footer{padding:2px 4px 20px}#status.warn{color:#a2520c}
 <section id="unlock"><h1>作品集访问统计</h1>
 <p>仅限本人查看。请从 <a href="https://github.com/L-S-KING/portfolio-stats-private/blob/main/dashboard-key.txt" target="_blank" rel="noopener noreferrer">GitHub 私有仓库</a> 复制统计访问密钥。</p>
 <form id="login" autocomplete="off"><input type="password" required id="key" aria-label="统计访问密钥" placeholder="粘贴统计访问密钥" autocomplete="off"><button id="submit">查看报表</button></form>
-<p id="feedback" role="status">密钥仅用于当前页面，刷新后需重新输入。</p></section>
+<p id="feedback" role="status">密钥仅用于当前页面，刷新后需重新输入。</p>
+<details id="backup"><summary>无法连接？从 GitHub 私下查看</summary>
+<p>登录 GitHub 后打开<a rel="noreferrer" target="_blank" href="https://github.com/L-S-KING/portfolio-stats-private/actions/workflows/report.yml">备用报表</a>，选择最近一次成功运行，在 Summary 中查看。需要重新读取时点 Run workflow。无需粘贴密钥。</p></details></section>
 <div id="dashboard" hidden><button id="lock">锁定报表</button>
 <div class="row"><div><h1>作品集访问统计</h1><p id="status" role="status">正在读取最新汇总…</p></div>
 <button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>刷新</button></div>
